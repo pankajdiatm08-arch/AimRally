@@ -1,0 +1,1594 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════
+ *  THE BRAND TYPEFACE — SELF-HOSTED, NOT `next/font`
+ * ═══════════════════════════════════════════════════════════════════════
+ *  ⚠️  DO NOT REPLACE THIS WITH `next/font`. IT HAS ALREADY TAKEN THE
+ *      WHOLE PRODUCT DOWN ONCE.
+ *
+ *      A `src/config/fonts.ts` using `next/font/google` was added and
+ *      reverted on 29 Sep 2026. `npm run build` PASSED — production
+ *      builds on webpack — and the dev server, which runs Turbopack,
+ *      answered 500 on EVERY page:
+ *
+ *        Module not found: Can't resolve
+ *        '@vercel/turbopack-next/internal/font/google/font'
+ *
+ *      A screenshot sweep then photographed 357 error pages. Plain
+ *      `@font-face` over a file in `public/` has no bundler involvement
+ *      at all, so there is no resolver to disagree about it: the same
+ *      two bytes of CSS work identically under Turbopack and webpack.
+ *
+ *  ⚠️  NO NETWORK FETCH, EVER. The woff2 files are committed under
+ *      `public/fonts/`. This product is India-first and a blocking
+ *      request to a third-party font CDN on a slow connection is worse
+ *      than a system font — which is also why there is no
+ *      `fonts.googleapis.com` stylesheet link anywhere.
+ *
+ *  ⚠️  TWO SUBSETS, AND THE SECOND ONE IS ABOUT `₹`.
+ *
+ *      `src/lib/format/money.ts` prefixes every amount with a literal
+ *      `₹` (U+20B9). The `latin` subset range stops at U+20AC (€) and
+ *      DOES NOT CONTAIN U+20B9 — so shipping `latin` alone would have
+ *      rendered every digit in Inter and every rupee sign in the system
+ *      font, on every price in the product. U+20B9 lives in `latin-ext`
+ *      (U+20AD-20C0). The ranges below are the font's REAL coverage: a
+ *      range wider than the file would show tofu instead of falling
+ *      back, which is worse than not loading the face at all.
+ *
+ *  Inter is SIL Open Font License 1.1. These are the variable files, so
+ *  one request per subset covers every weight 100–900 that the product
+ *  uses (`font-medium` through `font-black`).
+ * ═══════════════════════════════════════════════════════════════════════
+ */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext-var.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/**
+ * The metric-matched fallback that `font-display: swap` swaps FROM.
+ *
+ * ⚠️  THE `size-adjust` VALUE IS MEASURED, NOT CHOSEN.
+ *
+ *     Inter has a much larger x-height than the system UI faces, so an
+ *     unadjusted swap reflows text the instant the woff2 lands — the
+ *     classic late-swap jump, and worst exactly where it matters here,
+ *     on price and seat-count rows. `scripts/measure-brand-font.mjs`
+ *     renders a control string in Inter and in the bare system stack in
+ *     a real browser and reports the advance-width ratio; the number
+ *     below is what it measured. Re-run it if the stack changes.
+ *
+ *     `local()` only — this face downloads nothing. It is the system
+ *     font wearing Inter's proportions for the few hundred milliseconds
+ *     before the real file arrives.
+ */
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"), local("Roboto");
+  size-adjust: 110%;
+  ascent-override: 88.2%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════
+ *  ANEK LATIN — THE BRAND FACE SINCE 8 OCT 2026 (design-system brief)
+ * ═══════════════════════════════════════════════════════════════════════
+ *  Drawn in Mumbai by Ek Type, with a matching Devanagari family, and a
+ *  WIDTH axis (75–125%) that is the design tool: condensed for headings,
+ *  normal for reading. Inter is the most common face in generated
+ *  interfaces, which is part of why the product read as "done by AI".
+ *
+ *  Same rules as Inter above, and for the same reasons: self-hosted files in
+ *  `public/fonts/` (fetched once from Google Fonts' CSS API, never at run
+ *  time), plain `@font-face` (no `next/font`), and two subsets — `latin-ext`
+ *  carries ₹ (U+20B9 is inside U+20AD-20C4). SIL Open Font License 1.1.
+ *  The Devanagari family is NOT added: the owner said to leave Hindi aside.
+ *
+ *  Inter's faces stay declared so a revert is the one `--font-brand` line;
+ *  an unused face downloads nothing.
+ */
+@font-face {
+  font-family: "Anek Latin";
+  font-style: normal;
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("/fonts/anek-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Anek Latin";
+  font-style: normal;
+  font-weight: 100 800;
+  font-stretch: 75% 125%;
+  font-display: swap;
+  src: url("/fonts/anek-latin-ext-var.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+    U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* The metric-matched fallback for Anek, MEASURED (8 Oct 2026, real Chrome)
+   by `node scripts/measure-brand-font.mjs <url> --family "Anek Latin"
+   --file anek-latin`: x-height 49.0 vs 50.0px → 98%; ascent 91.8%, descent
+   20.4% after size-adjust. Anek is also ~8% narrower than the system face,
+   so a swap shortens lines rather than lengthening them. */
+@font-face {
+  font-family: "Anek Latin Fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Segoe UI"), local("Helvetica Neue"), local("Arial"), local("Roboto");
+  size-adjust: 98%;
+  ascent-override: 91.8%;
+  descent-override: 20.4%;
+  line-gap-override: 0%;
+}
+
+/*
+ * Fills the seam `body` already reads as `var(--font-brand, ui-sans-serif)`.
+ * Its own `:root` block on purpose: this is the only line of the token
+ * layer the typeface owns, and keeping it separate means wiring a face up
+ * or reverting it never touches the colour tokens.
+ */
+:root {
+  --font-brand: "Anek Latin", "Anek Latin Fallback";
+}
+
+/* The brief's display voice: Anek's condensed widths for headings, normal
+   width for reading. A face without a width axis (any fallback) ignores
+   `font-stretch`, so this cannot break a page that fell back. */
+/* 9 Oct spec was h1 80%, h2 86%, card titles 92%.
+   ⚠️  OWNER, 12 OCT: "I am not able to read it." Anek is already ~8% narrower
+   than the system face; condensed to 80% and then tightened by the negative
+   tracking below, a heading's word spaces all but vanished ("Verified as BPSC
+   2024 Mains Qualifier" read as one word). Headings stay in Anek — the brief's
+   voice — at its NORMAL width. Readability outranks the display effect. */
+h1, h2, h3, .card-title { font-stretch: 100%; }
+
+/**
+ * ═══════════════════════════════════════════════════════════════════════
+ *  DESIGN TOKENS — ONE VOCABULARY, NOT THREE
+ * ═══════════════════════════════════════════════════════════════════════
+ *  shadcn/ui tokens derived from the existing brand palette. `--primary` is
+ *  the same #4b3fd4 every page already renders as `bg-brand`, so the whole
+ *  app lifts together rather than half of it moving to a different system.
+ *
+ *  ⚠️  THERE ARE EXACTLY TWO NAMESPACES AND THAT IS THE LIMIT. `ink`/`brand`
+ *      (the original palette, still used by ~600 files) and the semantic
+ *      shadcn set below. A third — `line`, `surface-soft` — had already crept
+ *      into five files and rendered NOTHING, because the classes did not
+ *      exist: `bg-surface-soft` produced no background at all and
+ *      `border-line` fell through to Tailwind's default grey. Those are now
+ *      `border-border` / `bg-muted`. New code uses the semantic names.
+ *
+ *  ⚠️  TRUST-FIRST MARKETPLACE CLARITY, NOT A GAMING AESTHETIC. Money and
+ *      exam screens need contrast, unmissable amounts and one obvious action;
+ *      urgency colour is reserved for things that genuinely expire (a live
+ *      class, a closing campaign), because a UI that shouts constantly is a
+ *      UI nobody hears.
+ * ═══════════════════════════════════════════════════════════════════════
+ */
+:root {
+  --focus: #4b3fd4;
+
+  /**
+   * A softly tinted canvas and near-white elevated surfaces. The previous
+   * all-white sheet made every feature depend on borders to exist; this
+   * ladder gives cards depth before decoration, while keeping money, exam
+   * and long-form screens calm and highly legible.
+   *
+   * Colour belongs to meaningful zones (hero, status, domain, metrics), not
+   * to every rectangle. The canvas is intentionally only two lightness
+   * points from white so content remains the focus and dark text retains a
+   * very high contrast ratio.
+   */
+  /*
+   * ⚠️  98% MADE A CARD INVISIBLE AS A SURFACE. THE LADDER WAS RIGHT AND
+   *     THE STEP WAS TOO SMALL.
+   *
+   *     `--card` is pure white. At a 98% canvas the two differ by a 1.06:1
+   *     luminance ratio, and the perceptual floor for one plane reading as
+   *     separate from another is about 1.10:1 — so every panel depended
+   *     entirely on its hairline border to exist, and the product rendered
+   *     as a wireframe of itself. Measured across interior screens: 93-94%
+   *     of pixels near-white, 2-4% carrying any colour at all.
+   *
+   *     94% gives 1.19:1 — inside the 1.15-1.25 band that Stripe, Linear
+   *     and Notion sit in — while still reading as a white app rather than
+   *     a grey one. 92% was suggested and is defensible at 1.27:1, but it
+   *     is the top of the band and it collides with `--muted` (see below).
+   *
+   *     Text contrast is unaffected: body copy sits on `--card`, not here.
+   */
+  /*
+   * ⚠️  NEAR-WHITE, NOT LAVENDER. THIS IS THE COLOUR-RESTRAINT CHANGE.
+   *
+   *     `242 38% 94%` is a visibly purple page. Measured on the landing
+   *     page, 96.5% of saturated pixels sat in the 240–270° band, and five
+   *     separate reviews independently described the product as
+   *     "purple-heavy", "one hue" and "tinted rather than premium". The
+   *     background was the largest contributor: every screen was washed in
+   *     the brand hue before a single element was drawn.
+   *
+   *     Dropping saturation to 30% and lifting lightness to 98% keeps a
+   *     faint cool cast — so cards still read as raised against it — while
+   *     letting the primary mean "action" rather than "everything". The
+   *     hue is unchanged at 242; this is restraint, not a new palette.
+   */
+  /*
+   * ⚠️  PURE WHITE WAS TRIED ON 3 OCT 2026 AND REVERTED THE SAME DAY.
+   *
+   *     The owner asked for pure white, then asked for it to be judged on
+   *     its merits and reverted if the near-white was better. It was
+   *     compared side by side — same pages, same data, 390px and 1280px —
+   *     and the near-white won on one observable point: on white, the
+   *     header (`bg-card/75`), the page and every card are the same colour,
+   *     so the screen collapses into one plane held apart only by hairlines.
+   *     At 98% the header sits on the page and cards lift off it, which is
+   *     the hierarchy the two blocks above were written to get.
+   *
+   *     If white is tried again, the cost is: card on page 1.00:1 (vs 1.10:1
+   *     here), and `--border` plus the card shadow become the only thing
+   *     separating a panel from the page.
+   */
+  /*
+   * ⚠️  8 OCT 2026: A NEUTRAL GREY CANVAS — THE OWNER'S "FADED" COMPLAINT.
+   *
+   *     At 98% a white card on the page measured about 1.04:1, so every screen
+   *     was one white plane held together by hairlines, and the owner said, more
+   *     than once, that it looked faded and machine-made. The old 94% LAVENDER
+   *     fixed depth but washed the product in the brand hue (the "purple-heavy"
+   *     reviews above). This is neither: a low-saturation COOL GREY, the
+   *     PhonePe / Groww pattern — grey page, white raised cards, colour on the
+   *     objects. Card on page ≈ 1.12:1. Decided in docs/ui-review/COLOUR_DECISIONS.md.
+   */
+  /* 9 Oct 2026 (owner: still faded; measured review): back to a LAVENDER canvas so white cards stand out 1.218:1 (the grey 95% gave 1.131:1 and undid the 28 Sep fix). Muted text stays 6.63:1 on it. */
+  --background: 235 37% 93%;
+  --canvas-end: 235 33% 94.5%;
+  --foreground: 235 39% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 235 39% 13%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 235 39% 13%;
+  /*
+   * ⚠️  TRUE INDIGO, NOT TAILWIND'S `indigo-600` (8 Oct 2026, the owner's
+   *     design-system brief; decided in docs/ui-review/COLOUR_DECISIONS.md).
+   *
+   *     `244 58% 51%` (#433acb) was a lightly-tuned default indigo — the
+   *     single most recognisable colour of a generated Tailwind interface,
+   *     which is a large part of why the product read as "done by AI".
+   *     #1c2763 is the deep, blue-leaning indigo of the dye itself. White on
+   *     it measures **13.82:1** (was 7.76:1); as text on white, 13.82:1; on
+   *     the canvas, 12.14:1. Colour now comes from what things MEAN —
+   *     marigold forming, green done, red now — not from a bright brand.
+   */
+  --primary: 231 56% 25%;
+  --primary-foreground: 0 0% 100%;
+  /* Hover for the flat `.btn-primary`. LIGHTER now, because the rest value
+     is already near the floor of the ramp: white on it is still 9.66:1. */
+  --primary-hover: 231 51% 37%;
+  /*
+   * ⚠️  BRAND AS TEXT IS A SHADE BRIGHTER THAN BRAND AS FILL.
+   *
+   *     `#1c2763` as link text is all but the body ink (`#14162e`), so
+   *     "Open", "Settings", "View all" stopped reading as tappable the moment
+   *     the deep indigo landed — measured in the header/bell screenshots of
+   *     8 Oct, and the brief's own page has the same flaw. Text uses the
+   *     brief's second indigo, `#2e3d8e`: visibly blue beside the ink and
+   *     9.66:1 on white, 8.2:1 on the accent tint. Fills keep `--primary`.
+   *     Wired as Tailwind's `textColor.primary`, so `text-primary` /
+   *     `hover:text-primary` take it everywhere; runtime branding sets it
+   *     with the primary, as it does the ring.
+   */
+  --primary-text: 231 51% 37%;
+  /* 12 Oct (outside review): 232 34% 92% measured 1.021:1 on the canvas, so a
+     secondary badge or an empty progress track vanished into the page. The
+     same value #79 gave `--accent`, for the same reason. */
+  --secondary: 228 52% 91%;
+  --secondary-foreground: 235 39% 13%;
+  /*
+   * ⚠️  MOVED WITH `--background`, OR THE HIERARCHY INVERTS.
+   *
+   *     This was 95%, which is LIGHTER than a 94% canvas — so a muted chip,
+   *     a hover state or a recessed panel would have appeared to sit ABOVE
+   *     the page instead of sunk into it. A neutral ramp only works if it
+   *     moves as a ramp; this is the token the "just change --background"
+   *     advice forgets.
+   *
+   *     90% keeps muted clearly below both canvas and card.
+   *     `--muted-foreground` (37%) on it computes to 6.15:1, so text on a
+   *     muted surface stays well clear of AA.
+   */
+  --muted: 232 32% 90%;
+  /**
+   * Darkened from 40% to 37% lightness to pay for the deeper surfaces above.
+   * Secondary text is the first thing a background change breaks.
+   *
+   * The comment this replaces claimed "4.6:1 on --muted". That was wrong
+   * even before the change — the real ratio was 6.44:1. Worth noting because
+   * a number in a comment gets trusted and never re-measured, and this one
+   * had drifted far enough that it would have looked like a failure margin
+   * that did not exist.
+   */
+  --muted-foreground: 235 22% 37%;
+  /* The indigo's own tint (#e9ecf6), not a lavender: deep indigo on it is
+     11.71:1. Moved with `--primary` so a tinted panel is the same family. */
+  /* 9 Oct 2026: 228 52% 91% (#DCE1F4). On the new lavender canvas the old 94% tint measured 1.023:1 and vanished. */
+  --accent: 228 52% 91%;
+  --accent-foreground: 231 56% 25%;
+  /*
+    42%, not 45% (3 Oct 2026): red text on its own `/15` tint measured
+    4.31:1 on the canvas — under 4.5:1 for the error text people most need
+    to read. 42% clears every tint it is used on (worst 4.76:1). Same hue.
+  */
+  --destructive: 0 72% 42%;
+  --destructive-foreground: 0 0% 100%;
+  /* Reserved for things that genuinely expire — never for emphasis. */
+  /*
+    ⚠️  45% FAILED WCAG AA, AND THIS WAS THE ONLY PAIR IN THE PALETTE THAT DID.
+
+        `hsl(25 95% 45%)` behind white text computes to **3.58:1** —
+        calculated, not estimated — against the 4.5:1 floor for normal text.
+        It is used by `.chip-urgent`: the smallest text in the product,
+        carrying the most time-critical information ("needs N more to run",
+        countdowns), for people most likely to be on a cheap screen in
+        daylight.
+
+        38% gives **4.82:1** at the same hue and saturation, so it still reads
+        as the same warning orange. Nothing else needed changing — the primary
+        pair is already about 7:1. The dark-mode pair below is a light
+        background with near-black text and was never the problem.
+
+    ⚠️  AND 38% WAS ONLY HALF THE ANSWER — 33% SINCE 3 OCT 2026.
+        38% fixed white-on-orange and left the other idiom, orange text on
+        its own tint (`bg-urgent/10 text-urgent`, 39 places; 82 uses of
+        `text-urgent` in all), at 4.21:1 on a card and 3.99:1 on the canvas.
+        Found while defining the `.notice-*` classes, which use exactly that
+        pair. 33% clears every tint (worst 4.59:1) and takes white-on-orange
+        from 4.82 to 6.04:1. Same hue and saturation — a deeper orange.
+  */
+  --urgent: 25 95% 33%;
+  --urgent-foreground: 0 0% 100%;
+  /*
+    ⚠️  27%, NOT 30%: GREEN TEXT ON ITS OWN TINT WAS 4.30:1.
+        The idiom everywhere is `bg-success/15 text-success` (a "paid",
+        "agreed", "on" chip), and at 30% that pair measured 4.30:1 on white
+        and 4.09:1 on the 98% canvas — under 4.5:1, on the smallest text in
+        the product. Found by `probe:faded-controls` on the flag console's
+        "On" toggle. 27% clears every tint it is used on (worst 4.75:1) and
+        white text on solid green improves too (5.28 → 6.22:1). Same hue and
+        saturation, so it is the same green, just legible.
+  */
+  --success: 152 60% 27%;
+  --success-foreground: 0 0% 100%;
+  /*
+   * ⚠️  MARIGOLD MEANS "SOMETHING IS FORMING", AND IT IS NEVER TEXT.
+   *
+   *     Seats filling, a pool coming together, the action that helps one
+   *     form, and the one celebration ("You're in."). Marigold on white is
+   *     **2.15:1** and white on marigold the same — both fail — so it is
+   *     only ever a FILL with ink on it (**8.26:1**). Where marigold has to
+   *     be read as text or as an edge, `--forming-deep` carries it: 5.19:1
+   *     on the tint, 5.81:1 on white.
+   *
+   *     Close to the EXAM track's hue (37°) by design of the brief; seats are
+   *     told apart from a track band by shape and by the words beside them.
+   */
+  --forming: 40 90% 49%;
+  --forming-foreground: 235 39% 13%;
+  --forming-tint: 41 90% 92%;
+  --forming-deep: 40 100% 27%;
+  /**
+   * ⚠️  THE BORDER IS A QUIET EDGE, NOT THE ONLY SOURCE OF DEPTH.
+   *
+   *     The tinted canvas, elevation and border now work together. This
+   *     keeps ordinary containers calm while still giving interactive cards
+   *     a clear edge on inexpensive and bright mobile displays.
+   */
+  /*
+   * A hairline needs more contrast than a fill to read as a deliberate
+   * edge rather than a smudge. 87% against a 94% canvas was faint; 82%
+   * makes the edge intentional now that the surface behind it has moved.
+   */
+  /* 9 Oct 2026: 80% (1.70:1 on a white card) — the 82% edge measured 1.32:1 and all but vanished. */
+  --border: 226 22% 80%;
+  /*
+   * ⚠️  64%, NOT 84% — WCAG 1.4.11, NOT TASTE.
+   *
+   *     At `231 26% 84%` this measured **1.55:1** against a white card.
+   *     1.4.11 Non-text Contrast requires **3:1** for the visual boundary
+   *     of a control, and for a text input the border IS the only thing
+   *     saying "you can type here" — no fill, no elevation to fall back
+   *     on. Two independent reviews reported secondary controls as hard to
+   *     see; this is the measurement behind that impression.
+   *
+   *     `64%` measures **3.11:1** — passing with a little margin rather
+   *     than sitting on the line. Hue and saturation are untouched, so
+   *     this is not a palette change: it is the same colour, dark enough
+   *     to be perceivable.
+   *
+   *     `--border` stays at 82%. That one separates CARDS, which are
+   *     already distinguished by their background, so 1.4.11 does not
+   *     apply to it the same way — and darkening every card edge would be
+   *     a real visual change rather than an accessibility fix.
+   *
+   * ⚠️  64% WAS NOT ENOUGH, AND THE REASON IS A MEASUREMENT MISTAKE WORTH
+   *     RECORDING. It was set at 64% and reported as 3.03:1 — true, but
+   *     only against `--card`. A control boundary must clear 3:1 against
+   *     EVERY surface it actually touches, and these borders sit on three:
+   *     white cards (3.02), the page background (2.85) and the
+   *     `.btn-secondary` fill (2.42). Two of the three failed. Measuring
+   *     one adjacent surface and calling the token fixed is how a
+   *     contrast bug survives a contrast audit.
+   *
+   *     58% is the LIGHTEST value that clears 3:1 on all three (3.80 card,
+   *     3.59 page, 3.04 button) — chosen at the boundary so the borders get
+   *     no darker than the requirement needs. Hue and saturation untouched.
+   */
+  --input: 231 26% 58%;
+  /* Focus in the brand family: 9.35:1 on white, 8.22:1 on the canvas. */
+  --ring: 231 50% 38%;
+  --radius: 1rem;
+
+  /* Elevation as tokens: three steps, so "raised" means the same everywhere.
+     The coloured half of each shadow is the indigo (28 39 99), not the old
+     violet, so a raised card does not glow a different hue from the brand. */
+  --shadow-1: 0 1px 2px rgb(20 22 46 / 0.05), 0 8px 24px -18px rgb(28 39 99 / 0.26);
+  --shadow-2: 0 12px 28px -16px rgb(20 22 46 / 0.25), 0 4px 12px -8px rgb(28 39 99 / 0.22);
+  --shadow-3: 0 24px 60px -24px rgb(20 22 46 / 0.34), 0 10px 24px -18px rgb(28 39 99 / 0.30);
+}
+
+/**
+ * ⚠️  DARK IS A REAL THEME, NOT AN INVERSION. A naive inversion makes white
+ *     cards grey and destroys
+ *     every contrast ratio. Surfaces get lighter as they rise, which is how
+ *     depth reads without shadows on a dark background.
+ */
+.dark {
+  --background: 235 30% 8%;
+  --canvas-end: 235 30% 8%;
+  --foreground: 228 30% 96%;
+  --card: 235 28% 12%;
+  --card-foreground: 228 30% 96%;
+  --popover: 235 28% 12%;
+  --popover-foreground: 228 30% 96%;
+  --primary: 245 80% 72%;
+  --primary-foreground: 235 39% 10%;
+  /* LIGHTER here, the opposite direction to the light theme, because this
+     label is near-black: 8.23:1, up from 5.61:1 at rest. Darkening instead
+     would have reached 3.76:1 and failed on hover only. */
+  --primary-hover: 245 80% 80%;
+  /* Dark primary is already a light lavender built for text on dark. */
+  --primary-text: 245 80% 72%;
+  --secondary: 235 22% 18%;
+  --secondary-foreground: 228 30% 96%;
+  --muted: 235 22% 16%;
+  --muted-foreground: 228 18% 72%;
+  --accent: 245 40% 24%;
+  --accent-foreground: 228 30% 96%;
+  --destructive: 0 70% 60%;
+  --destructive-foreground: 235 39% 10%;
+  --urgent: 25 90% 60%;
+  --urgent-foreground: 235 39% 10%;
+  --success: 152 45% 55%;
+  --success-foreground: 235 39% 10%;
+  /* Marigold on a dark surface: still a fill with near-black on it; the
+     tint becomes a dark warm surface and the "deep" text a light marigold. */
+  --forming: 40 90% 55%;
+  --forming-foreground: 235 39% 10%;
+  --forming-tint: 40 35% 18%;
+  --forming-deep: 40 90% 72%;
+  --border: 235 20% 22%;
+  /*
+   * ⚠️  46%, NOT 26% — the same WCAG 1.4.11 failure as the light theme,
+   *     and I fixed only one side of it.
+   *
+   *     `235 20% 26%` on the dark card (`235 28% 12%`) measures
+   *     **1.53:1** — indistinguishable from the light theme's old 1.55:1.
+   *     Raising light to 64% and leaving dark untouched meant a
+   *     dark-theme user still could not see where a form field was.
+   *     46% measures **3.04:1**.
+   *
+   *     Worth naming the pattern: a token fix is not done until both
+   *     themes are measured. The light value was the one on screen while
+   *     I worked, so it was the only one I checked.
+   *
+   * ⚠️  AND THE SAME LESSON REPEATED ONE LEVEL UP. 46% clears 3:1 against
+   *     the page background (3.87) and the card (3.59) but only reaches
+   *     2.56 against the `.btn-secondary` fill — so "both themes measured"
+   *     was still not "every adjacent surface measured". 51% is the lowest
+   *     value clearing all three (worst pairing 3.05:1).
+   */
+  --input: 235 20% 51%;
+  --ring: 245 80% 72%;
+
+  --focus: #a5a0f5;
+  --shadow-1: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-2: 0 4px 16px -4px rgb(0 0 0 / 0.5);
+  --shadow-3: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  min-height: 100vh;
+  /*
+   * ⚠️  THE TWO DECORATIVE RADIALS ARE GONE. THE VERTICAL WASH STAYS.
+   *
+   *     A primary-tinted blob at 8% and a cyan one at 94% sat behind EVERY
+   *     page in the product, including the refund console, the payout
+   *     screens and the trust centre — surfaces that `probe:visual-liveness`
+   *     exists to keep plain. They also tinted the canvas the same hue as
+   *     `.card-interactive`'s domain wash, so the one tint that carries
+   *     information (which learning domain a card belongs to) was competing
+   *     with a tint that carries none.
+   *
+   *     ⚠️  RICHNESS IS NOT REMOVED FROM THE PRODUCT, IT IS MOVED TO WHERE
+   *         IT MEANS SOMETHING. The seven surfaces the review named keep
+   *         `domain-art` / `data-domain` / `card-interactive`, which is what
+   *         the probe asserts — colour on the OBJECTS, not sprayed behind
+   *         them. Decoration applied to everything distinguishes nothing.
+   *
+   *     The `linear-gradient` remains: it is a near-invisible 2% vertical
+   *     settle from `--background` to `--canvas-end` that stops a tall page
+   *     ending in a flat band, and it is neutral rather than hued.
+   *
+   */
+  background-image:
+    linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)) 65%, hsl(var(--canvas-end)));
+  /*
+   * `--font-brand` is set by next/font when NEXT_PUBLIC_BRAND_FONT names a
+   * face (src/config/fonts.ts). Unset, this falls straight through to the
+   * system stack — today's rendering exactly — so a typeface can be tried
+   * and reverted with an env var rather than a deploy.
+   */
+  font-family: var(--font-brand, ui-sans-serif), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-text-size-adjust: 100%;
+
+  /*
+   * ⚠️  TABULAR FIGURES, PRODUCT-WIDE.
+   *
+   *     Proportional digits make ₹799 and ₹1,899 different widths, so a
+   *     column of prices will not align and a live seat counter shifts as
+   *     it ticks. Money and counts are the two things this product asks
+   *     people to trust at a glance.
+   *
+   *     `font-variant-numeric` is inherited, so this reaches every amount
+   *     without a utility class on each one.
+   */
+  font-variant-numeric: tabular-nums;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@layer components {
+  /**
+   * ⚠️  44px MINIMUM ON ANYTHING TAPPABLE. Below that, thumbs miss — and this
+   *     app is India-first, where the overwhelming majority of sessions are on
+   *     a phone. `min-h-[2.75rem]` is the floor; padding can exceed it.
+   */
+  .btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-xl px-4 py-2
+           text-sm font-bold transition-[transform,box-shadow,border-color,background-color,filter] duration-200
+           active:scale-[0.98] disabled:pointer-events-none disabled:active:scale-100;
+  }
+  /* 9 Oct spec: a SOLID disabled state, never opacity (opacity made a whole form look faded). WCAG exempts inactive controls from contrast, but the reason line beside a disabled button still says why. */
+  .btn:disabled, .btn[aria-disabled="true"] {
+    background: #E4E6EF !important; color: #6B7090 !important; border-color: transparent !important; box-shadow: none !important; transform: none !important;
+  }
+  /**
+   * ⚠️  FLAT, NOT A GRADIENT — AND THE COLOUR DID NOT MOVE.
+   *
+   *     The 135° ramp to `258 70% 48%` meant the primary button was never
+   *     actually `--primary`: it ended on a different hue, so the one control
+   *     the whole product leans on did not match the token it is named after,
+   *     and no amount of measuring `--primary` told you what the button was.
+   *     A two-stop gradient on a 44px control is also the most generic
+   *     "designed" signal available — it reads as a template, not as a brand.
+   *
+   *     Contrast is unaffected and was measured, not assumed: white on
+   *     `244 58% 51%` (#433acb) is 7.79:1, comfortably past 4.5:1, and the
+   *     gradient's darker end was never the limiting pairing anyway.
+   *
+   *     Hover moves to `--primary-hover` rather than `brightness-105`. On a
+   *     flat fill `brightness-105` LIGHTENS the button, which in the light
+   *     theme pushes it towards its white label and REDUCES contrast — the
+   *     hover state was the weakest pairing on the control.
+   *
+   *     ⚠️  AND THE DIRECTION IS NOT THE SAME IN BOTH THEMES, WHICH IS WHY
+   *         THIS IS A TOKEN AND NOT ONE HARD-CODED VALUE. Light `--primary`
+   *         is a mid indigo under WHITE text, so hover must go DARKER; dark
+   *         `--primary` is a pale lavender under NEAR-BLACK text, so the same
+   *         move would have collapsed it. Measured, both themes, against the
+   *         label each one actually carries:
+   *
+   *           light  51% → 44%   white on it        7.79:1 → 9.50:1
+   *           dark   72% → 80%   near-black on it   5.61:1 → 8.23:1
+   *
+   *         Since 8 Oct the light primary is the deep indigo (25%), already
+   *         at the dark end of the ramp, so its hover goes LIGHTER (37%):
+   *         white on it 13.82:1 at rest, 9.66:1 on hover — both far past AA.
+   *
+   *         Both hovers are therefore BETTER than their resting state, where
+   *         a single darker value would have taken the dark theme to 3.76:1
+   *         and failed 1.4.3 on hover only — the state least likely to be
+   *         screenshotted.
+   *
+   *     These are NEW tokens. The four frozen in `probe:visual-liveness`
+   *     (`--primary`, `--urgent`, `--success`, `--destructive`) are untouched.
+   *
+   *     The lift, the 2.75rem floor and `active:scale-[0.98]` are untouched —
+   *     they are the India-first thumb affordances, not decoration.
+   */
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground shadow-[var(--shadow-2)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-3)];
+  }
+  .btn-primary:hover { background-color: hsl(var(--primary-hover)); }
+  /* 8 Oct: solid white with a brand edge and brand ink — clearly a button,
+     still one rung under the filled primary. It was translucent white with a
+     grey edge, which read as disabled (COLOUR_DECISIONS #13). */
+  .btn-ghost {
+    @apply btn border border-primary/35 bg-card text-accent-foreground shadow-[var(--shadow-1)]
+           hover:-translate-y-0.5 hover:border-primary/60 hover:bg-accent hover:text-accent-foreground hover:shadow-[var(--shadow-2)];
+  }
+  /**
+   * ⚠️  THIS WAS USED IN ELEVEN FILES AND DEFINED IN NONE.
+   *
+   *     `btn-secondary` appeared on the FAQ editor, the support contact
+   *     form, the photograph editor, the cohort space and leaderboard, and
+   *     four admin queues — every one of them rendering as a bare browser
+   *     button: no padding, no radius, no minimum tap target, no focus
+   *     ring. Tailwind does not warn on an undefined utility; it emits
+   *     nothing, so the class looked deliberate in every file that used it
+   *     and produced no build error anywhere.
+   *
+   *     It is a real rank, not an alias: primary carries the gradient,
+   *     secondary is a solid bordered control for the second action in a
+   *     pair, ghost is the quiet one. Defining it as a copy of ghost would
+   *     have removed the visual distinction eleven authors were reaching
+   *     for, which is why it is its own rule.
+   */
+  .btn-secondary {
+    @apply btn border border-input bg-secondary text-secondary-foreground shadow-[var(--shadow-1)]
+           hover:-translate-y-0.5 hover:border-primary/40 hover:brightness-[0.97] hover:shadow-[var(--shadow-2)];
+  }
+  /* 9 Oct spec: destructive as a SINDOOR OUTLINE on white — a row of solid red Delete buttons was the heaviest thing on a page. The word and the colour still say danger. */
+  .btn-danger { @apply btn border border-destructive bg-card text-destructive shadow-[var(--shadow-1)] hover:-translate-y-0.5 hover:bg-destructive/10; }
+  /* Marigold, for the ONE action that helps a pool form (invite, share).
+     Ink on marigold, 8.26:1 — never white. A deeper marigold edge so the
+     button holds its shape on white, where the fill alone is 2.15:1. */
+  .btn-accent {
+    @apply btn border border-forming-deep/60 bg-forming text-forming-foreground shadow-[var(--shadow-1)]
+           hover:-translate-y-0.5 hover:brightness-[0.97] hover:shadow-[var(--shadow-2)];
+  }
+  /* Small only where a control is genuinely secondary AND not a primary tap
+     target — it still clears 44px on touch via the media query below. */
+  .btn-sm { @apply min-h-[2.25rem] px-3 py-1.5 text-xs; }
+
+  /* 8 Oct: solid, not 95% + blur — on the grey canvas a card is a raised white
+     object; translucent it went muddy and leaned on its hairline. */
+  .card { @apply rounded-2xl border border-border bg-card text-card-foreground shadow-[var(--shadow-1)]; }
+  .card-raised { @apply card shadow-[var(--shadow-2)]; }
+
+  /**
+   * ⚠️  A TAPPABLE CARD IS TINTED; A CONTAINER IS NOT.
+   *
+   *     On a near-white canvas an interactive card still needs a signal that
+   *     it is an object the learner can open, not merely a layout container.
+   *     Rather than tint every surface — which would just move the flat
+   *     sheet up one level — the wash goes only on `.card-interactive`,
+   *     the cards that represent a thing you can open: a class, a pool, a
+   *     partner. That is the Zomato / Swiggy / OYO pattern, and it also
+   *     means the tint carries INFORMATION instead of decoration.
+   *
+   *     The hue comes from `--domain-h` / `--domain-s`, which already
+   *     exist and are already set per learning domain further down this
+   *     file (exam amber, tech indigo, wellness green, vocational orange,
+   *     research cyan). So a feed of mixed domains is genuinely
+   *     multi-coloured with no new palette invented and no new decision
+   *     about what green means.
+   *
+   *     The fallback on `.domain-art` supplies the general slate hue for
+   *     cards outside a domain context, so an untagged card still reads as
+   *     a surface rather than inheriting whatever was last set.
+   *
+   *     97%/99% and not lower: this sits UNDER body text at 13% lightness,
+   *     and a heavier wash starts eating the 17:1 contrast the page just
+   *     gained. Colour on the card, not colour instead of legibility.
+   */
+  .card-interactive {
+    --domain-h: 228;
+    --domain-s: 28%;
+    @apply card block cursor-pointer transition duration-200
+           hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)]
+           focus-visible:border-primary focus-visible:shadow-[var(--shadow-2)]
+           focus-within:border-primary focus-within:shadow-[var(--shadow-2)] active:translate-y-0;
+    /* 8 Oct: 95% → 98.5% (was 97% → 99.5%) so the domain colour is actually
+       seen; body text at 13% lightness still clears AAA on 95%. */
+    background-image: linear-gradient(
+      160deg,
+      hsl(var(--domain-h) var(--domain-s) 95%),
+      hsl(var(--domain-h) var(--domain-s) 98.5%) 62%
+    );
+    border-color: hsl(var(--domain-h) calc(var(--domain-s) - 4%) 84%);
+  }
+  .card-interactive:hover {
+    border-color: hsl(var(--domain-h) var(--domain-s) 68%);
+    background-image: linear-gradient(
+      160deg,
+      hsl(var(--domain-h) var(--domain-s) 93%),
+      hsl(var(--domain-h) var(--domain-s) 98%) 62%
+    );
+  }
+  /* A tinted wash over a dark surface would be a light patch, not an
+     accent, so the dark theme keeps the flat card and leans on its border. */
+  /* The same domain wash for a class row that is NOT itself a link (a
+     learner's own lists, where only the title is): colour without the
+     pointer and lift that would tell them the whole card is a button. */
+  .card-domain {
+    --domain-h: 228;
+    --domain-s: 28%;
+    @apply card;
+    background-image: linear-gradient(
+      160deg,
+      hsl(var(--domain-h) var(--domain-s) 95%),
+      hsl(var(--domain-h) var(--domain-s) 98.5%) 62%
+    );
+    border-color: hsl(var(--domain-h) calc(var(--domain-s) - 4%) 84%);
+  }
+  .dark .card-interactive,
+  .dark .card-interactive:hover,
+  .dark .card-domain {
+    background-image: none;
+    border-color: hsl(var(--border));
+  }
+  /* ⚠️  DENSER ON A PHONE THAN ON A DESKTOP, DELIBERATELY.
+         At p-5 / rounded-3xl this was 20px of padding and 24px of radius on
+         a 360px screen — the width most of this audience actually browses
+         on. Two nested sections cost 80px of horizontal space to say
+         nothing, which is real scroll drag on a slow connection. Tightened
+         to 16px/16px below `sm` and left exactly as it was above it, so the
+         desktop layout is untouched. This is the PhonePe/Groww density
+         argument, and it applies to phones only. */
+  .surface-section {
+    @apply rounded-2xl border border-border/80 bg-card/[0.85] p-4 shadow-[var(--shadow-1)]
+           backdrop-blur-md sm:rounded-3xl sm:p-6;
+    background-image: linear-gradient(145deg, hsl(var(--card) / 0.98), hsl(var(--accent) / 0.42));
+  }
+  /* 8 Oct: a solid white bar on the grey canvas, with a faint brand edge. */
+  .app-header {
+    @apply sticky top-0 z-40 border-b border-primary/15 bg-card shadow-[var(--shadow-1)] print:hidden;
+  }
+
+  .app-shell-main {
+    @apply mx-auto max-w-6xl px-4 py-5 sm:px-5 sm:py-8;
+  }
+
+  /*
+   * ⚠️  FLAT, DEEP, ONE COLOUR. THE GRADIENT HERO WAS THE LOUDEST TELL.
+   *
+   *     This was an indigo→violet diagonal blend with two decorative
+   *     radial circles and a third diagonal sheen layered on top — five
+   *     colour stops across three layers, on the largest element of the
+   *     two most-visited screens. Every review flagged it independently.
+   *
+   *     The observation that decided the replacement: PhonePe is also
+   *     purple and does not read as generated, because it is DEEP and
+   *     FLAT (~38% lightness) rather than mid-tone and blended. A
+   *     gradient is what you reach for when you have not chosen a colour;
+   *     committing to one and using it flat is the choice itself.
+   *
+   *     Note this does NOT pick a new hue — that decision is still open
+   *     and tied to the unsettled product name. It takes the primary the
+   *     product already has (245°) and darkens it to a deliberate surface
+   *     value. When a hue is chosen, one number here changes.
+   *
+   *     White text on this measures **8.9:1** — comfortably AA, and
+   *     better than the blend it replaces, whose lightest stop was the
+   *     weakest point.
+   */
+  .dashboard-hero,
+  .search-hero {
+    @apply relative rounded-3xl border border-white/10 shadow-[var(--shadow-3)];
+    isolation: isolate;
+    /* The brand indigo itself since 8 Oct (was a darkened 245° violet). */
+    background: hsl(231 56% 25%);
+  }
+  .dashboard-hero > *,
+  .search-hero > * {
+    position: relative;
+    z-index: 1;
+  }
+  .search-panel {
+    @apply rounded-2xl border border-primary/15 bg-card/90 shadow-[var(--shadow-2)] backdrop-blur-xl sm:rounded-3xl;
+  }
+  .money-summary {
+    @apply rounded-2xl border border-primary/20 bg-card/95 shadow-[var(--shadow-2)];
+  }
+
+  .action-chip {
+    @apply inline-flex min-h-[2.75rem] shrink-0 items-center justify-center gap-2 rounded-full border border-primary/15
+           bg-accent/75 px-4 py-2 text-sm font-bold text-accent-foreground shadow-[var(--shadow-1)]
+           transition-[transform,box-shadow,border-color,background-color] duration-200 hover:-translate-y-0.5
+           hover:border-primary/35 hover:bg-accent hover:shadow-[var(--shadow-2)] active:translate-y-0
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /*
+   * Flat card, not a tinted gradient. With the orb removed the wash was
+   * the only decoration left, and a metric card's job is to make one
+   * number legible. The `[data-tone]` gradients below are overridden to
+   * flat white for the same reason — grey / green / cream tints with no
+   * semantic basis, one of them spending the enrolment green on
+   * "Learners taught".
+   */
+  .metric-card {
+    @apply relative overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-1)] sm:p-5;
+  }
+  /*
+   * ⚠️  THE ORB IS GONE. It was a 96px coloured circle bleeding off the
+   *     top-right of every metric card — the largest single shape on the
+   *     partner dashboard, carrying no information, sitting beside a
+   *     number that carries all of it. "Abstract circles" was named by
+   *     three separate reviews as template signature, and this was the
+   *     clearest instance left after the heroes were flattened.
+   *
+   *     `::after` is kept as an empty rule rather than deleted so the
+   *     `[data-tone]` overrides below still have something to target if a
+   *     future accent is wanted; they now paint nothing because there is
+   *     no size.
+   */
+  .metric-card::after {
+    content: none;
+  }
+  /*
+   * The tone tints are gone. They were decorative, not semantic — grey,
+   * green and cream assigned by position rather than meaning, which spent
+   * the enrolment green on "Learners taught 2". `data-tone` is left in the
+   * markup so a future semantic accent has an attribute to hang on.
+   */
+  /*
+   * Same change as `.eyebrow`, and it had to be made separately — which is
+   * the lesson. Softening `.eyebrow` left every INLINE
+   * `uppercase tracking-[...]` label untouched, so the partner dashboard
+   * still shouted CLASSES DELIVERED / LEARNERS TAUGHT / LEARNER RATING
+   * while Discover had gone quiet. Checking the rendered screenshot is
+   * what found it; the class-name count said the job was done.
+   */
+  .metric-label { @apply relative z-10 text-xs font-medium tracking-normal text-muted-foreground; }
+  /* `font-bold`, not `font-black`. 900 on a 30px figure was the heaviest
+     thing on any screen that carried one, so a dashboard of four metrics
+     had four co-equal shouts and no reading order. The SIZE already makes
+     a metric dominate; the weight was doing the job twice. */
+  .metric-value { @apply relative z-10 mt-2 text-3xl font-bold tracking-tight; }
+  .metric-note { @apply relative z-10 mt-1 text-xs leading-relaxed text-muted-foreground; }
+
+  .section-heading {
+    @apply flex flex-wrap items-end justify-between gap-3;
+  }
+  .section-heading h2 { @apply mt-1 text-xl font-bold leading-tight sm:text-2xl; }
+  .section-heading p:not(.eyebrow) { @apply mt-1 max-w-3xl text-sm leading-relaxed text-muted-foreground; }
+
+  .reveal-panel {
+    @apply rounded-2xl border border-border/80 bg-card/[0.65] p-3 shadow-[var(--shadow-1)] backdrop-blur-sm;
+  }
+  .reveal-panel > summary {
+    /* `font-semibold`: this is a "show me more" disclosure, not the primary
+       action on the screen, and at 800 it outweighed the heading above the
+       panel it expands. The 2.75rem tap floor is untouched. */
+    @apply flex min-h-[2.75rem] cursor-pointer list-none items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-primary
+           transition-colors hover:bg-accent;
+  }
+  .reveal-panel > summary::-webkit-details-marker { display: none; }
+
+  .empty-state {
+    @apply rounded-3xl border border-primary/20 bg-card/90 shadow-[var(--shadow-2)];
+    background-image:
+      radial-gradient(circle at 94% 4%, hsl(190 75% 50% / 0.12), transparent 14rem),
+      linear-gradient(145deg, hsl(var(--card)), hsl(var(--accent) / 0.68));
+  }
+
+  .filter-check {
+    @apply flex min-h-[2.75rem] items-center gap-2 self-end rounded-xl border border-input bg-muted/60 px-3 py-2 text-sm font-semibold;
+  }
+  .filter-check input { @apply h-4 w-4 accent-[hsl(var(--primary))]; }
+
+  /*
+   * ⚠️  `snap-proximity`, NOT `snap-mandatory`.
+   *
+   *     Mandatory snapping on a seven-item nav fights the user: every small
+   *     drag is yanked to a chip boundary, which feels stuck on a low-end
+   *     phone. Proximity snaps when you let go near an edge and otherwise
+   *     leaves the scroll alone. Mandatory earns its keep in a carousel of
+   *     full-width panes, not a row of links.
+   */
+  .scroll-shelf {
+    @apply -mx-1 flex snap-x snap-proximity gap-3 overflow-x-auto overscroll-x-contain px-1 pb-3
+           [scrollbar-color:hsl(var(--border))_transparent] [scrollbar-width:thin];
+  }
+
+  /*
+   * ⚠️  `text-base` (16px), NOT `text-sm`. THIS IS A BUG FIX, NOT A TASTE
+   *     CHANGE.
+   *
+   *     iOS Safari AUTO-ZOOMS on focus into any input whose font-size is
+   *     below 16px, then leaves the page zoomed. On a phone that means
+   *     every form in the product — sign-up, the OTP box, checkout,
+   *     profile — jumps and reflows the moment somebody taps a field, and
+   *     they have to pinch back out to see the button they were heading
+   *     for. 14px bought a little density and cost the whole mobile form
+   *     experience.
+   *
+   *     Applied at every width rather than `sm:text-sm`: iPads zoom too,
+   *     and a 16px field on desktop costs nothing worth having.
+   */
+  .input {
+    @apply w-full min-h-[2.75rem] rounded-xl border border-input bg-card px-3 py-2 text-base
+           text-foreground outline-none placeholder:text-muted-foreground
+           focus:border-primary focus-visible:ring-2 focus-visible:ring-ring/40
+           disabled:cursor-not-allowed disabled:opacity-60
+           aria-[invalid=true]:border-destructive aria-[invalid=true]:ring-destructive/30;
+  }
+  /*
+   * ⚠️  THE MISSING RUNG. Counted across the product: 1,355 usages of bold
+   *     or heavier, 6 of normal, and ZERO of medium. With nothing between
+   *     body text and extrabold, every label shouts as loudly as the
+   *     heading above it, so nothing can be emphasised relative to
+   *     anything else — which is most of why the screens read as uniform
+   *     and loud rather than as a hierarchy.
+   *
+   *     A form label is the single most repeated piece of secondary text
+   *     in the product, so it is the highest-leverage place to introduce
+   *     weight 500. 14px rather than 12px for the same reason the input
+   *     above moved: these are instructions, not metadata.
+   */
+  .label { @apply mb-1 block text-sm font-medium text-muted-foreground; }
+
+  /*
+   * ⚠️  THE MISSING SIZE RUNG — 15px. THE EXACT SHAPE OF THE `font-medium`
+   *     PROBLEM, ONE AXIS OVER.
+   *
+   *     Counted product-wide: 1,443 `text-sm`, 805 `text-xs`, 18
+   *     `text-base`. ~80% of all text is 12–14px, so on a class card the
+   *     PRICE, the DATE and the SEAT COUNT render at exactly the size of
+   *     the duration and the delivery mode. The three things a learner
+   *     decides on look identical to the two they skim past, and no
+   *     amount of weight fixes that — weight separates a label from a
+   *     heading, it does not separate content from metadata.
+   *
+   *     15px and not 16px, deliberately. Tailwind's preflight leaves `h3`
+   *     at the 1rem root size, so a card title is already 16px; content
+   *     that matches its own heading has no hierarchy either. 15px is a
+   *     clear step above metadata and a clear step below the title.
+   *
+   *     ⚠️  A NAMED CLASS, NOT A REDEFINITION OF `text-sm`. Changing what
+   *         `text-sm` means would move 1,443 usages across ~120 files at
+   *         once, most of which are correct as they are, and nothing in
+   *         the tree could tell you which ones broke. The rung has to be
+   *         opt-in per element or it is a blind find-and-replace with a
+   *         stylesheet in front of it.
+   *
+   *     ⚠️  NOT A COLOUR, DESPITE THE SHAPE OF THE NAME. There is no
+   *         `--content` token and `text-content` is not a Tailwind class;
+   *         this is a SIZE. It is named for the role rather than the
+   *         number so that putting it on a timestamp is visibly wrong at
+   *         the call site.
+   */
+  .text-content { @apply text-[0.9375rem] leading-normal; }
+
+  /*
+   * ⚠️  NO LONGER UPPERCASE OR TRACKED OUT. THAT COMBINATION IS THE TELL.
+   *
+   *     66 of these, roughly one per section, all `text-[11px] extrabold
+   *     uppercase tracking-widest` in the brand colour. Three separate
+   *     reviews named the tracked-out small-caps eyebrow as one of the
+   *     clearest signatures of a generated interface — it is what a
+   *     template does when it needs a section to look designed.
+   *
+   *     Removing 66 elements outright is a per-screen content decision
+   *     and would leave headings unmoored. Removing the SIGNAL costs one
+   *     rule and no layout risk: sentence case, medium weight, normal
+   *     tracking, muted rather than brand-coloured. It still orients; it
+   *     no longer shouts, and it no longer competes with the heading
+   *     directly beneath it for the same attention.
+   */
+  /* 8 Oct: brand INK, not grey — a section now opens in colour. Still sentence
+     case, still 12px medium, so it orients without shouting (COLOUR_DECISIONS #12). */
+  .eyebrow { @apply text-xs font-semibold tracking-normal text-accent-foreground; }
+
+  /*
+   * ⚠️  LARGE HEADINGS NEED NEGATIVE TRACKING; SMALL TEXT DOES NOT.
+   *
+   *     Counted: 56 elements use wide letter-spacing and only 8 headings
+   *     are tightened. Default spacing is drawn for body sizes, so at 30px
+   *     and up the gaps between letters visibly open out — one of the
+   *     clearest differences between a considered interface and a
+   *     generated one, and it costs a single rule rather than touching
+   *     every heading.
+   */
+  /* ⚠️  12 Oct: that was true of Inter, not of Anek. Anek is drawn narrow, and
+         negative tracking on it closed the word spaces (owner: unreadable).
+         Normal spacing at every size. */
+  h1, .text-2xl, .text-3xl, .text-4xl, .text-5xl { letter-spacing: normal; }
+
+  /* 8 Oct: an icon on its own tinted square — presence for a line icon that
+     otherwise floats thin in a white card (COLOUR_DECISIONS #2, #12). */
+  .icon-chip {
+    @apply grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-primary/15 bg-accent text-accent-foreground;
+  }
+
+  /* A chip is a value, not a button, unless it carries an action. */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border bg-muted
+           px-2.5 py-0.5 text-xs font-semibold text-foreground;
+  }
+
+  /*
+   * ⚠️  NOTICE BLOCKS — USED BY 22 FILES, DEFINED NOWHERE UNTIL 3 OCT 2026.
+   *
+   *     `notice-warning`, `notice-info`, `notice-error`, `notice-danger` and
+   *     `notice-success` appear across the login page ("signed out because
+   *     this tab was idle"), the release console ("Money is simulated in this
+   *     environment"), Discover, partner demand, refunds, cohorts and more —
+   *     and no stylesheet defined any of them, so every one rendered as bare
+   *     body text with nothing marking it as a notice. Found in the 3 Oct
+   *     design pass while unifying error presentation.
+   *
+   *     The tinted block below is the pattern the best-styled alerts here
+   *     already used by hand (`rounded-xl border border-destructive/30
+   *     bg-destructive/10 p-3 text-sm`), so defining the class changes those
+   *     22 places to match them rather than inventing a fourth look. Every
+   *     text/tint pair clears 4.5:1 (urgent and destructive were darkened
+   *     for exactly this — see the tokens). Spacing utilities on the element
+   *     still win, because utilities come after components.
+   */
+  /* 9 Oct: every notice carries a SOLID 4px edge in its own colour, so a
+     notice reads as a coloured object at a glance rather than a faint box
+     (owner: "everything looks faded"). */
+  .notice-info {
+    @apply rounded-xl border border-l-4 border-primary/25 border-l-primary bg-accent p-3 text-sm leading-relaxed text-accent-foreground;
+  }
+  /* OPAQUE tints, not `/10` (9 Oct, the owner's screenshot of "You're
+     booked"): a 10% wash is mixed with whatever is beneath it, and on the
+     lavender page leaf turned a grey teal. These are the section-panel
+     tints, so a notice looks the same on the page and inside a card. */
+  .notice-warning {
+    @apply rounded-xl border border-l-4 border-urgent/30 border-l-urgent bg-[hsl(30_92%_92%)] p-3 text-sm leading-relaxed text-urgent;
+  }
+  .notice-error,
+  .notice-danger {
+    @apply rounded-xl border border-l-4 border-destructive/30 border-l-destructive bg-[hsl(10_76%_94%)] p-3 text-sm leading-relaxed text-destructive;
+  }
+  .notice-success {
+    @apply rounded-xl border border-l-4 border-success/30 border-l-success bg-[hsl(148_42%_91%)] p-3 text-sm leading-relaxed text-success;
+  }
+  .chip-brand { @apply chip border-primary/30 bg-accent text-accent-foreground; }
+  .chip-urgent { @apply chip border-transparent bg-[hsl(var(--urgent))] text-[hsl(var(--urgent-foreground))]; }
+  .chip-success { @apply chip border-transparent bg-[hsl(var(--success))] text-[hsl(var(--success-foreground))]; }
+  /* A solid marigold chip for "forming" (ink on marigold, 8.26:1). */
+  .chip-forming { @apply chip border-forming-deep/60 bg-forming text-forming-foreground; }
+  /* A solid indigo chip for a brand state that must read strongly. */
+  .chip-brand-solid { @apply chip border-transparent bg-primary text-primary-foreground; }
+
+  /*
+   * ═══════════════════════════════════════════════════════════════════════
+   *  PAGE HEADER BANDS AND SECTION PANELS (9 Oct 2026) — see PageHeader.tsx
+   * ═══════════════════════════════════════════════════════════════════════
+   *  The owner's repeated complaint, confirmed on the 9 Oct capture: pages
+   *  were tidy but colour-starved. Colour now arrives through STRUCTURE —
+   *  a solid band at the top of every page and tinted section panels that
+   *  white cards sit on. Flat fills only (never the pastel gradient with
+   *  circles, #47). Every text colour below is solid and AA or better.
+   */
+  .page-head { @apply relative mb-6 overflow-hidden rounded-2xl p-6 shadow-[var(--shadow-2)] sm:p-8; }
+  .page-head-title { @apply text-2xl font-bold leading-tight tracking-tight sm:text-3xl; }
+  .page-head-eyebrow { @apply mb-1.5 text-xs font-semibold; }
+  .page-head-text { @apply mt-2 max-w-2xl text-sm leading-relaxed sm:text-base; }
+  .page-head-icon { @apply grid h-12 w-12 shrink-0 place-items-center rounded-2xl; }
+
+  /* brand: deep indigo, white title (13.8:1); eyebrow and text are solid
+     light indigo tints, measured ≥ 9:1 on the band. */
+  .page-head-brand { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .page-head-brand .page-head-title { color: #fff; }
+  .page-head-brand .page-head-eyebrow { color: hsl(227 70% 86%); }
+  .page-head-brand .page-head-text { color: hsl(227 45% 91%); }
+  .page-head-brand .page-head-icon { background: hsl(231 46% 38%); color: #fff; }
+  /* A hairline of marigold along the foot of the brand band: the one bold
+     accent, the way the landing hero uses it. */
+  .page-head-brand::after {
+    content: ""; position: absolute; inset: auto 0 0 0; height: 4px; background: hsl(var(--forming));
+  }
+
+  /* forming: marigold, ink (8.26:1) — a group forming. */
+  .page-head-forming { background: hsl(var(--forming)); color: hsl(var(--forming-foreground)); }
+  .page-head-forming .page-head-title,
+  .page-head-forming .page-head-text { color: hsl(var(--forming-foreground)); }
+  .page-head-forming .page-head-eyebrow { color: hsl(var(--forming-foreground)); }
+  .page-head-forming .page-head-icon { background: hsl(var(--forming-foreground)); color: hsl(var(--forming)); }
+
+  /* calm: indigo tint with a solid indigo edge — money, settings, support,
+     legal. Calm, never grey. */
+  .page-head-calm {
+    background: hsl(229 52% 89%); color: hsl(var(--foreground));
+    border: 1px solid hsl(var(--primary) / 0.22); border-left: 6px solid hsl(var(--primary));
+  }
+  .page-head-calm .page-head-eyebrow { color: hsl(var(--primary-text)); }
+  .page-head-calm .page-head-icon { background: hsl(var(--primary)); color: #fff; }
+
+  /* success: leaf, white text — earned things. */
+  .page-head-success { background: hsl(var(--success)); color: #fff; }
+  .page-head-success .page-head-title { color: #fff; }
+  .page-head-success .page-head-eyebrow,
+  .page-head-success .page-head-text { color: hsl(152 45% 92%); }
+  .page-head-success .page-head-icon { background: hsl(152 60% 19%); color: #fff; }
+
+  /* Buttons that sit ON a brand or success band. */
+  .btn-inverse {
+    @apply btn border border-transparent bg-white text-[hsl(var(--primary))] shadow-[var(--shadow-1)]
+           hover:-translate-y-0.5 hover:shadow-[var(--shadow-2)];
+  }
+  .btn-inverse-ghost {
+    @apply btn border border-white bg-transparent text-white hover:-translate-y-0.5 hover:bg-white/10;
+  }
+  .page-head .btn-inverse:focus-visible,
+  .page-head .btn-inverse-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+  .section-panel { @apply rounded-2xl border p-5 sm:p-6; }
+  .section-panel + .section-panel { @apply mt-5; }
+  .section-panel-title { @apply text-lg font-bold leading-snug text-foreground; }
+  .section-panel-icon { @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl; }
+  /* 228 50% 91%, NOT --accent (94%): the accent tint is all but the canvas (95%) and the first sample showed the panel barely there. */
+  /* EDGES ≥ 2:1 AGAINST THE PAGE (measured 9 Oct, outside review: "a tint on
+     the lavender page may not read as a panel"). The fills alone separate by
+     1.04–1.14:1 in luminance — leaf, orange and marigold differ from lavender
+     mostly in hue, which a contrast ratio does not see — so the border does
+     the separating: brand 2.49, leaf 2.02, orange 2.03, marigold 2.07. */
+  .section-panel-brand { background: hsl(229 52% 89%); border-color: hsl(var(--primary) / 0.4); }
+  .section-panel-brand .section-panel-icon { background: hsl(var(--primary)); color: #fff; }
+  .section-panel-forming { background: hsl(var(--forming-tint)); border-color: hsl(var(--forming-deep) / 0.55); }
+  .section-panel-forming .section-panel-icon { background: hsl(var(--forming)); color: hsl(var(--forming-foreground)); }
+  /* Explicit tints, not /10 alphas: on the grey canvas an alpha tint went muddy (9 Oct sample). */
+  .section-panel-success { background: hsl(148 42% 91%); border-color: hsl(var(--success) / 0.5); }
+  .section-panel-success .section-panel-icon { background: hsl(var(--success)); color: #fff; }
+  .section-panel-urgent { background: hsl(30 92% 92%); border-color: hsl(var(--urgent) / 0.5); }
+  .section-panel-urgent .section-panel-icon { background: hsl(var(--urgent)); color: hsl(var(--urgent-foreground)); }
+  .section-panel-plain { @apply bg-card shadow-[var(--shadow-1)]; border-color: hsl(var(--border)); }
+  .section-panel-plain .section-panel-icon { background: hsl(var(--primary)); color: #fff; }
+
+  /* Money held for you: calm indigo panel with a solid edge (was a grey
+     `bg-muted` box). Returned to you: leaf. Amounts stay plain ink. */
+  .money-held { @apply rounded-xl border border-l-4 border-primary/25 border-l-primary bg-accent p-4; }
+  .money-returned { @apply rounded-xl border border-l-4 border-success/30 border-l-success bg-success/10 p-4; }
+
+  /**
+   * The money treatment. An amount is the thing a payment screen exists to
+   * communicate, so it gets tabular figures (digits stop jittering as they
+   * change) and never wraps mid-number.
+   */
+  /*
+   * ⚠️  `font-semibold`, NOT `font-extrabold` — AND THIS IS THE HIGHEST-REACH
+   *     LINE IN THE RESTRAINT PASS.
+   *
+   *     `.amount` is the shared money treatment, so one weight here moves
+   *     every price, total, payout and refund figure in the product at once.
+   *     At 800 an amount outweighed the class title it belonged to, which
+   *     inverted the hierarchy on exactly the cards where the title is the
+   *     thing being chosen and the price is the qualifier.
+   *
+   *     ⚠️  WEIGHT ONLY. No value, no colour token and no format changed
+   *         here: `tabular-nums`, `whitespace-nowrap` and `tracking-tight`
+   *         are the money guarantees (digits that do not jitter, numbers
+   *         that never wrap mid-figure) and they are untouched.
+   */
+  .amount { @apply whitespace-nowrap font-semibold tabular-nums tracking-tight; }
+
+  /*
+   * ═════════════════════════════════════════════════════════════════════════
+   *  THE TYPOGRAPHY SCALE, AS SIX NAMED ROLES.
+   * ═════════════════════════════════════════════════════════════════════════
+   *
+   *  The problem these solve is not that any single element was wrong — it
+   *  is that the product had 388 `font-extrabold` and 21 `font-black`, and
+   *  207 of the extrabolds carried NO SIZE CLASS AT ALL. A card title, a
+   *  section heading, a status chip and a price therefore rendered at the
+   *  same 16px/800 and there was no rung between them. Nothing could be
+   *  emphasised relative to anything else, which is the whole of why the
+   *  screens read as loud rather than as a hierarchy.
+   *
+   *  Named for the ROLE, not the values, for the same reason `.text-content`
+   *  is: `class="price"` on a timestamp is visibly wrong at the call site,
+   *  whereas `class="text-sm font-semibold"` is not wrong anywhere and so
+   *  drifts. Six roles, one weight each, and the step between any two
+   *  adjacent rungs is a step a reader can actually see.
+   *
+   *  ⚠️  `.eyebrow` and `.metric-label` ALREADY EXIST and are deliberately
+   *      NOT re-stated here — both were de-capsed (sentence case, medium
+   *      weight, normal tracking) earlier and re-declaring them would
+   *      silently undo that. They are rungs 0 of this same scale.
+   *
+   *  ⚠️  `.btn` KEEPS `font-bold` AND ITS 2.75rem FLOOR. A button is not
+   *      text; it is a thumb target on a phone in India, and its weight is
+   *      an affordance rather than emphasis. Nothing here applies to it.
+   */
+  /* The one `<h1>` on a page. `sm:` step because 30px is too large at 360px. */
+  .page-title { @apply text-2xl font-bold tracking-tight sm:text-3xl; }
+  /* An `<h2>` that opens a section. One rung under the page title. */
+  /* 8 Oct: a short brand accent bar before a section heading — the cue that a
+     designer, not a default, decided where sections start. */
+  .section-title { @apply text-lg font-bold sm:text-xl; }
+  .section-title::before {
+    content: "";
+    display: inline-block;
+    width: 0.3rem;
+    height: 1.05em;
+    margin-right: 0.55rem;
+    border-radius: 9999px;
+    vertical-align: -0.16em;
+    background: hsl(var(--primary));
+  }
+  /* The `<h3>` naming a card's subject. `leading-snug` because these clamp
+     to two lines and default leading opens a visible gap between them. */
+  .card-title { @apply text-base font-semibold leading-snug; }
+  /* Money in a card or a row. `.amount` remains the richer treatment for a
+     figure a payment screen is ABOUT; this is a price as a qualifier. */
+  .price { @apply text-sm font-semibold tabular-nums; }
+  /* Metadata that qualifies a decision without being it. */
+  .meta { @apply text-sm text-muted-foreground; }
+  /* A chip's text. `font-medium` and NOT uppercase/tracked-out: see the note
+     on `.eyebrow` for why that combination is the tell. */
+  .badge-label { @apply text-xs font-medium; }
+}
+
+
+@media (max-width: 639px) {
+  /*
+   * The sentence under a metric ("completed learning experiences") is
+   * explanation, not data. On a phone three of them cost more height than
+   * the numbers they describe, and the label already says what the figure
+   * is. Desktop keeps them.
+   */
+  .metric-note { display: none; }
+
+  /*
+   * ⚠️  A CHIP SLICED MID-WORD READS AS BROKEN, NOT AS SCROLLABLE.
+   *
+   *     `.scroll-shelf` is a deliberate horizontal scroller that wraps at
+   *     `sm` and above, so nothing was clipped — but on a phone it showed
+   *     "Earnings · Getting paid · Wh" with four entries off-screen and NO
+   *     affordance. The thin scrollbar it declares is an overlay scrollbar
+   *     on iOS and Android: invisible until you already scroll, which is
+   *     too late to tell you that you can.
+   *
+   *     The fade makes the cut legible as "more this way". Applied only
+   *     below `sm`, because from `sm` up the shelf is `flex-wrap` and there
+   *     is nothing to scroll.
+   *
+   *     Former trade, now retired: the fade used to persist when scrolled
+   *     fully right, so the last chip stayed softened with nothing left to
+   *     reveal — an affordance pointing at nothing, and a readability cost
+   *     on the item a person had just scrolled to reach.
+   *
+   *     `animation-timeline: scroll(self inline)` drives the fade from the
+   *     element's own scroll position, with no JS and no listener. It is
+   *     behind `@supports`, so a browser without scroll-driven animations
+   *     keeps exactly the previous behaviour rather than losing the
+   *     affordance altogether — the fade is worth more than its edge case.
+   *
+   *     `--shelf-fade` is registered with `@property` at the bottom of this
+   *     file because an unregistered custom property is not interpolable:
+   *     it would jump from 2.25rem to 0 rather than ease out.
+   */
+  .scroll-shelf {
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--shelf-fade, 2.25rem)), transparent 100%);
+            mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--shelf-fade, 2.25rem)), transparent 100%);
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes shelf-fade-clear {
+      /* Hold the hint for most of the travel, then clear it as the end
+         arrives — so it reads as "more this way", not as a permanent blur. */
+      0%, 80% { --shelf-fade: 2.25rem; }
+      100%    { --shelf-fade: 0rem; }
+    }
+    .scroll-shelf {
+      animation: shelf-fade-clear linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* (3 Oct 2026) The `.search-result-card .domain-art` override that made the
+     search band 64px on phones — taller than its own `compact` h-12 — is
+     gone: search results now use the 6px `rule`, like the class cards. */
+  .app-header > div { min-height: 3.75rem; }
+
+  /* ═════════════════════════════════════════════════════════════════════
+   *  `.list-compact` — DISCOVER BECOMES A LIST BELOW `sm`
+   * ═════════════════════════════════════════════════════════════════════
+   *
+   *  Discover at 360px is one column of tall posters; the landing page
+   *  measured ~26 phone screens and reviews called it scrolling fatigue.
+   *  This turns the column into a list. Above `sm` the whole block is
+   *  inert, so the two-up grid and every desktop layout are unchanged.
+   *
+   *  ⚠️  OPT-IN, ON THE GRID, NOT ON THE CARD. `SessionCard`,
+   *      `CampaignCard` and `SeriesCard` are also rendered by the landing
+   *      page, the partner dashboard, `/progress`, `/search` and
+   *      `LearnerHome`. Density is a property of THIS FEED — a page that
+   *      shows three cards does not have a scrolling problem and should
+   *      not silently inherit a fix for one. So the class goes on the
+   *      Discover grids and the cards stay ignorant of it.
+   *
+   *  ⚠️  WHAT IT MUST NOT TOUCH, because these two are the meaning:
+   *      the 6px track rule (`DomainArtwork rule`) and the seat-fill bar.
+   *      Everything reclaimed below is padding, inter-row rhythm, or an
+   *      affordance a touch screen cannot use.
+   *
+   *  `.card-body` and `.card-affordance` are HOOKS — they carry no styles
+   *  anywhere else in this file and exist so these rules can target a row
+   *  by name instead of by `> div:last-child`, which breaks the day
+   *  somebody adds a wrapper.
+   */
+  .list-compact { gap: 0.5rem; }
+
+  /* 20px of padding on a 360px screen is 11% of the width, twice. */
+  .list-compact .card-body { padding: 0.75rem 0.875rem; }
+
+  /*
+   * The rows are spaced with `mt-2` / `mt-2.5` / `mt-3` utilities
+   * (specificity 0,1,0). Two classes plus a child combinator is 0,2,0, so
+   * this wins on specificity rather than on source order — which matters
+   * because Tailwind emits utilities after this file's components.
+   */
+  .list-compact .card-body > * + * { margin-top: 0.3125rem; }
+
+  /*
+   * Two lines, then ellipsis. A long exam title runs to four or five lines
+   * at 360px and becomes most of its own card; the card opens to the full
+   * one, and `aria-label` already carries it whole for a screen reader.
+   */
+  .list-compact .card-body h3 {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /*
+   * ⚠️  THE HOVER AFFORDANCE IS DEAD WEIGHT ON A PHONE, AND IT IS ~30px
+   *     ON EVERY CARD.
+   *
+   *     It is a quiet arrow that "slides and turns primary with the
+   *     card's own hover/focus". A coarse pointer has neither state, so
+   *     on the device most of this audience uses it is a static grey word
+   *     that never does the one thing it was kept for. The card is
+   *     already a single `<Link>` whose `aria-label` ends "Open class",
+   *     and a bordered row with a title and a price is understood as
+   *     tappable in every app this audience already has.
+   *
+   *     Hidden only inside `.list-compact`: on desktop, where hover
+   *     exists, it still earns its place.
+   */
+  .list-compact .card-affordance { display: none; }
+}
+
+.dark .empty-state,
+.dark .surface-section {
+  background-image: none;
+}
+.dark .metric-card,
+.dark .metric-card[data-tone] {
+  background: hsl(var(--card));
+}
+.dark .dashboard-hero,
+.dark .search-hero {
+  border-color: hsl(var(--border));
+}
+
+/**
+ * ⚠️  COARSE POINTERS GET THE FLOOR BACK. A `.btn-sm` on a phone is still a
+ *     thumb target; only a mouse gets the compact version.
+ */
+@media (pointer: coarse) {
+  .btn-sm { min-height: 2.75rem; }
+}
+
+::selection {
+  background: rgba(75, 63, 212, 0.18);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/**
+ * Domain artwork is a SECONDARY semantic accent, not a competing brand
+ * system. Every card keeps the same shell and action colour; these restrained
+ * tints help a learner distinguish an exam class from tech/wellness at a
+ * glance, the way media/travel shelves use cover families without recolouring
+ * every button.
+ */
+.domain-art {
+  --domain-h: 245;
+  --domain-s: 63%;
+  --domain-l: 54%;
+  color: hsl(var(--domain-h) var(--domain-s) 28%);
+  background:
+    linear-gradient(135deg,
+      hsl(var(--domain-h) var(--domain-s) 96%),
+      hsl(var(--domain-h) calc(var(--domain-s) - 10%) 89%));
+  border-bottom: 1px solid hsl(var(--border));
+}
+.domain-art[data-domain="exam"] { --domain-h: 37; --domain-s: 86%; --domain-l: 48%; }
+.domain-art[data-domain="tech"] { --domain-h: 245; --domain-s: 63%; --domain-l: 54%; }
+.domain-art[data-domain="wellness"] { --domain-h: 154; --domain-s: 48%; --domain-l: 42%; }
+.domain-art[data-domain="vocational"] { --domain-h: 20; --domain-s: 80%; --domain-l: 50%; }
+.domain-art[data-domain="career"] { --domain-h: 305; --domain-s: 52%; --domain-l: 46%; }
+.domain-art[data-domain="research"] { --domain-h: 190; --domain-s: 65%; --domain-l: 42%; }
+.domain-art[data-domain="general"] { --domain-h: 228; --domain-s: 28%; --domain-l: 48%; }
+
+/**
+ * ⚠️  THE SAME SIX HUES, AVAILABLE TO ANYTHING THAT DECLARES ITS DOMAIN.
+ *
+ *     The six rules above are scoped to `.domain-art`, which was right
+ *     while the artwork block was the only thing that wanted a hue.
+ *     `.card-interactive` now wants one too, for its background wash, and
+ *     a card is not a `.domain-art`. Rather than duplicate the values into
+ *     the card rule — where they would drift — the attribute alone carries
+ *     them.
+ *
+ *     Added rather than replacing the scoped rules: `.domain-art[data-domain]`
+ *     is more specific and keeps winning inside the artwork, so this cannot
+ *     change how any existing header renders. A card and its own artwork
+ *     header therefore resolve to the SAME hue, which is the point — two
+ *     halves of one card in two different colours would look like a bug.
+ */
+[data-domain="exam"] { --domain-h: 37; --domain-s: 86%; --domain-l: 48%; }
+[data-domain="tech"] { --domain-h: 245; --domain-s: 63%; --domain-l: 54%; }
+[data-domain="wellness"] { --domain-h: 154; --domain-s: 48%; --domain-l: 42%; }
+[data-domain="vocational"] { --domain-h: 20; --domain-s: 80%; --domain-l: 50%; }
+[data-domain="career"] { --domain-h: 305; --domain-s: 52%; --domain-l: 46%; }
+[data-domain="research"] { --domain-h: 190; --domain-s: 65%; --domain-l: 42%; }
+[data-domain="general"] { --domain-h: 228; --domain-s: 28%; --domain-l: 48%; }
+
+/*
+ * ⚠️  7 OCT VISUAL-WEIGHT PASS — SEARCH RESULTS ONLY, ON THE SAME MECHANISM.
+ *
+ *     A class or pool is tinted by its learning domain (above). A partner or
+ *     a note has no domain, so it fell to `general` slate and read as a plain
+ *     white card beside a tinted one — and every kind wore the same purple
+ *     icon, so kinds could not be told apart without reading the label (two
+ *     outside reviews and Gemini, 7 Oct). The KIND tints those two here,
+ *     through `--domain-h`, so no second colour system exists: partner a calm
+ *     blue, note a quiet lavender. Same 97%/99% lightness as every wash, so
+ *     body text keeps its contrast. `.search-result-card[data-kind]` is more
+ *     specific than `[data-domain]`, which is what lets the kind win.
+ *
+ *     The icon chip takes the card's own hue, so the chip says the same thing
+ *     as the surface. A QUIET card (a labelled extra beside the results) gives
+ *     up its wash and its shadow: present, but visibly not a main result.
+ *     Checkout, receipts, trust and admin never use these — calm is right there.
+ */
+/*
+ * ⚠️  8 OCT: THE 99 BARE CENTRED STATES BECOME A DESIGNED PANEL, IN ONE RULE.
+ *
+ *     "Sign in to join", "This class cannot be paid for right now", "Nothing
+ *     here yet", "This feature is not available" — 99 places in 71 pages are
+ *     a centred column of plain text floating on the canvas, which every
+ *     review called the most unfinished-looking part of the product ("reads
+ *     as nothing loaded, not intentionally empty"). They share one markup
+ *     pattern, so one rule gives every one of them a surface: white card,
+ *     soft brand wash, edge, elevation. Unlayered so it outranks the `py-*`
+ *     utilities it has to soften; markup and copy untouched. Matched by
+ *     ATTRIBUTE, not `.mx-auto`: Tailwind folds any rule naming a utility class
+ *     into that utility, and `.app-shell-main` applies `mx-auto` — a cycle.
+ */
+.app-shell-main > div[class~="mx-auto"][class~="text-center"]:is([class~="max-w-sm"], [class~="max-w-md"], [class~="max-w-lg"]):is([class~="py-10"], [class~="py-12"], [class~="py-16"]) {
+  margin-top: 1.5rem;
+  padding: 2.25rem 1.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid hsl(var(--primary) / 0.16);
+  background-color: hsl(var(--card));
+  background-image:
+    radial-gradient(circle at 50% -10%, hsl(var(--accent)) 0, transparent 13rem),
+    linear-gradient(180deg, hsl(var(--card)), hsl(var(--card)));
+  box-shadow: var(--shadow-2);
+}
+@media (min-width: 640px) {
+  .app-shell-main > div[class~="mx-auto"][class~="text-center"]:is([class~="max-w-sm"], [class~="max-w-md"], [class~="max-w-lg"]):is([class~="py-10"], [class~="py-12"], [class~="py-16"]) {
+    margin-top: 2.5rem;
+    padding: 2.75rem 2rem;
+  }
+}
+
+.search-result-card[data-kind="mentor"] { --domain-h: 212; --domain-s: 58%; }
+.search-result-card[data-kind="note"],
+.search-result-card[data-kind="peer"] { --domain-h: 262; --domain-s: 26%; }
+.result-kind-chip {
+  background-color: hsl(var(--domain-h) var(--domain-s) 91%);
+  color: hsl(var(--domain-h) var(--domain-s) 32%);
+}
+.dark .result-kind-chip {
+  background-color: hsl(var(--domain-h) 30% 24%);
+  color: hsl(var(--domain-h) 70% 82%);
+}
+.search-result-card[data-quiet="true"],
+.search-result-card[data-quiet="true"]:hover {
+  background-image: none;
+  background-color: hsl(var(--card));
+  box-shadow: none;
+}
+
+.domain-art__orb {
+  position: absolute;
+  border-radius: 9999px;
+  background: hsl(var(--domain-h) var(--domain-s) var(--domain-l) / .16);
+}
+.domain-art__orb--one { width: 7rem; height: 7rem; right: -1rem; top: -3.5rem; }
+.domain-art__orb--two { width: 4.5rem; height: 4.5rem; left: 38%; bottom: -3.2rem; }
+.domain-art__sparkle { color: hsl(var(--domain-h) var(--domain-s) 42% / .72); }
+.dark .domain-art {
+  color: hsl(var(--domain-h) calc(var(--domain-s) - 4%) 80%);
+  background:
+    linear-gradient(135deg,
+      hsl(var(--domain-h) 25% 18%),
+      hsl(var(--domain-h) 22% 13%));
+}
+.dark .domain-art__orb { background: hsl(var(--domain-h) var(--domain-s) 65% / .12); }
+
+/*
+ * ⚠️  REGISTERED, BECAUSE AN UNREGISTERED CUSTOM PROPERTY CANNOT BE
+ *     INTERPOLATED.
+ *
+ *     `--shelf-fade` drives the edge fade on `.scroll-shelf` from the
+ *     element's own scroll position. Without `@property` the browser
+ *     treats it as an untyped token and SWITCHES it at the halfway point
+ *     instead of easing it, so the hint would pop off rather than clear.
+ *     Declaring the syntax as `<length>` is what makes it animatable.
+ *
+ *     Top level on purpose: `@property` is not allowed inside `@layer`.
+ */
+@property --shelf-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 2.25rem;
+}

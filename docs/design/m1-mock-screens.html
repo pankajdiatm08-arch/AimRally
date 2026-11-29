@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>M1 Mock Screens — Critical Path</title>
+<style>
+:root{
+  --ink:#14162e;--ink2:#2a2d52;--mut:#63678a;--line:#e5e6ef;--paper:#f8f9fc;--white:#fff;
+  --brand:#4b3fd4;--brand-d:#342b9e;--brand-s:#e9e7fb;
+  --gold:#b98a2b;--gold-s:#fdf6e3;
+  --ok:#15803d;--ok-s:#e8f6ed;--warn:#b45309;--warn-s:#fdf3e3;--bad:#b91c1c;--bad-s:#fbeaea;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;font-size:15px}
+.serif{font-family:"Iowan Old Style",Georgia,serif}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+*:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.strip{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:7px}
+.strip b{color:#f0d99a}
+header{position:sticky;top:0;z-index:50;background:rgba(248,249,252,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800}
+.mk{width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:15px}
+.tabs{display:flex;gap:3px;flex-wrap:wrap}
+.tab{cursor:pointer;padding:6px 10px;border-radius:8px;font-size:12.5px;font-weight:600;color:var(--mut);white-space:nowrap}
+.tab:hover{background:var(--brand-s);color:var(--brand-d)}
+.tab.on{background:var(--ink);color:#fff}
+
+.eyebrow{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-d)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:700;border:1px solid transparent;cursor:pointer;background:none;font-family:inherit}
+.btn.p{background:var(--brand);color:#fff}.btn.p:hover{background:var(--brand-d)}
+.btn.g{border-color:var(--line);color:var(--ink)}.btn.g:hover{border-color:var(--brand)}
+.btn.d{background:var(--ink);color:#fff}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.in,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:14px;background:#fff;font-family:inherit;color:var(--ink)}
+.fl{display:block;margin-bottom:13px}
+.fl>span{display:block;font-size:12.5px;font-weight:700;margin-bottom:4px}
+.hint{font-size:11.5px;color:var(--mut);margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700}
+.p-b{background:var(--brand-s);color:var(--brand-d)}.p-ok{background:var(--ok-s);color:var(--ok)}
+.p-w{background:var(--warn-s);color:var(--warn)}.p-bad{background:var(--bad-s);color:var(--bad)}
+.p-g{background:var(--gold-s);color:var(--gold)}.p-n{background:#eef0f6;color:var(--mut)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mut{color:var(--mut)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.bar{height:7px;border-radius:99px;background:#eceef5;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.bar i.gold{background:var(--gold)}
+.scr{display:none;padding:26px 0 60px}.scr.on{display:block}
+h1.t{font-size:25px;letter-spacing:-.02em;margin-bottom:3px}
+.sub{color:var(--mut);font-size:13.5px;margin-bottom:20px}
+.note{background:var(--gold-s);border:1px solid #ecdcae;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#6b5115}
+.ac{font-family:ui-monospace,monospace;font-size:10.5px;color:var(--mut);background:#f1f2f8;border-radius:5px;padding:1px 6px}
+.ms{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:9px;padding:6px 9px;background:#fff}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.avatar{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);padding:7px 9px;border-bottom:1px solid var(--line)}
+td{padding:9px;border-bottom:1px solid var(--line)}
+.chat{height:190px;overflow-y:auto;background:#fbfbfe;border:1px solid var(--line);border-radius:10px;padding:10px}
+.msg{max-width:82%;padding:6px 10px;border-radius:11px;font-size:13px;margin-bottom:7px;background:#eef0f6}
+.msg.me{background:var(--brand-s);margin-left:auto}
+.msg b{display:block;font-size:10.5px;color:var(--mut);font-weight:700}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="strip"><b>M1 MOCK SCREENS</b> — critical path to a free session unlocked by peer invites. Static mockups, not a live app. <span class="mut" style="color:#9aa">Click the tabs.</span></div>
+
+<header><div class="wrap hd">
+  <div class="logo"><div class="mk">M</div><div>MentorPool<div style="font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:#8b90ad;font-weight:600">M1 critical path</div></div></div>
+  <div class="tabs">
+    <span class="tab on" onclick="go('discover',this)">1 Discover</span>
+    <span class="tab" onclick="go('login',this)">2 Login</span>
+    <span class="tab" onclick="go('verify',this)">3 Verify</span>
+    <span class="tab" onclick="go('adminq',this)">4 Admin</span>
+    <span class="tab" onclick="go('create',this)">5 Create</span>
+    <span class="tab" onclick="go('noresult',this)">6 No result</span>
+    <span class="tab" onclick="go('demand',this)">7 Request</span>
+    <span class="tab" onclick="go('pool',this)">8 Pool</span>
+    <span class="tab" onclick="go('mentorfeed',this)">9 Demand feed</span>
+    <span class="tab" onclick="go('room',this)">10 Session</span>
+  </div>
+</div></header>
+
+<!-- ══════════ 1. DISCOVER ══════════ -->
+<div id="discover" class="scr on"><div class="wrap">
+  <div class="eyebrow">S5.1 · S5.2</div>
+  <h1 class="t serif">Find a session</h1>
+  <p class="sub">Search across titles, syllabus tags, milestone text and mentor credentials. <span class="ac">F4.1 F13.3</span></p>
+
+  <div class="card" style="padding:14px;margin-bottom:16px">
+    <div class="grid" style="grid-template-columns:2.2fr 1fr 1fr 1fr">
+      <label class="fl" style="margin:0"><span>Search</span><input class="in" value="answer writing" ></label>
+      <label class="fl" style="margin:0"><span>Vertical</span><select class="in"><option>All active</option><option selected>BPSC</option><option>BHU Entrance</option><option>CUET</option></select></label>
+      <label class="fl" style="margin:0"><span>Language</span><select class="in"><option>Any</option><option selected>Hindi</option><option>English</option></select></label>
+      <label class="fl" style="margin:0"><span>Group size</span><select class="in"><option>Any</option><option>Small (1–20)</option></select></label>
+    </div>
+    <div class="row" style="margin-top:11px">
+      <span class="mut" style="font-size:12.5px">3 results · sorted by relevance</span>
+      <div style="display:flex;gap:7px;align-items:center">
+        <select class="in" style="width:auto;padding:5px 9px;font-size:12.5px"><option>Most relevant</option><option>Closing soon</option><option>Price: low to high</option><option>Highest rated</option><option>Newest</option></select>
+        <select class="in" style="width:auto;padding:5px 9px;font-size:12.5px"><option>10</option><option>25</option><option>50</option></select>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" style="padding:16px">
+      <div class="row" style="align-items:flex-start">
+        <div><div class="eyebrow">BPSC · Mains</div><h3 class="serif" style="font-size:17px;margin-top:3px">Why your mains answers aren't scoring</h3></div>
+        <span class="pill p-ok">FREE</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div style="display:flex;gap:7px;align-items:center"><span class="avatar">AK</span>
+          <div style="font-size:12.5px"><b>A. Kumar</b><div class="mut" style="font-size:11.5px">BPSC 2024 Mains Qualifier ✓</div></div></div>
+        <span class="pill p-n">4 reviews</span>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px" class="mut">
+          <span class="pill p-b">🎥 Video</span><span class="pill p-b">Hindi</span><span class="pill p-b">Chat questions</span><span class="pill p-b">90 min</span>
+        </div>
+        <div class="row" style="margin-top:11px;font-size:12.5px"><span>14 of 20 joined · <b>runs at 5</b></span><span class="mut">Sat 9 Aug, 7:00 PM IST</span></div>
+        <div class="bar" style="margin-top:6px"><i style="width:70%"></i></div>
+        <button class="btn p sm" style="width:100%;margin-top:12px" onclick="go('room',null)">Reserve free seat →</button>
+      </div>
+    </div>
+
+    <div class="card" style="padding:16px">
+      <div class="row" style="align-items:flex-start">
+        <div><div class="eyebrow">BHU · UET</div><h3 class="serif" style="font-size:17px;margin-top:3px">Last-60-days strategy reset</h3></div>
+        <span class="pill p-ok">FREE</span>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div style="display:flex;gap:7px;align-items:center"><span class="avatar">SD</span>
+          <div style="font-size:12.5px"><b>S. Devi</b><div class="mut" style="font-size:11.5px">BHU UET 2025 Qualifier ✓</div></div></div>
+        <span class="pill p-w">New mentor</span>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:11.5px">
+          <span class="pill p-b">🔊 Audio only</span><span class="pill p-b">Hindi</span><span class="pill p-b">Two-way</span><span class="pill p-b">60 min</span>
+        </div>
+        <div class="row" style="margin-top:11px;font-size:12.5px"><span>3 of 15 joined · <b>runs at 5</b></span><span class="mut">Sun 10 Aug, 11:00 AM</span></div>
+        <div class="bar" style="margin-top:6px"><i style="width:20%"></i></div>
+        <button class="btn g sm" style="width:100%;margin-top:12px">Reserve free seat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:16px"><b>Design note.</b> "Runs at 5" is the flexible floor — visible before joining, so nobody is waiting on a target that may never fill. Mode, language and interaction style are all declared upfront <span class="ac">F25.2 F39.1</span>.</div>
+</div></div>
+
+<!-- ══════════ 2. LOGIN ══════════ -->
+<div id="login" class="scr"><div class="wrap" style="max-width:420px">
+  <div class="eyebrow">S2.1 · S2.3</div>
+  <h1 class="t serif">Sign in</h1>
+  <p class="sub">Passwordless. Phone verification is required for mentors. <span class="ac">F2.1 F41.3</span></p>
+  <div class="card" style="padding:20px">
+    <label class="fl"><span>Email</span><input class="in" placeholder="you@email.com"></label>
+    <button class="btn p" style="width:100%">Send login link</button>
+    <div class="row" style="margin:16px 0"><div style="flex:1;height:1px;background:var(--line)"></div><span class="mut" style="font-size:11.5px">OR</span><div style="flex:1;height:1px;background:var(--line)"></div></div>
+    <label class="fl"><span>Mobile number</span><input class="in" placeholder="+91 00000 00000"></label>
+    <button class="btn g" style="width:100%">Send OTP</button>
+    <p class="hint" style="margin-top:13px">New accounts start as a learner. Mentors are promoted after verification.</p>
+  </div>
+  <div class="note" style="margin-top:14px"><b>Lead time warning.</b> SMS OTP needs DLT template registration in India — 1–3 weeks. Apply before you need it <span class="ac">ADR-015</span>.</div>
+</div></div>
+
+<!-- ══════════ 3. VERIFY ══════════ -->
+<div id="verify" class="scr"><div class="wrap" style="max-width:600px">
+  <div class="eyebrow">S3.1</div>
+  <h1 class="t serif">Mentor verification</h1>
+  <p class="sub">Your qualification is checked before any session goes live. <span class="ac">F2.1 F2.4</span></p>
+  <div class="card" style="padding:20px">
+    <div class="grid g2" style="gap:0 14px">
+      <label class="fl"><span>Exam / domain</span><select class="in"><option selected>BPSC</option><option>BHU Entrance</option><option>CUET</option></select></label>
+      <label class="fl"><span>Year</span><input class="in" value="2024"></label>
+    </div>
+    <label class="fl"><span>Claimed title <span class="mut" style="font-weight:400">— shown publicly if approved</span></span>
+      <input class="in" value="BPSC 2024 Mains Qualifier">
+      <span class="hint">⚠ Your public title is locked to the exact approved wording. You cannot later display "Topper" if this says "Qualifier". <span class="ac">F41.4</span></span></label>
+    <div class="grid g2" style="gap:0 14px">
+      <label class="fl"><span>Selection stage</span><select class="in"><option>Qualified prelims</option><option selected>Wrote mains</option><option>Interviewed</option><option>Finally selected</option></select></label>
+      <label class="fl"><span>Service status</span><select class="in" id="svc" onchange="svcw()"><option value="a" selected>Selected, not joined</option><option value="s">Serving government</option><option value="r">Retired</option><option value="p">Private sector</option><option value="t">Student</option></select></label>
+    </div>
+    <div id="svcw"></div>
+    <div class="grid g2" style="gap:0 14px">
+      <label class="fl"><span>Result document</span><input type="file" class="in" style="padding:7px"><span class="hint">Private storage. Never public.</span></label>
+      <label class="fl"><span>Government ID</span><input type="file" class="in" style="padding:7px"><span class="hint">Deleted after the retention period.</span></label>
+    </div>
+    <label class="fl"><span>Best-shot demo recording <span class="mut" style="font-weight:400">— optional</span></span>
+      <input type="file" class="in" style="padding:7px">
+      <span class="hint">One recording of you teaching at your best. Optional, but it's how a new mentor earns their first bookings. Not required if your credential speaks for itself.</span></label>
+    <button class="btn p" style="width:100%">Submit for verification</button>
+    <p class="hint" style="margin-top:9px">Reviewed in 1–2 days. You'll be notified. You can create <b>free</b> sessions as soon as you're approved; paid sessions need payout KYC.</p>
+  </div>
+</div></div>
+
+<!-- ══════════ 4. ADMIN QUEUE ══════════ -->
+<div id="adminq" class="scr"><div class="wrap">
+  <div class="eyebrow">S3.2 · S12.1</div>
+  <h1 class="t serif">Verification queue</h1>
+  <p class="sub">Every decision is audited — actor, reason, timestamp, immutable. <span class="ac">F2.3 F40.3</span></p>
+
+  <div class="grid g3" style="margin-bottom:16px">
+    <div class="card" style="padding:13px"><div class="mut" style="font-size:11.5px">Pending verifications</div><div style="font-size:23px;font-weight:800">2</div></div>
+    <div class="card" style="padding:13px"><div class="mut" style="font-size:11.5px">At-risk sessions</div><div style="font-size:23px;font-weight:800;color:var(--warn)">1</div></div>
+    <div class="card" style="padding:13px"><div class="mut" style="font-size:11.5px">Safety reports</div><div style="font-size:23px;font-weight:800">0</div></div>
+  </div>
+
+  <div class="card" style="padding:18px;margin-bottom:12px">
+    <div class="row">
+      <div><h3 style="font-size:16px;font-weight:800">BPSC 2024 Mains Qualifier</h3>
+        <div class="mut" style="font-size:12.5px;margin-top:2px">A. Kumar · BPSC · Wrote mains · selected, not joined</div></div>
+      <span class="pill p-w">Pending</span>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:11px;flex-wrap:wrap">
+      <span class="pill p-b">📄 Result doc</span><span class="pill p-b">🪪 Govt ID</span><span class="pill p-b">🎬 Demo (2:14)</span><span class="pill p-ok">📱 Phone verified</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn p sm">Approve &amp; promote to mentor</button>
+      <button class="btn g sm">View documents</button>
+      <button class="btn g sm">Reject with note</button>
+    </div>
+  </div>
+
+  <div class="card" style="padding:18px;border-color:#f0cfcf;background:#fffbfb">
+    <div class="row">
+      <div><h3 style="font-size:16px;font-weight:800">BPSC 2023 Finally Selected</h3>
+        <div class="mut" style="font-size:12.5px;margin-top:2px">R. Prasad · BPSC · Finally selected · <b style="color:var(--bad)">serving government</b></div></div>
+      <span class="pill p-bad">Needs care</span>
+    </div>
+    <div class="note" style="margin-top:11px;background:var(--bad-s);border-color:#f0cfcf;color:#7f1d1d">
+      <b>⚠ Serving government employee.</b> Conduct rules may require prior sanction for paid work. Verify sanction documentation before approving. Approval requires explicit acknowledgement. <span class="ac">F2.4</span>
+    </div>
+    <div style="display:flex;gap:7px;margin-top:11px;flex-wrap:wrap">
+      <span class="pill p-b">📄 Result doc</span><span class="pill p-bad">✗ No sanction letter</span>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+      <button class="btn g sm" disabled>Approve (blocked — sanction missing)</button>
+      <button class="btn g sm">Request sanction letter</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ 5. CREATE SESSION ══════════ -->
+<div id="create" class="scr"><div class="wrap">
+  <div class="eyebrow">S4.1 · S4.2 · S4.3</div>
+  <h1 class="t serif">Create a session</h1>
+  <p class="sub">Schedule, mode, language and interaction style are all required before publishing. <span class="ac">F25.1 F4.3</span></p>
+  <div class="grid" style="grid-template-columns:1.35fr 1fr">
+    <div class="card" style="padding:20px">
+      <div class="grid g2" style="gap:0 14px">
+        <label class="fl"><span>Vertical</span><select class="in"><option selected>BPSC</option><option>BHU Entrance</option><option>CUET</option><option disabled>Gym (dormant)</option><option disabled>Dietician (dormant)</option></select><span class="hint">Dormant verticals are flag-controlled <span class="ac">F7.1</span></span></label>
+        <label class="fl"><span>Stage</span><input class="in" value="Mains"></label>
+      </div>
+      <label class="fl"><span>Session title</span><input class="in" value="Why your mains answers aren't scoring"></label>
+      <label class="fl"><span>One-line description</span><input class="in" value="A qualifier reviews real answers and shows what the examiner rewards."></label>
+
+      <div style="border-top:1px solid var(--line);margin:16px 0 13px;padding-top:14px"><div class="eyebrow" style="margin-bottom:10px">Schedule</div>
+        <div class="grid g3" style="gap:0 10px">
+          <label class="fl"><span>Date</span><input class="in" type="date" value="2026-08-09"></label>
+          <label class="fl"><span>Start</span><input class="in" type="time" value="19:00"></label>
+          <label class="fl"><span>Duration</span><select class="in"><option>60 min</option><option selected>90 min</option><option>120 min</option></select></label>
+        </div>
+        <p class="hint" style="margin-top:-6px">Timezone IST. Learners see their local time alongside. <span class="ac">F25.3</span></p>
+      </div>
+
+      <div style="border-top:1px solid var(--line);margin:0 0 13px;padding-top:14px"><div class="eyebrow" style="margin-bottom:10px">Delivery</div>
+        <div class="grid g2" style="gap:0 14px">
+          <label class="fl"><span>Video provider</span><select class="in"><option selected>Google Meet</option><option>Zoom</option><option>Jitsi</option><option>Microsoft Teams</option><option>LinkedIn</option><option>WhatsApp video</option></select></label>
+          <label class="fl"><span>Mode</span><select class="in"><option selected>Video</option><option>Audio only (low bandwidth)</option><option>Chat only</option></select></label>
+        </div>
+        <div class="grid g2" style="gap:0 14px">
+          <label class="fl"><span>Interaction style</span><select class="in"><option>Two-way — learners can speak</option><option selected>Questions via platform chat</option><option>Presentation, Q&amp;A at the end</option></select><span class="hint">Shown before joining. Prevents expectation disputes.</span></label>
+          <label class="fl"><span>Language</span><select class="in"><option selected>Hindi</option><option>English</option><option>Bangla</option></select></label>
+        </div>
+        <label class="fl"><span>Meeting link</span><input class="in" placeholder="Paste your Meet / Zoom link"><span class="hint">Released to confirmed learners 30 min before start. Platform chat works even if video fails.</span></label>
+        <label style="display:flex;gap:8px;align-items:flex-start;font-size:12.5px"><input type="checkbox" checked style="margin-top:3px">
+          <span>I'll use a clean or blurred background <span class="mut">(enable it in your provider before joining)</span></span></label>
+      </div>
+
+      <div style="border-top:1px solid var(--line);margin:14px 0 13px;padding-top:14px"><div class="eyebrow" style="margin-bottom:10px">Seats &amp; price</div>
+        <div class="grid g3" style="gap:0 10px">
+          <label class="fl"><span>Runs at (floor)</span><input class="in" value="5"></label>
+          <label class="fl"><span>Target</span><input class="in" value="20"></label>
+          <label class="fl"><span>Max capacity</span><input class="in" value="25"></label>
+        </div>
+        <label class="fl" style="margin-bottom:6px"><span>Price per learner</span>
+          <select class="in"><option selected>Free (onboarding phase)</option><option>₹99</option><option>₹149</option><option>₹299</option></select>
+          <span class="hint">Paid sessions require payout KYC. Free sessions don't. <span class="ac">F28.2</span></span></label>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn p">Publish session</button><button class="btn g">Save draft</button></div>
+    </div>
+
+    <div>
+      <div class="eyebrow" style="margin-bottom:9px">Live preview</div>
+      <div class="card" style="padding:16px">
+        <div class="row" style="align-items:flex-start">
+          <div><div class="eyebrow">BPSC · Mains</div><h3 class="serif" style="font-size:16px;margin-top:3px">Why your mains answers aren't scoring</h3></div>
+          <span class="pill p-ok">FREE</span>
+        </div>
+        <p class="mut" style="font-size:12.5px;margin-top:6px">A qualifier reviews real answers and shows what the examiner rewards.</p>
+        <div class="row" style="margin-top:11px">
+          <div style="display:flex;gap:7px;align-items:center"><span class="avatar">AK</span>
+            <div style="font-size:12px"><b>A. Kumar</b><div class="mut" style="font-size:11px">BPSC 2024 Mains Qualifier ✓</div></div></div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:11px">
+          <span class="pill p-b">🎥 Video</span><span class="pill p-b">Hindi</span><span class="pill p-b">Chat Q</span><span class="pill p-b">90 min</span>
+        </div>
+        <div class="row" style="margin-top:11px;font-size:12px"><span>0 of 20 · <b>runs at 5</b></span><span class="mut">Sat 9 Aug, 7:00 PM</span></div>
+        <div class="bar" style="margin-top:6px"><i style="width:0%"></i></div>
+      </div>
+      <div class="note" style="margin-top:12px"><b>Frozen after first join.</b> Mode, language and interaction style cannot change once a learner has joined. <span class="ac">F25.2</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ 6. NO RESULT ══════════ -->
+<div id="noresult" class="scr"><div class="wrap" style="max-width:640px">
+  <div class="eyebrow">S5.1 · S6.1</div>
+  <h1 class="t serif">Nothing matched</h1>
+  <p class="sub">The most valuable moment on the platform — turn a dead end into a demand signal. <span class="ac">F13.8</span></p>
+
+  <div class="card" style="padding:14px;margin-bottom:16px">
+    <label class="fl" style="margin:0"><span>Search</span><input class="in" value="Forward Deployment Engineer"></label>
+  </div>
+
+  <div class="card" style="padding:32px 20px;text-align:center">
+    <div style="font-size:34px">🔍</div>
+    <h3 class="serif" style="font-size:18px;margin-top:9px">No sessions for "Forward Deployment Engineer"</h3>
+    <p class="mut" style="font-size:13.5px;margin-top:5px;max-width:400px;margin-left:auto;margin-right:auto">No mentor has listed this yet. You can request it — gather a few learners and mentors will see a ready group.</p>
+    <button class="btn p" style="margin-top:16px" onclick="go('demand',null)">Request this session →</button>
+    <p class="hint" style="margin-top:9px">No payment now. Nothing is charged unless a mentor accepts.</p>
+  </div>
+
+  <div style="margin-top:22px"><div class="eyebrow" style="margin-bottom:9px">Meanwhile, from your interests</div>
+    <div class="grid g2">
+      <div class="card" style="padding:13px"><div class="eyebrow">BPSC · Mains</div><h4 style="font-size:14px;margin-top:3px">Answer structure drills</h4><div class="mut" style="font-size:12px;margin-top:4px">14 of 20 · runs at 5</div></div>
+      <div class="card" style="padding:13px"><div class="eyebrow">Tech · QA</div><h4 style="font-size:14px;margin-top:3px">Manual testing → Playwright</h4><div class="mut" style="font-size:12px;margin-top:4px">16 of 20 · runs at 5</div></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ 7. DEMAND CAMPAIGN ══════════ -->
+<div id="demand" class="scr"><div class="wrap" style="max-width:620px">
+  <div class="eyebrow">S6.1</div>
+  <h1 class="t serif">Request a session</h1>
+  <p class="sub">Set what it's worth, then invite peers. Mentors see formed groups, not empty topics. <span class="ac">F16.1 F16.2</span></p>
+  <div class="card" style="padding:20px">
+    <label class="fl"><span>Topic</span><input class="in" value="Forward Deployment Engineer — the actual job"></label>
+    <div class="grid g2" style="gap:0 14px">
+      <label class="fl"><span>Vertical</span><select class="in"><option selected>Tech</option><option>BPSC</option><option>BHU Entrance</option></select></label>
+      <label class="fl"><span>Language</span><select class="in"><option selected>English</option><option>Hindi</option></select></label>
+    </div>
+    <label class="fl"><span>What you want covered</span><textarea class="in" rows="3">What an FDE actually does day to day, how it differs from SRE/solutions engineering, and how someone from a QA background moves into it.</textarea></label>
+
+    <div style="border-top:1px solid var(--line);margin:15px 0 13px;padding-top:14px">
+      <div class="eyebrow" style="margin-bottom:10px">Price guidance</div>
+      <p class="mut" style="font-size:12.5px;margin-bottom:11px">Comparable professional sessions run around <b style="color:var(--ink)">₹7,000</b> for a small group. Here's what that means per person:</p>
+      <table>
+        <tr><th>Group size</th><th>Per learner</th><th>Pooled value</th></tr>
+        <tr><td>5 learners</td><td>₹1,400</td><td>₹7,000</td></tr>
+        <tr style="background:var(--brand-s)"><td><b>7 learners</b></td><td><b>₹1,000</b></td><td><b>₹7,000</b></td></tr>
+        <tr><td>10 learners</td><td>₹1,000</td><td>₹10,000</td></tr>
+      </table>
+      <div class="grid g2" style="gap:0 14px;margin-top:13px">
+        <label class="fl"><span>Price per learner</span><input class="in" value="1000"><span class="hint">Fixed for everyone. The pot grows; the price doesn't.</span></label>
+        <label class="fl"><span>Runs at (floor)</span><input class="in" value="5"></label>
+      </div>
+      <div class="note"><b>Why per-head and not a fixed pot:</b> a growing group means a bigger payout for the mentor, so mentors <i>want</i> your group to grow. A fixed ₹7,000 pot would make them indifferent. <span class="ac">ADR pricing</span></div>
+    </div>
+    <button class="btn p" style="width:100%">Create &amp; start inviting →</button>
+    <p class="hint" style="margin-top:9px">Expires in 30 days if it doesn't reach the floor. No money is taken at any point before a mentor accepts.</p>
+  </div>
+</div></div>
+
+<!-- ══════════ 8. POOL / INVITE ══════════ -->
+<div id="pool" class="scr"><div class="wrap">
+  <div class="eyebrow">S6.2 · S6.3 · S10.3</div>
+  <h1 class="t serif">Your group is forming</h1>
+  <p class="sub">This screen is the moat. Every event here is instrumented. <span class="ac">F16.7 F29.4</span></p>
+
+  <div class="grid" style="grid-template-columns:1.4fr 1fr">
+    <div class="card" style="padding:20px">
+      <div class="row"><div><div class="eyebrow">Tech · English</div>
+        <h3 class="serif" style="font-size:18px;margin-top:3px">Forward Deployment Engineer — the actual job</h3></div>
+        <span class="pill p-w">Gathering</span></div>
+
+      <div style="margin-top:16px">
+        <div class="row" style="font-size:13px"><span><b>4</b> of 5 needed to unlock</span><span class="mut">Pooled value ₹4,000</span></div>
+        <div class="bar" style="margin-top:6px;height:9px"><i class="gold" style="width:80%"></i></div>
+        <p class="hint" style="margin-top:6px"><b style="color:var(--gold)">1 more learner</b> and mentors get notified.</p>
+      </div>
+
+      <div style="border-top:1px solid var(--line);margin:16px 0 0;padding-top:15px">
+        <div class="eyebrow" style="margin-bottom:10px">Invite peers</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn p sm">📲 Share on WhatsApp</button>
+          <button class="btn g sm">🔗 Copy invite link</button>
+        </div>
+        <div class="card" style="margin-top:11px;padding:10px 12px;background:#fbfbfe;font-size:12.5px" class="mut">
+          <span class="mut">mentorpool.in/join/</span><b>fde-x8k2</b> <span class="mut">· expires in 14 days</span>
+        </div>
+        <p class="hint" style="margin-top:8px">Invite people already talking about this — a WhatsApp group of peers converts far better than a broadcast.</p>
+      </div>
+
+      <div style="border-top:1px solid var(--line);margin:16px 0 0;padding-top:15px">
+        <div class="eyebrow" style="margin-bottom:10px">Who's in</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="row" style="font-size:13px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar" style="background:var(--brand)">YOU</span><div><b>You</b><div class="mut" style="font-size:11.5px">Originator · QA background</div></div></div><span class="pill p-ok">Committed</span></div>
+          <div class="row" style="font-size:13px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar">A</span><div><b>Anonymous learner</b><div class="mut" style="font-size:11.5px">Backend, 4 yrs</div></div></div><span class="pill p-ok">Committed</span></div>
+          <div class="row" style="font-size:13px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar">A</span><div><b>Anonymous learner</b><div class="mut" style="font-size:11.5px">DevOps, 6 yrs</div></div></div><span class="pill p-ok">Committed</span></div>
+          <div class="row" style="font-size:13px"><div style="display:flex;gap:8px;align-items:center"><span class="avatar">A</span><div><b>Anonymous learner</b><div class="mut" style="font-size:11.5px">QA, 3 yrs</div></div></div><span class="pill p-ok">Committed</span></div>
+        </div>
+        <p class="hint" style="margin-top:9px">Names hidden by default. Members can opt to be visible. <span class="ac">F16.15</span></p>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="padding:16px">
+        <div class="eyebrow" style="margin-bottom:11px">Invite funnel</div>
+        <table>
+          <tr><td class="mut">Invites sent</td><td style="text-align:right"><b>9</b></td></tr>
+          <tr><td class="mut">Opened</td><td style="text-align:right"><b>6</b></td></tr>
+          <tr><td class="mut">Accepted</td><td style="text-align:right"><b>3</b></td></tr>
+          <tr><td class="mut">Conversion</td><td style="text-align:right"><b style="color:var(--ok)">33%</b></td></tr>
+        </table>
+        <div class="note" style="margin-top:12px;font-size:12px"><b>This number is the whole strategy.</b> If invite conversion holds around 30%+ on free sessions, the moat is real. If it's near zero, the model needs rethinking — and you'd know in weeks. <span class="ac">ADR-012</span></div>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:14px">
+        <div class="eyebrow" style="margin-bottom:9px">What happens next</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:12.5px">
+          <div style="display:flex;gap:8px"><span class="pill p-ok" style="width:20px;height:20px;justify-content:center;padding:0">✓</span><div><b>Group forms</b><div class="mut">4 of 5 committed</div></div></div>
+          <div style="display:flex;gap:8px"><span class="pill p-w" style="width:20px;height:20px;justify-content:center;padding:0">2</span><div><b>Mentors notified</b><div class="mut">Verified Tech mentors see your group</div></div></div>
+          <div style="display:flex;gap:8px"><span class="pill p-n" style="width:20px;height:20px;justify-content:center;padding:0">3</span><div><b>A mentor accepts</b><div class="mut">Price locks; they propose the outline</div></div></div>
+          <div style="display:flex;gap:8px"><span class="pill p-n" style="width:20px;height:20px;justify-content:center;padding:0">4</span><div><b>Session scheduled</b><div class="mut">Everyone confirms and it runs</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ 9. MENTOR DEMAND FEED ══════════ -->
+<div id="mentorfeed" class="scr"><div class="wrap">
+  <div class="eyebrow">S6.3 · F11</div>
+  <h1 class="t serif">Demand waiting for you</h1>
+  <p class="sub">Formed groups, not empty topics. This is why a mentor with no audience can still earn here. <span class="ac">F11.1 F16.9</span></p>
+
+  <div class="card" style="padding:18px;margin-bottom:12px;border-color:#cfd0ee;background:#fbfbff">
+    <div class="row" style="align-items:flex-start">
+      <div><span class="pill p-b">Ready group</span>
+        <h3 class="serif" style="font-size:17px;margin-top:7px">Forward Deployment Engineer — the actual job</h3>
+        <p class="mut" style="font-size:12.5px;margin-top:4px">Tech · English · requested by 5 learners</p></div>
+      <div style="text-align:right"><div style="font-size:21px;font-weight:800">₹5,000</div><div class="mut" style="font-size:11.5px">pooled · ₹1,000 each</div></div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:11px">
+      <span class="pill p-n">QA, 3 yrs</span><span class="pill p-n">Backend, 4 yrs</span><span class="pill p-n">DevOps, 6 yrs</span><span class="pill p-n">+2 more</span>
+    </div>
+    <p class="mut" style="font-size:12.5px;margin-top:10px">They want: what an FDE actually does day to day, how it differs from SRE, and how to move across from QA.</p>
+    <div style="display:flex;gap:8px;margin-top:13px;flex-wrap:wrap">
+      <button class="btn p sm">Accept &amp; propose outline</button>
+      <button class="btn g sm">Not my area</button>
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card" style="padding:16px">
+      <div class="eyebrow" style="margin-bottom:10px">Unmet demand · BPSC · last 30 days</div>
+      <table>
+        <tr><th>Search term</th><th style="text-align:right">Searches</th><th style="text-align:right">Sessions</th></tr>
+        <tr style="background:var(--gold-s)"><td><b>essay structure</b></td><td style="text-align:right"><b>84</b></td><td style="text-align:right"><b style="color:var(--bad)">0</b></td></tr>
+        <tr><td>interview transcript review</td><td style="text-align:right">61</td><td style="text-align:right">1</td></tr>
+        <tr><td>Bihar special geography</td><td style="text-align:right">47</td><td style="text-align:right">0</td></tr>
+        <tr><td>answer writing</td><td style="text-align:right">39</td><td style="text-align:right">4</td></tr>
+      </table>
+      <button class="btn g sm" style="width:100%;margin-top:12px">Create session for "essay structure" →</button>
+      <p class="hint" style="margin-top:7px">High searches, no supply. Pre-filled if you accept.</p>
+    </div>
+
+    <div class="card" style="padding:16px">
+      <div class="eyebrow" style="margin-bottom:10px">Your performance</div>
+      <table>
+        <tr><td class="mut">Fill rate</td><td style="text-align:right"><b>78%</b> <span class="mut" style="font-size:11px">· median 61%</span></td></tr>
+        <tr><td class="mut">Average rating</td><td style="text-align:right"><b>4.6</b> <span class="mut" style="font-size:11px">· median 4.3</span></td></tr>
+        <tr><td class="mut">Completion</td><td style="text-align:right"><b>100%</b> <span class="mut" style="font-size:11px">· median 92%</span></td></tr>
+        <tr><td class="mut">Sessions delivered</td><td style="text-align:right"><b>7</b></td></tr>
+      </table>
+      <div class="note" style="margin-top:12px;font-size:12px">Peer figures are aggregated medians — never named. <span class="ac">F11.4</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="padding:16px;margin-top:12px;border-color:#eecfa8;background:var(--gold-s)">
+    <div class="row"><div><span class="pill p-w">At risk</span>
+      <h4 style="font-size:15px;font-weight:800;margin-top:6px">Answer structure drills — 2 below floor, 19 hours left</h4>
+      <p class="mut" style="font-size:12.5px;margin-top:3px">3 of 5 joined. Deadline tomorrow 7:00 PM.</p></div></div>
+    <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap">
+      <button class="btn d sm">📲 Share to fill it</button><button class="btn g sm">Lower the floor to 3</button><button class="btn g sm">Extend deadline</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- ══════════ 10. SESSION ROOM ══════════ -->
+<div id="room" class="scr"><div class="wrap">
+  <div class="eyebrow">S8.1 · S8.2</div>
+  <h1 class="t serif">Session</h1>
+  <p class="sub">Video is the mentor's provider. Chat is ours — it survives a dropped call and forms the dispute record. <span class="ac">ADR-014</span></p>
+
+  <div class="grid" style="grid-template-columns:1.3fr 1fr">
+    <div>
+      <div class="card" style="padding:18px">
+        <div class="row"><div><div class="eyebrow">BPSC · Mains · Hindi</div>
+          <h3 class="serif" style="font-size:18px;margin-top:3px">Why your mains answers aren't scoring</h3></div>
+          <span class="pill p-ok">● Live now</span></div>
+        <div class="row" style="margin-top:11px">
+          <div style="display:flex;gap:8px;align-items:center"><span class="avatar">AK</span>
+            <div style="font-size:12.5px"><b>A. Kumar</b><div class="mut" style="font-size:11.5px">BPSC 2024 Mains Qualifier ✓</div></div></div>
+          <span class="mut" style="font-size:12px">7 of 14 joined</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:12px">
+          <span class="pill p-b">🎥 Google Meet</span><span class="pill p-b">Chat questions</span><span class="pill p-b">90 min</span><span class="pill p-ok">Background blurred</span>
+        </div>
+        <button class="btn p" style="width:100%;margin-top:14px">Join on Google Meet →</button>
+        <div class="grid g2" style="margin-top:9px;gap:8px">
+          <button class="btn g sm">🔊 Audio only (save data)</button>
+          <button class="btn g sm">💬 Chat only</button>
+        </div>
+        <p class="hint" style="margin-top:9px">On a weak connection, switch to audio or chat — the session continues here either way.</p>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:13px">
+        <div class="eyebrow" style="margin-bottom:10px">Milestone timeline</div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+          <div class="ms"><span class="dot" style="background:var(--ok)"></span><div style="line-height:1.2"><div style="font-size:12px;font-weight:700">Answer teardown</div><div class="mut" style="font-size:10.5px">Done · 100%</div></div></div>
+          <span class="mut">→</span>
+          <div class="ms" style="border-color:var(--brand)"><span class="dot" style="background:var(--brand)"></span><div style="line-height:1.2"><div style="font-size:12px;font-weight:700">Structure drills</div><div class="mut" style="font-size:10.5px">In progress · 60%</div></div></div>
+          <span class="mut">→</span>
+          <div class="ms"><span class="dot" style="background:var(--warn)"></span><div style="line-height:1.2"><div style="font-size:12px;font-weight:700">Full mock review</div><div class="mut" style="font-size:10.5px">Sun 17 Aug</div></div></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:13px">
+        <div class="eyebrow" style="margin-bottom:10px">You'll leave with</div>
+        <div style="display:flex;flex-direction:column;gap:7px;font-size:13px">
+          <div class="row"><span>📄 Answer-structure template</span><span class="pill p-ok">Available</span></div>
+          <div class="row"><span>📄 30-day answer-writing plan</span><span class="pill p-ok">Available</span></div>
+          <div class="row"><span>📄 Annotated model answers</span><span class="pill p-n">After milestone 3</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" style="padding:16px">
+        <div class="row" style="margin-bottom:10px"><div class="eyebrow">Session chat</div><span class="pill p-b">On platform</span></div>
+        <div class="chat">
+          <div class="msg"><b>A. Kumar · mentor</b>Aaj hum teen cheezein dekhenge — intro, body structure, aur value addition.</div>
+          <div class="msg"><b>Learner 3</b>Sir, intro me data quote karna chahiye?</div>
+          <div class="msg"><b>A. Kumar · mentor</b>Haan, but ek hi — aur wo relevant ho. Main dikhata hoon.</div>
+          <div class="msg me"><b>You</b>Can you review my answer after this?</div>
+          <div class="msg"><b>A. Kumar · mentor</b>Milestone 3 me sab ke answers review karenge.</div>
+        </div>
+        <div style="display:flex;gap:7px;margin-top:10px">
+          <input class="in" placeholder="Ask a question…" style="flex:1">
+          <button class="btn p sm">Send</button>
+        </div>
+        <p class="hint" style="margin-top:8px">Interaction style is <b>questions via chat</b> for this session, so mics stay off. Transcript is retained as delivery evidence.</p>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:13px">
+        <div class="eyebrow" style="margin-bottom:9px">Attendance</div>
+        <div class="row" style="font-size:13px"><span>Your status</span><span class="pill p-ok">Attended · joined 19:02</span></div>
+        <p class="hint" style="margin-top:8px">Attendance gates your ability to rate this session, and is used as evidence if a milestone is disputed. <span class="ac">F27.2</span></p>
+      </div>
+
+      <div class="card" style="padding:16px;margin-top:13px">
+        <div class="eyebrow" style="margin-bottom:9px">Safety</div>
+        <div style="display:flex;gap:7px;flex-wrap:wrap">
+          <button class="btn g sm">Report a participant</button>
+          <button class="btn g sm">Leave &amp; report</button>
+        </div>
+        <p class="hint" style="margin-top:8px">Leaving preserves your attendance up to that point. <span class="ac">F33.2</span></p>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+function go(id,el){
+  document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  if(el){el.classList.add('on');}
+  else{[...document.querySelectorAll('.tab')].find(t=>t.getAttribute('onclick').includes("'"+id+"'"))?.classList.add('on');}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function svcw(){
+  var v=document.getElementById('svc').value;
+  document.getElementById('svcw').innerHTML = v==='s'
+    ? '<div class="note" style="background:var(--bad-s);border-color:#f0cfcf;color:#7f1d1d;margin-bottom:13px"><b>⚠ Serving government employee.</b> Conduct rules may require prior sanction before paid work. You may be asked for a sanction letter before approval.</div>'
+    : '';
+}
+</script>
+</body>
+</html>

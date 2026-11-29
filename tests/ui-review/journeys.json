@@ -1,0 +1,61 @@
+{
+  "//": "Customer journeys, captured at 390px in order. A step may carry `path` (navigate), `action` ({fill: selector, value} / {click: selector} / {press: key}) and `persona` (switch who is signed in). An action that would WRITE (join, pay, accept, create) must say \"mutates\": true — it is skipped unless --allow-mutations is passed on a server you own, so the shared dev servers stay read-only.",
+  "journeys": [
+    {
+      "id": "learner-discover-to-receipt", "persona": "learner",
+      "goal": "A learner finds a paid class, opens it, joins, pays, and sees a receipt that states what they paid.",
+      "steps": [
+        { "path": "/discover", "note": "Discover feed" },
+        { "path": "/sessions/11111111-1111-4111-8111-000000000012", "note": "Opens a paid class" },
+        { "action": { "click": "text=/Join|Book|Reserve/i", "mutates": true }, "note": "Joins the class" },
+        { "path": "/sessions/11111111-1111-4111-8111-000000000012/checkout", "note": "Checkout sheet before paying" },
+        { "path": "/sessions/11111111-1111-4111-8111-000000000002/checkout", "note": "Receipt for a class already paid" }
+      ]
+    },
+    {
+      "id": "learner-starts-pool-and-invites", "persona": "learner",
+      "goal": "A learner starts a learning pool for a topic nobody teaches yet, then invites friends so it reaches its floor.",
+      "steps": [
+        { "path": "/campaigns/new", "note": "Start-a-pool form" },
+        { "action": { "fill": "input >> nth=0", "value": "CUET English — mock test review" }, "note": "Types a pool title" },
+        { "path": "/campaigns/22222222-2222-4222-8222-000000000001", "note": "Their pool, still gathering learners" },
+        { "path": "/invite/demoinvitegathering0000000000001", "persona": "rahul", "note": "The invitation as the friend receives it" }
+      ]
+    },
+    {
+      "id": "organiser-creates-and-promotes", "persona": "learner",
+      "goal": "An organiser creates a campaign and then promotes it where their peers are.",
+      "steps": [
+        { "path": "/campaigns/new", "note": "Create form" },
+        { "action": { "click": "button[type=submit]", "mutates": true }, "note": "Submits the campaign" },
+        { "path": "/campaigns/22222222-2222-4222-8222-000000000001#promote", "note": "Promote slot on the organiser's campaign" }
+      ]
+    },
+    {
+      "id": "partner-verified-accepts-campaign", "persona": "mentor2",
+      "goal": "A recent qualifier gets verified as a partner, then accepts a pool that is waiting for someone to teach it.",
+      "steps": [
+        { "path": "/mentor/verify", "note": "Verification, still pending" },
+        { "path": "/mentor/demand", "persona": "mentor3", "note": "A verified partner looks at waiting demand" },
+        { "path": "/campaigns/22222222-2222-4222-8222-000000000002", "note": "A pool open to partners" },
+        { "action": { "click": "text=/Accept|Teach this/i", "mutates": true }, "note": "Accepts the pool" }
+      ]
+    },
+    {
+      "id": "search-no-results-recovery", "persona": "learner",
+      "goal": "A learner searches for something with no results and is helped to recover (suggestions, start a pool, broaden).",
+      "steps": [
+        { "path": "/search?q=zzqx+underwater+basket+weaving", "note": "Search with no results" },
+        { "path": "/search?q=bpsc", "note": "Broadened search that finds classes" }
+      ]
+    },
+    {
+      "id": "notification-to-action", "persona": "learner",
+      "goal": "A learner opens a notification and gets to the thing it is about in one step.",
+      "steps": [
+        { "path": "/notifications", "note": "Notifications list" },
+        { "action": { "click": "main a[href^='/'] >> nth=0" }, "note": "Opens the first notification's link" }
+      ]
+    }
+  ]
+}

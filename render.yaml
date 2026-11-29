@@ -1,0 +1,221 @@
+# Render Blueprint — both environments as code.
+# Keeps QA and production defined side by side so drift is visible.
+#
+# ⚠️  `sync: false` means "Render asks for the value when the Blueprint is
+#     first applied, and never stores it in this file". Every secret is
+#     declared that way so the list of what an environment NEEDS is visible
+#     here while the values stay in the dashboard.
+#
+# ⚠️  `NEXT_PUBLIC_*` ARE BUILD INPUTS, not just runtime ones — Render hands
+#     service env vars to the Docker build as build args, and the Dockerfile
+#     declares each one. Change one and REDEPLOY (a restart is not enough).
+#
+# ⚠️  `autoDeploy: false` ON BOTH. Deploys are triggered by the workflows
+#     (.github/workflows/deploy-*.yml) AFTER migrations apply. With Render's
+#     default (autoDeploy on) a push deployed new code before its migration
+#     ran, and the workflow's deploy hook then deployed a second time.
+#
+# ⚠️  NO SCHEDULER HERE, AND THE APP NEEDS ONE. Refund/payout retries,
+#     seat-hold release, reminders and credit expiry run from /api/cron/*
+#     with `Authorization: Bearer $CRON_SECRET`. The free option is
+#     .github/workflows/cron.yml (set repository variable CRON_VIA_GITHUB=true
+#     and the CRON_* secrets). A Render cron job running
+#     `node scripts/cron-tick.mjs` from this same image also works, at a cost.
+#     See docs/HOSTING_SWITCH.md.
+services:
+  - type: web
+    name: mentorpool-qa
+    env: docker
+    plan: free                 # sleeps when idle; fine for QA
+    branch: develop
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: NEXT_PUBLIC_APP_ENV
+        value: qa
+      # Explicit, so missing Supabase vars fail loudly instead of quietly
+      # booting the CSV mock (which production refuses, but QA would not).
+      - key: DB_DRIVER
+        value: supabase
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: NEXT_PUBLIC_BRAND_NAME
+        value: AimRally
+      - key: NEXT_PUBLIC_SUPPORT_EMAIL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      # Three secrets the code REQUIRES and this file used to omit (found by
+      # the go-live review, 4 Oct 2026). Generate each with
+      #   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+      # OTP_HASH_SECRET: unset in production, every OTP request THROWS.
+      # LIVE_ROOM_SECRET: unset, live-room tickets are signed with a constant
+      #   that is published in this repository.
+      # SESSION_ACTIVITY_SECRET: unset, the idle timeout cannot be enforced.
+      - key: OTP_HASH_SECRET
+        sync: false
+      - key: LIVE_ROOM_SECRET
+        sync: false
+      - key: SESSION_ACTIVITY_SECRET
+        sync: false
+      # 241. Free-AI understanding. Optional: with no key, or with the
+      # enableAiUnderstanding flags off (shipped off), every caller uses its
+      # database vocabulary and nothing is sent anywhere. See docs/AI_UNDERSTANDING.md.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: AI_PROVIDERS_JSON
+        sync: false
+      # QA never moves real money or sends real SMS.
+      - key: PAYMENTS_DRY_RUN
+        value: "true"
+      - key: OTP_DRY_RUN
+        value: "true"
+      - key: NOTIFICATIONS_DRY_RUN
+        value: "true"
+
+  - type: web
+    name: mentorpool-prod
+    env: docker
+    plan: starter              # no sleeping; check Render's pricing page
+    branch: main
+    autoDeploy: false
+    healthCheckPath: /api/health
+    envVars:
+      - key: NEXT_PUBLIC_APP_ENV
+        value: production
+      - key: DB_DRIVER
+        value: supabase
+      # These make the production contract explicit. They are safe defaults,
+      # not evidence that a provider was configured: leave the attestations
+      # false until the matching live proof has happened.
+      - key: DEPLOYMENT_PROFILE
+        value: managed
+      - key: NEXT_PUBLIC_AUTH_MODE
+        value: hybrid
+      - key: GOOGLE_OAUTH_CONFIGURED
+        value: "false"
+      - key: MICROSOFT_OAUTH_CONFIGURED
+        value: "false"
+      - key: AUTH_EMAIL_DELIVERY_CONFIGURED
+        value: "false"
+      - key: STORAGE_BUCKETS_VERIFIED
+        value: "false"
+      - key: BACKUP_RESTORE_VERIFIED
+        value: "false"
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: NEXT_PUBLIC_BRAND_NAME
+        value: AimRally
+      - key: NEXT_PUBLIC_BRAND_SLOGAN
+        sync: false
+      - key: NEXT_PUBLIC_SUPPORT_EMAIL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      # Required — see the note on the QA service above.
+      - key: OTP_HASH_SECRET
+        sync: false
+      - key: LIVE_ROOM_SECRET
+        sync: false
+      - key: SESSION_ACTIVITY_SECRET
+        sync: false
+      # Payments: launch with the `enablePayments` flag OFF. Checkout also
+      # refuses on its own until all three Razorpay values are present
+      # (readiness, fail closed), so leaving these blank is safe.
+      - key: PAYMENTS_GATEWAY
+        value: razorpay
+      # These are preflight declarations only. The database's enablePayments
+      # rollout remains OFF until a real end-to-end Razorpay proof is signed
+      # off. A missing credential therefore blocks readiness, not safety.
+      - key: PAYMENTS_REQUIRED
+        value: "true"
+      - key: PAYOUTS_REQUIRED
+        value: "true"
+      - key: PAYMENTS_DRY_RUN
+        value: "false"
+      - key: PLATFORM_FEE_BPS
+        value: "1500"
+      - key: RAZORPAY_ROUTE_READY
+        value: "false"
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      # SMS (MSG91, after DLT template registration) and email (Resend).
+      - key: MSG91_AUTH_KEY
+        sync: false
+      - key: MSG91_SENDER_ID
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+      # An address on the domain verified in Resend. Unset, mail is sent from
+      # notifications@mentorpool.in — a domain this product does not own.
+      - key: NOTIFICATIONS_FROM_EMAIL
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: SENTRY_ENVIRONMENT
+        value: production
+      # Start with in-app delivery and native analytics. A provider must be
+      # deliberately configured before its dry-run guard is opened.
+      - key: NOTIFICATION_PROFILE
+        value: in_app
+      - key: NOTIFICATIONS_DRY_RUN
+        value: "true"
+      - key: GUEST_SUPPORT_EMAIL_ENABLED
+        value: "false"
+      - key: PHONE_OTP_REQUIRED
+        value: "false"
+      - key: OTP_DRY_RUN
+        value: "true"
+      - key: NATIVE_ANALYTICS_ENABLED
+        value: "true"
+      - key: ERROR_SINK
+        value: structured_log
+      # Manual external-classroom links work without a native video vendor.
+      # Keep this optional/off until a provider join, reconnect and screen
+      # share smoke test is complete.
+      - key: LIVE_VIDEO_REQUIRED
+        value: "false"
+      - key: LIVE_PROVIDER
+        value: mock
+      - key: LIVE_SCREEN_SHARE_REQUIRED
+        value: "false"
+      - key: DIGILOCKER_REQUIRED
+        value: "false"
+      # 237. Promote connections. Production keeps credentials in Supabase Vault, so
+      # CHANNEL_SECRETS_KEY is NOT used there; PROMOTE_TELEGRAM_LIVE=1 is what lets
+      # the Telegram connector post for real (unset in production = not available).
+      - key: PROMOTE_TELEGRAM_LIVE
+        sync: false
+      - key: CHANNEL_SECRETS_KEY
+        sync: false
+      # 241. Free-AI understanding — optional, see the QA service above.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: AI_PROVIDERS_JSON
+        sync: false

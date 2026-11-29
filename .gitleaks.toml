@@ -1,0 +1,99 @@
+#  Secret scanning. A structural blocker, because the manual alternative
+#  already failed once: a secret-bearing env backup was removed by hand in
+#  this repo, and only because somebody happened to look.
+#
+#  ⚠️  `[extend] useDefault = true` IS THE MOST IMPORTANT LINE IN THIS FILE.
+#
+#      Gitleaks REPLACES its entire built-in ruleset the moment a config
+#      defines rules of its own. Without this line, ~170 maintained detectors
+#      — AWS, GCP, Stripe, GitHub tokens, private keys, Slack webhooks — are
+#      swapped for whatever few rules are written below. A config added to
+#      improve secret scanning would have made it dramatically worse, and the
+#      run would still be green.
+#
+#      An external review proposed exactly that config. Two other defects in
+#      it, both measured rather than assumed:
+#
+#      1. Its rule was `[rules]`, a single table. Gitleaks expects `[[rules]]`,
+#         an array of tables, and each rule needs an `id`. As written it does
+#         not load.
+#
+#      2. Its pattern was `…(['"`])([a-zA-Z0-9]{20,})(['"`])`, which **MISSES A
+#         REAL SUPABASE `service_role` KEY** — the highest-value secret in this
+#         repo. That key is a JWT, so it contains `.` characters, and an
+#         alphanumeric-only run cannot reach the closing quote. Tested against
+#         a real key shape: missed. It also misses an unquoted `KEY=value`
+#         assignment, which is the form the secret would actually leak in, in
+#         a `.env` file. It matched only the Razorpay secret, which happens to
+#         be alphanumeric.
+#
+#      3. Its allowlist was `^supabase/migrations/.*_.*\.sql$` — every
+#         migration in the directory. Migrations are plain SQL written by hand
+#         and are exactly where a connection string gets pasted "just to test
+#         something". Verified the exemption is not even needed: the 95
+#         `service_role` occurrences there are all `grant execute … to
+#         service_role`, and neither their rule nor the ones below fire on it.
+
+title = "MentorPool secret scanning"
+
+[extend]
+useDefault = true
+
+# ── Project-specific rules, ADDED to the defaults, never replacing them ─────
+
+[[rules]]
+id = "mentorpool-service-role-key"
+description = "Supabase service_role key (bypasses RLS entirely)"
+# Quotes optional — a `.env` line has none. The value charset includes `.`,
+# `_` and `-` so a JWT is matched across all three of its segments.
+regex = '''(?i)(supabase[_-]?service[_-]?role[_-]?key|service[_-]?role[_-]?key)\s*[:=]\s*['"`]?(eyJ[A-Za-z0-9_.-]{20,}|[A-Za-z0-9_-]{40,})['"`]?'''
+keywords = ["service_role", "servicerole"]
+tags = ["secret", "supabase", "critical"]
+
+[[rules]]
+id = "mentorpool-razorpay-secret"
+description = "Razorpay key secret or webhook secret"
+regex = '''(?i)(razorpay[_-]?(key[_-]?secret|webhook[_-]?secret|secret))\s*[:=]\s*['"`]?([A-Za-z0-9_-]{16,})['"`]?'''
+keywords = ["razorpay"]
+tags = ["secret", "payments", "critical"]
+
+[[rules]]
+id = "mentorpool-postgres-url"
+description = "Postgres connection string with an inline password"
+regex = '''postgres(?:ql)?://[^:@\s/]+:[^@\s/]{6,}@[^\s/]+'''
+keywords = ["postgres://", "postgresql://"]
+tags = ["secret", "database", "critical"]
+
+[[rules]]
+id = "mentorpool-test-login-hash"
+description = "TEST_LOGIN_PASSWORD_SCRYPT — opens /demo/personas and the test lab"
+regex = '''(?i)TEST_LOGIN_PASSWORD_SCRYPT\s*[:=]\s*['"`]?\$?scrypt\$[^\s'"`]+'''
+keywords = ["TEST_LOGIN_PASSWORD_SCRYPT"]
+tags = ["secret", "lower-env"]
+
+[[rules]]
+id = "mentorpool-cron-secret"
+description = "CRON_SECRET — authorises the campaign sweep"
+regex = '''(?i)CRON_SECRET\s*[:=]\s*['"`]?([A-Za-z0-9_-]{12,})['"`]?'''
+keywords = ["CRON_SECRET"]
+tags = ["secret", "operations"]
+
+# ── Allowlist ───────────────────────────────────────────────────────────────
+#
+# ⚠️  DELIBERATELY NARROW. `supabase/migrations/` IS *NOT* EXEMPT.
+#
+#     Every entry here is a place where a key-shaped string is definitionally
+#     not a key: the example env file whose whole job is to name variables
+#     without values, and generated lockfiles full of base64 integrity hashes.
+[allowlist]
+description = "Files where a key-shaped string cannot be a real key"
+paths = [
+  '''^\.env\.example$''',
+  '''^package-lock\.json$''',
+  '''^\.gitleaks\.toml$''',
+]
+# Placeholders. Anchored so `…=CHANGEME_real_key_here` is still reported.
+regexes = [
+  '''(?i)=\s*(your[_-].*|changeme|placeholder|xxx+|<[^>]+>|\.\.\.)\s*$''',
+  '''(?i)=\s*['"`]?(sk_test_|rzp_test_)[A-Za-z0-9]*['"`]?\s*$''',
+]

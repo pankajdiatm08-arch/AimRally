@@ -1,0 +1,48 @@
+{
+  "root": true,
+  "extends": ["next/core-web-vitals"],
+  "rules": {
+    "no-restricted-imports": ["error", {
+      "paths": [
+        {
+          "name": "@supabase/supabase-js",
+          "message": "Import the Supabase SDK only inside src/lib/db, src/lib/auth or src/lib/storage. Everything else must go through a repository or provider — this is the portability seam."
+        },
+        {
+          "name": "@supabase/ssr",
+          "message": "Import the Supabase SDK only inside src/lib/db, src/lib/auth or src/lib/storage."
+        },
+        {
+          "name": "@sentry/nextjs",
+          "message": "Error reporting is a seam. Call reportError() from src/lib/observability/errors.ts — the SDK belongs in that file and nowhere else, so swapping vendors stays a one-file change."
+        },
+        {
+          "name": "posthog-js",
+          "message": "Analytics is a seam. Call track() from src/lib/analytics/events.ts, which strips PII against an allowlist before anything leaves the platform."
+        },
+        {
+          "name": "posthog-node",
+          "message": "Analytics is a seam. Call track() from src/lib/analytics/events.ts."
+        },
+        {
+          "name": "@jitsi/react-sdk",
+          "message": "The live room is a seam. Call live() from src/lib/live — the vendor belongs in that directory so LIVE_PROVIDER stays a config change."
+        },
+        {
+          "name": "@100mslive/react-sdk",
+          "message": "The live room is a seam. Call live() from src/lib/live."
+        }
+      ]
+    }]
+  },
+  "overrides": [
+    {
+      "files": ["src/lib/db/**", "src/lib/auth/**", "src/lib/storage/**", "src/middleware.ts", "scripts/**"],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      "files": ["src/lib/observability/**", "src/lib/analytics/**", "src/lib/live/**"],
+      "rules": { "no-restricted-imports": "off" }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!--
+  The app icon. Must agree with the lettermark tile the header and footer
+  already render (`bg-primary` + `brand.mark`), because this is the same
+  identity seen on a home screen, a browser tab and an install prompt.
+
+  History worth keeping: this drew an "M" on #4338ca with
+  aria-label="MentorPool" — the wrong glyph, the wrong name and a colour
+  that was not the brand's. It then became "LE", which was itself a bug in
+  `initials()`: a CamelCase name with no separator fell through to
+  `slice(0, 2)`. Fixing that gives "AR" for AimRally, and would have given
+  "LR" for LearnRelay.
+
+  #1C2763 IS the primary colour token (231 56% 25%, the deep indigo since
+  8 Oct 2026), the same value every primary button paints with. White on it
+  13.82:1. (No double hyphen anywhere in this comment: XML forbids one
+  inside a comment, which made this file unparseable to strict readers.)
+
+  Note the limit: this file is static, so it cannot follow a
+  NEXT_PUBLIC_BRAND_NAME override the way `brand.mark` does. A rename still
+  needs this edited and `npm run icons` re-run.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AimRally">
+  <rect width="512" height="512" rx="112" fill="#1c2763"/>
+  <text x="256" y="256" fill="#fff"
+        font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+        font-size="224" font-weight="600" letter-spacing="-8"
+        text-anchor="middle" dominant-baseline="central">AR</text>
+</svg>

@@ -1,0 +1,7 @@
+# Migrations are checksummed BYTE FOR BYTE against each database's ledger
+# (`public.schema_migrations.checksum_sha256`), and the runners refuse to
+# continue when an applied file no longer matches. Git must never rewrite
+# their line endings: 023_admin_scopes.sql is CRLF and is recorded that way
+# on the QA project, and with `core.autocrlf=true` (this machine) a commit
+# would silently convert it and break every later migration run.
+supabase/migrations/*.sql -text

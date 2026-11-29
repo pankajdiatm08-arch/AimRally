@@ -1,0 +1,788 @@
+# UI review decisions
+
+Append-only. See docs/UI_REVIEW_LOOP.md.
+
+## Run 20261006-182229 — 116 new finding(s)
+
+- UIR-44deec3d → pending | run 20261006-182229 | paid-receipt | workflow-friction | blocker | agreement 1 (gemini)
+  - where: Entire page
+  - problem: The page is described as a 'paid-receipt' but displays an error message: 'This class cannot be paid for right now'. The user expects a receipt after payment, not a payment failure message.
+  - suggestion: Ensure the user lands on the correct page based on the outcome of their payment. If payment failed, guide them to a specific error page with clear next steps. If payment succeeded, show the receipt.
+- UIR-56863980 → pending | run 20261006-182229 | campaign-promote | accessibility | blocker | agreement 1 (gemini)
+  - where: Multiple interactive elements across the page (e.g., 'AimRally home' links, 'Switch role', 'Back to Discover', 'Help', 'Trust', 'Privacy')
+  - problem: Eight interactive elements on the 390px mobile view are smaller than the recommended 44x44px tap target size.
+  - suggestion: Increase the tap target size for all interactive elements to at least 44x44px. This may involve adjusting padding or the element's intrinsic size.
+- UIR-8abe8916 → pending | run 20261006-182229 | notifications | accessibility | blocker | agreement 1 (gemini)
+  - where: Multiple interactive elements across header, main content, and footer on both mobile and desktop.
+  - problem: Many interactive elements (links and buttons) have tap targets smaller than the WCAG 2.2 AA recommended minimum of 44x44px.
+  - suggestion: Increase the size of all interactive elements to ensure a minimum tap target area of 44x44px. This can be achieved by increasing padding, font size, or the overall dimensions of the components.
+- UIR-a7232648 → pending | run 20261006-182229 | settings | accessibility | blocker | agreement 1 (gemini)
+  - where: Radio buttons, checkboxes, and various inline links (e.g., "Skip to main content", "AimRally home", "Help", "Trust", "Privacy", "Back to your progress")
+  - problem: Many interactive elements are smaller than the WCAG 2.2 AA recommended 44px tap target size.
+  - suggestion: Increase the tap target size for all interactive elements. For radio buttons and checkboxes, make the entire label area (text and control) clickable to ensure a minimum 44x44px target. For inline links, ensure sufficient padding or a larger font size to meet the target.
+- UIR-afc15e85 → pending | run 20261006-182229 | search-results | accessibility | blocker | agreement 1 (gemini)
+  - where: Across multiple interactive elements, including result titles, 'Share' buttons, 'Switch role' button, and input fields.
+  - problem: A significant number of interactive tap targets are smaller than the WCAG 2.2 AA recommended 44x44px, especially on mobile (390px wide). Examples include 'Share' buttons (69x24px), result title links (e.g., 274x42px), and 'Switch role' (60x38px).
+  - suggestion: Increase the size of all interactive elements to a minimum of 44x44px. This includes ensuring sufficient padding around text links and making buttons larger.
+- UIR-c701a3d3 → pending | run 20261006-182229 | paid-receipt | use-case-fit | blocker | agreement 1 (gemini)
+  - where: Entire page
+  - problem: The screen does not fulfill its stated purpose of being a 'paid-receipt' showing amount, date, reference, and reassurance that nothing more is due. Instead, it informs the user that payment failed.
+  - suggestion: Implement the 'paid-receipt' screen as described in the purpose, displaying all relevant transaction details upon successful payment. For payment failures, create a dedicated error page that clearly explains the issue and offers solutions.
+- UIR-e6284ce6 → pending | run 20261006-182229 | class | accessibility | blocker | agreement 1 (gemini)
+  - where: Multiple interactive elements (links, buttons) across the page, e.g., 'Back to Discover', 'Anita Qualifier', 'Help', 'Trust', 'Privacy', and various navigation links on desktop.
+  - problem: Many interactive elements have tap targets smaller than the WCAG 2.2 AA recommended 44px by 44px, especially on mobile (8 elements) and even more so on desktop (25 elements).
+  - suggestion: Increase the tap target size for all interactive elements to at least 44px by 44px. This can be achieved by increasing padding or the clickable area without necessarily changing the visual size of the text/icon itself.
+- UIR-0a88de99 → pending | run 20261006-182229 | class | typography | major | agreement 1 (gemini)
+  - where: Body text, especially critical information like '60 minutes · video · English', '3 more needed to run', and the refund terms statement 'You will see the price and the refund terms before you pay. Your
+  - problem: A significant portion of the text (34% on mobile) is 12px/400, which is too small for body text on a low-end Android phone, especially for critical information related to money and class conditions.
+  - suggestion: Increase the base font size for body text to at least 14px/400. Critical information, such as refund terms and class conditions, should be at least 14px/400, or even 15px/400 for emphasis.
+- UIR-101df539 → pending | run 20261006-182229 | paid-receipt | accessibility | major | agreement 1 (gemini)
+  - where: All interactive elements (mobile and desktop)
+  - problem: Many interactive tap targets are smaller than the WCAG 2.2 AA recommended 44x44px, specifically 7 out of 10 on mobile and 24 out of 26 on desktop.
+  - suggestion: Increase the size of all interactive elements (links, buttons, menu items) to at least 44x44px. This can be achieved by increasing padding or the element's minimum dimensions.
+- UIR-13d27970 → pending | run 20261006-182229 | partner-dashboard | accessibility | major | agreement 1 (gemini)
+  - where: Multiple interactive elements (e.g., 'Skip to main content', 'AimRally home', 'Switch role', 'Help', 'Trust', 'Privacy', desktop navigation links)
+  - problem: Numerous interactive tap targets are smaller than the WCAG 2.2 AA recommended minimum of 44x44px, both on mobile (7 instances) and desktop (24 instances).
+  - suggestion: Increase the size of all interactive elements to at least 44x44px. This can be achieved by increasing padding, button height, or icon size. For inline links, ensure sufficient spacing or provide a larger tap area.
+- UIR-15847c97 → pending | run 20261006-182229 | pool | accessibility | major | agreement 1 (gemini)
+  - where: Multiple interactive elements across the page (e.g., 'AimRally home' links, 'Switch role', 'Back to Discover', footer links)
+  - problem: Eight interactive elements on the mobile view are smaller than the recommended 44px tap target size, including critical navigation links and buttons.
+  - suggestion: Increase the tap target size of all interactive elements to at least 44x44px. This can be achieved by increasing the visual size of the element or by expanding the interactive area around it using padding or a transparent hit area.
+- UIR-1ad9eeaf → pending | run 20261006-182229 | discover | accessibility | major | agreement 1 (gemini)
+  - where: Header and card actions
+  - problem: Several interactive elements have tap targets smaller than the recommended 44x44px, including 'Skip to main content', 'Switch role — currently learner', 'Help', 'Trust', 'Privacy', and the 'Open' arrow icon on cards.
+  - suggestion: Increase the size of these interactive elements or their tap areas to at least 44x44px to meet WCAG 2.2 AA guidelines and improve mobile ergonomics.
+- UIR-1e8b7a6f → pending | run 20261006-182229 | progress | accessibility | major | agreement 1 (gemini)
+  - where: Numerous interactive elements across the page (e.g., header links, 'Back to home', links within cards)
+  - problem: A significant number of interactive elements (22 out of 28 at 390px) are smaller than the WCAG 2.2 AA recommended 44x44px tap target size.
+  - suggestion: Increase the tap target size for all interactive elements to at least 44x44px. This may involve adjusting padding, margins, or the overall layout of components.
+- UIR-20507e8f → pending | run 20261006-182229 | search-results | typography | major | agreement 1 (gemini)
+  - where: Detail text within result cards, specifically the 'Why:' explanations and other secondary information (e.g., 'Live now', 'Anita Qualifier', '2 learners gathering').
+  - problem: The 12px/400 font size, which accounts for 43% of text on mobile, is too small for body text and detailed explanations, making it difficult to read on low-end Android phones with patchy connections.
+  - suggestion: Increase the base font size for body text and detailed information, especially the 'Why:' explanations, to at least 14px on mobile (390px).
+- UIR-38776c9f → pending | run 20261006-182229 | home | spacing-layout | major | agreement 1 (gemini)
+  - where: Overall mobile page, hero section
+  - problem: The mobile page is excessively long (6587px), requiring extensive scrolling, especially due to the vertical stacking of benefit cards in the hero section. This pushes critical interactive elements like the search bar far below the initial viewport.
+  - suggestion: Condense the content significantly for the mobile view. Re-evaluate the layout of the hero section to make it more compact (e.g., fewer prominent benefit cards, or a horizontal scroll for them). Prioritize placing the primary search bar and value proposition higher up, ideally within the first scroll.
+- UIR-41bfc8a4 → pending | run 20261006-182229 | discover | copy-content | major | agreement 1 (gemini)
+  - where: Top banner
+  - problem: The banner 'DEVELOPMENT ENVIRONMENT — not production data' exposes internal system information to the user.
+  - suggestion: Remove this banner entirely for the live production environment. If this is a staging environment, ensure it is clearly marked as such and not accessible to end-users.
+- UIR-434c56fc → pending | run 20261006-182229 | partner-demand | visual-hierarchy | major | agreement 1 (gemini)
+  - where: Paragraphs detailing class capacity under 'What people want' and 'Groups waiting for a learning partner'
+  - problem: Critical information about the mentor's capacity ('no room for more until one finishes' and 'You are running your maximum of 2 at once') is embedded in paragraphs, making it easy to miss despite bolding.
+  - suggestion: Elevate these critical capacity messages into distinct alert components (e.g., a banner or a card with a light background color and an icon) placed prominently near the top of the relevant sections. This ensures they are immediately noticed and understood.
+- UIR-5d38169c → pending | run 20261006-182229 | home | accessibility | major | agreement 1 (gemini)
+  - where: Popular outcomes chips (e.g., 'Interview practice')
+  - problem: The 'Popular outcomes' chips (e.g., 'Interview practice', 'Exam strategy') are reported as 30px tall, which is below the WCAG 2.2 AA recommended minimum tap target size of 44px.
+  - suggestion: Increase the height of all interactive chips and buttons, including the 'Popular outcomes' chips, to at least 44px to ensure they are easily tappable on mobile devices.
+- UIR-7d77d929 → pending | run 20261006-182229 | partner-profile | accessibility | major | agreement 1 (gemini)
+  - where: Multiple interactive elements across the page, including 'Skip to main content', 'AimRally home', 'Back to Discover', 'LinkedIn link', and various footer links.
+  - problem: 16 out of 25 interactive elements on mobile (and 20 out of 29 on desktop) are smaller than the recommended 44x44px tap target size.
+  - suggestion: Increase the tap target size of all interactive elements to at least 44x44px. This can often be achieved by increasing padding around the text or icon without necessarily making the visual element itself larger.
+- UIR-8099245c → pending | run 20261006-182229 | paid-receipt | copy-content | major | agreement 1 (gemini)
+  - where: Top banner
+  - problem: The banner 'DEVELOPMENT ENVIRONMENT — not production data' exposes internal know-how to the customer.
+  - suggestion: Remove this banner from any customer-facing UI. If it's a staging or test environment, use internal tools or environment variables to indicate this, not a visible banner.
+- UIR-ad895a76 → pending | run 20261006-182229 | partner-demand | accessibility | major | agreement 1 (gemini)
+  - where: Multiple inline links and the 'Switch role' button
+  - problem: Many interactive elements, particularly inline links and the 'Switch role' button, have tap targets smaller than the WCAG 2.2 AA recommended 44x44px.
+  - suggestion: Increase the clickable area for all inline links by adding sufficient padding around the text, or by converting them to button-like components if they represent primary actions. For the 'Switch role' button, increase its height and width to at least 44px.
+- UIR-b7b2c5e4 → pending | run 20261006-182229 | pool | visual-hierarchy | major | agreement 1 (gemini)
+  - where: The 'You pay' and 'Minimum to run' sections
+  - problem: The two key pieces of financial information ('You pay ₹1,000' and 'Minimum to run 3 learners') are visually separated by a paragraph of text and are not as prominent as they should be given the 'money clarity wins' directive.
+  - suggestion: Group the 'You pay' and 'Minimum to run' information more tightly, perhaps within a dedicated, visually distinct card or section. Increase the font size and/or weight of the numerical values (₹1,000 and 3) to make them 'unmissable'.
+- UIR-d2e2fa90 → pending | run 20261006-182229 | notifications | copy-content | major | agreement 1 (gemini)
+  - where: Top banner, visible on both mobile and desktop.
+  - problem: The banner 'DEVELOPMENT ENVIRONMENT — not production data' is exposed to the user.
+  - suggestion: This banner should be removed entirely for production environments. It should only be visible in development or staging.
+- UIR-dcbd6381 → pending | run 20261006-182229 | campaign-create | accessibility | major | agreement 1 (gemini)
+  - where: Multiple interactive elements (header links, footer links, checkbox)
+  - problem: Several interactive elements, including 'Skip to main content', 'AimRally home' (header and footer), 'Switch role', 'INPUT' (checkbox), 'Help', 'Trust', and 'Privacy', have tap targets smaller than the recommended 44x44px.
+  - suggestion: Increase the interactive area (tap target) of all listed elements to a minimum of 44x44px. This may involve adjusting padding or minimum dimensions of the components.
+- UIR-f411f791 → pending | run 20261006-182229 | paid-receipt | copy-content | major | agreement 1 (gemini)
+  - where: Page title
+  - problem: The page title 'Checkout | AimRally' is misleading when the page content is an error message about payment failure.
+  - suggestion: Dynamically update the page title to reflect the actual content. For an error state, a title like 'Payment Failed | AimRally' or 'Error | AimRally' would be more appropriate.
+- UIR-2ffa2705 → pending | run 20261006-182229 | campaign-create | visual-hierarchy | major | agreement 1 (gemini)
+  - where: Primary action button 'Create learning pool and invite peers'
+  - problem: The primary action button is disabled without any clear visual feedback or explanation as to why it is disabled or what actions are required to enable it.
+  - suggestion: Provide immediate, clear inline validation messages or a tooltip/toast explaining why the button is disabled (e.g., 'Please fill in all required fields' or highlight specific missing fields).
+- UIR-4e108f22 → pending | run 20261006-182229 | settings | typography | major | agreement 1 (gemini)
+  - where: Descriptive text under 'Optional' checkboxes (e.g., 'Occasional messages about new tracks...'), 'Always sent' text, and the 'Locked' badge next to 'Session and payment notices'.
+  - problem: Several key pieces of information are displayed in small font sizes (12px/400), impacting legibility and scannability, especially on mobile.
+  - suggestion: Increase the font size for descriptive text under checkboxes to at least 14px/400. Make the 'Always sent' text and the 'Locked' badge more prominent, potentially by increasing their font size or weight.
+- UIR-7cf32288 → pending | run 20261006-182229 | campaign-promote | use-case-fit | major | agreement 1 (gemini)
+  - where: The entire 'Invite peers' section
+  - problem: The page's purpose is to help an organiser promote their pool, including 'where to share it and what to say'. While it provides an invite link, it lacks the 'where' (sharing channels) and 'what to say' (suggested message) components.
+  - suggestion: Enhance the 'Invite peers' section to include direct sharing options for common platforms (e.g., WhatsApp) and offer a pre-filled, editable message template that highlights the pool's benefits.
+- UIR-876de4f7 → pending | run 20261006-182229 | campaign-promote | components-consistency | major | agreement 1 (gemini)
+  - where: Icon on the 'Create an invite link' button
+  - problem: The icon used on the 'Create an invite link' button (two arrows pointing opposite directions) does not clearly convey 'share' or 'invite'.
+  - suggestion: Replace the current icon with a more universally recognized 'share' icon (e.g., an arrow pointing out of a box, or three connected dots) or an 'invite' icon.
+- UIR-aaa29c2a → pending | run 20261006-182229 | checkout | accessibility | major | agreement 1 (gemini)
+  - where: Header and Footer links on both mobile and desktop
+  - problem: Many interactive elements, particularly links in the header and footer, are smaller than the recommended 44x44px tap target size.
+  - suggestion: Increase the tap target size for all interactive links and buttons to at least 44x44px. This can often be achieved by increasing padding around the text without necessarily increasing the text size itself.
+- UIR-b733a5c0 → pending | run 20261006-182229 | settings | visual-hierarchy | major | agreement 1 (gemini)
+  - where: The 'Locked' badge next to the 'Session and payment notices' heading within the 'Always on' section.
+  - problem: The 'Locked' badge is small, uses a subtle grey background, and lacks visual prominence, making it easy to overlook a critical status.
+  - suggestion: Redesign the 'Locked' indicator to be more visually prominent. Consider using a more distinct color, a larger size, or integrating it more clearly with the heading (e.g., as a tag or a clear icon) to draw attention to its importance.
+- UIR-b7e1bf62 → pending | run 20261006-182229 | campaign-promote | workflow-friction | major | agreement 1 (gemini)
+  - where: Below the 'Create an invite link' button in the 'Invite peers' section
+  - problem: The page provides a button to 'Create an invite link' but offers no guidance on how to share it or what message to use, which is a core part of the 'promote' purpose.
+  - suggestion: After the 'Create an invite link' action, present immediate sharing options (e.g., WhatsApp, SMS, copy to clipboard) and provide suggested, customizable copy for the invitation message.
+- UIR-d9268139 → pending | run 20261006-182229 | home | visual-hierarchy | major | agreement 1 (gemini)
+  - where: Hero section, search bar
+  - problem: The page presents two prominent primary calls to action for a new user: 'Explore live learning' in the hero and the 'What do you want to achieve?' search bar further down. This can dilute focus and create confusion about the most effective way to start.
+  - suggestion: Integrate the search functionality more directly into the hero section, making it the most prominent and immediate action for users with specific intent. The 'Explore live learning' button could then lead to a curated discovery page for browsing.
+- UIR-d9ba27b3 → pending | run 20261006-182229 | partner-dashboard | spacing-layout | major | agreement 1 (gemini)
+  - where: Partner tools navigation (Earnings, What people want, Profile links, Course endorsements) on mobile (390px)
+  - problem: The horizontal navigation for 'Partner tools' appears to overflow or truncate on mobile, as seen in the provided image where 'Profile' and 'Course endorsements' are cut off. This contradicts the 'Horizontal overflow: none' in the text description.
+  - suggestion: Implement a horizontally scrollable container for these navigation items on mobile, ensuring clear visual cues for scrollability. Alternatively, consider a stacked vertical layout if the number of items is small and fixed.
+- UIR-f491bfc8 → pending | run 20261006-182229 | campaign-create | spacing-layout | major | agreement 1 (gemini)
+  - where: Footer links ('Help', 'Trust', 'Privacy')
+  - problem: The footer links are very small (16px height) and tightly packed together, making them difficult to accurately tap on a mobile device.
+  - suggestion: Increase the tap target size for footer links to at least 44px and add more horizontal padding between them to ensure sufficient spacing.
+- UIR-fee9ae81 → pending | run 20261006-182229 | notifications | workflow-friction | major | agreement 1 (gemini)
+  - where: The notification card itself, e.g., 'Done Your seat is confirmed...'
+  - problem: The entire notification card is presented as a single large button labeled 'Done', which is confusing. If the seat is confirmed, the action is already 'Done'. The purpose of clicking this button is unclear.
+  - suggestion: Re-evaluate the interaction model for notifications. If a notification is purely informational, it should be a static card. If it requires an action, that action should be explicit with a clear call-to-action button (e.g., 'View details', 'Dismiss') rather than making the entire card a generic 'Done' button.
+- UIR-d0ce9358 → pending | run 20261006-182229 | progress | states | major | agreement 1 (gemini)
+  - where: All major sections (e.g., 'Coming up', 'Completed', 'Private achievements')
+  - problem: The provided data only shows a fragment of an empty state description, and it's unclear how the page would look if a learner had no completed classes, no upcoming classes, or no achievements.
+  - suggestion: Design and describe comprehensive empty states for each major section to guide new users or users with no current activity. For example, 'No upcoming classes yet. Explore new topics to join a group!'
+- UIR-e4fa9f96 → pending | run 20261006-182229 | home | workflow-friction | major | agreement 1 (gemini)
+  - where: Overall page for signed-out users
+  - problem: The page presents a very large volume of information and numerous calls to action (hero, benefits, search, how it works, trust, upcoming, learner path, partner path) to a signed-out stranger, which can be overwhelming and make it difficult to grasp the primary next step.
+  - suggestion: Implement progressive disclosure. Prioritize the most essential information and calls to action upfront, and allow users to delve into more details (e.g., 'How it works,' 'Trust Centre') as they express interest, perhaps through expandable sections or dedicated sub-pages.
+- UIR-0e73a356 → pending | run 20261006-182229 | partner-dashboard | states | major | agreement 1 (gemini)
+  - where: Throughout the page, for various data-driven sections
+  - problem: No information is provided about empty states (e.g., what if a mentor has no classes yet), loading states, or error states. These are crucial for a robust user experience but are not described or visible.
+  - suggestion: Design and implement clear empty states for sections like 'Your classes' (e.g., 'You haven't published any classes yet. Start by publishing your first class! [Publish a class button]'). Provide loading indicators for data-intensive sections and user-friendly error messages with clear next steps.
+- UIR-269e6d65 → pending | run 20261006-182229 | progress | typography | minor | agreement 1 (gemini)
+  - where: Throughout the page, especially in achievement cards and class listings
+  - problem: The page uses a large number of different font sizes and weights (e.g., 12px/400, 14px/400, 16px/700, etc.), which can make the interface feel visually noisy and less 'calm and clear'. Some small text (12px/400) might be hard to read on low-end mobile devices.
+  - suggestion: Consolidate the type scale to 3-5 primary sizes and 2-3 weights. Ensure body text is at least 14px/400 and secondary text is at least 12px/500 or 14px/400 for better legibility on mobile.
+- UIR-411d1219 → pending | run 20261006-182229 | pool | spacing-layout | minor | agreement 1 (gemini)
+  - where: Progress list within the 'Pool status' card
+  - problem: The progress list uses a mix of checkmarks for completed items and radio buttons for pending items. This creates visual inconsistency and might confuse users about whether items are status indicators or interactive options.
+  - suggestion: Standardize the visual indicators for the progress list. Use either all checkmarks (filled/unfilled/disabled) or a consistent icon set (e.g., check for complete, circle for pending, a distinct icon for the current step) to denote status.
+- UIR-541de695 → pending | run 20261006-182229 | partner-demand | copy-content | minor | agreement 1 (gemini)
+  - where: Header, 'Switch role' button
+  - problem: The button text 'Switch role — viewing your mentor area, active mode learner' is verbose and slightly confusing, stating the current role before implying the other.
+  - suggestion: Simplify the button text to clearly indicate the action it performs, such as 'Switch to Learner View' or 'View as Learner'. The current role can be inferred or indicated elsewhere if necessary.
+- UIR-68d24ebf → pending | run 20261006-182229 | notifications | copy-content | minor | agreement 1 (gemini)
+  - where: Inside the notification card: '"your session" is confirmed.'
+  - problem: The phrase '"your session"' appears to be a generic placeholder that was not replaced with specific content.
+  - suggestion: Replace '"your session"' with the actual name of the session or a more descriptive and specific phrase (e.g., 'your chosen session', 'the session you booked').
+- UIR-72b0ae9b → pending | run 20261006-182229 | pool | typography | minor | agreement 1 (gemini)
+  - where: Throughout the page
+  - problem: The page uses a wide variety of distinct font sizes and weights (10 reported on mobile), which can lead to a less cohesive and 'handcrafted' visual aesthetic.
+  - suggestion: Consolidate the type scale to a more limited and disciplined set of sizes and weights. Define clear roles for each (e.g., 3-4 body text sizes, 2-3 heading sizes, specific weights for emphasis) to create a more harmonious and polished look.
+- UIR-9320b22f → pending | run 20261006-182229 | home | typography | minor | agreement 1 (gemini)
+  - where: Body text throughout the page
+  - problem: Significant portions of body text are rendered at 12px/400 and 11px/600, which can be difficult to read on low-end mobile devices, especially for an India-first audience.
+  - suggestion: Increase the minimum font size for body text to at least 14px, and ideally 16px, to improve legibility and align better with WCAG recommendations for body text.
+- UIR-a5d83838 → pending | run 20261006-182229 | pool | copy-content | minor | agreement 1 (gemini)
+  - where: Text below 'You pay' and 'Minimum to run' sections
+  - problem: The phrases 'same for everyone' and 'learners' below the financial figures are small (12px/400) and visually detached, making them less impactful and potentially overlooked.
+  - suggestion: Integrate these clarifying phrases more closely with their respective numbers, perhaps as a slightly larger sub-label directly beneath the value, or within the same line if space allows, to ensure they are clearly associated.
+- UIR-af2b95c1 → pending | run 20261006-182229 | pool | spacing-layout | minor | agreement 1 (gemini)
+  - where: Mobile header (top banner)
+  - problem: The header on mobile is quite dense with multiple interactive elements (logo, user initial, notification, role switch, menu), making it feel cluttered and potentially overwhelming, detracting from a 'fintech-grade calm' experience.
+  - suggestion: Re-evaluate the header's information density. Consider consolidating some elements (e.g., combine user info and role switch into a single avatar/menu item) or prioritizing key actions to reduce visual noise.
+- UIR-bbcc15bc → pending | run 20261006-182229 | search-results | copy-content | minor | agreement 1 (gemini)
+  - where: Heading links for each search result (e.g., 'BPSC Mains — live answer-writing clinic. Open result').
+  - problem: The phrase 'Open result' is appended to the link text within the `<h3>` tags, making the text redundant and verbose, especially for screen reader users.
+  - suggestion: Remove 'Open result' from the visible link text. The link's interactive nature already implies that clicking it will open the result.
+- UIR-ea72f3c7 → pending | run 20261006-182229 | discover | states | minor | agreement 1 (gemini)
+  - where: Empty state message
+  - problem: The empty state message 'o open to learning partners. Nothing here for you? Create a learning pool for the topic you want,' appears truncated and grammatically incorrect at the beginning.
+  - suggestion: Correct the empty state message to be grammatically sound and complete, for example, 'No open learning partners. Nothing here for you? Create a learning pool for the topic you want.'
+- UIR-ef936f7c → pending | run 20261006-182229 | progress | components-consistency | minor | agreement 1 (gemini)
+  - where: Private achievements section (e.g., 'Learning rhythm', 'Cross-skill explorer')
+  - problem: The 'In progress' achievements use radio button icons, which typically imply selection rather than a state of progress. This is inconsistent with the checkmark used for completed achievements.
+  - suggestion: Replace the radio button icons for 'In progress' achievements with a more suitable visual indicator (e.g., a dash, or no icon, relying on the progress bar and text) to avoid misinterpretation.
+- UIR-f8eada29 → pending | run 20261006-182229 | partner-demand | copy-content | minor | agreement 1 (gemini)
+  - where: Empty state message under 'Topics people are waiting for'
+  - problem: The empty state message 'Nothing has followers and no classes right now. Only tracks you are verified in are shown as ac' is truncated and slightly clunky.
+  - suggestion: Complete the truncated sentence and rephrase for better clarity and flow. For example: 'Nothing has followers and no classes are scheduled right now. Only tracks you are verified in are shown as actionable opportunities.'
+- UIR-0748dd65 → pending | run 20261006-182229 | partner-dashboard | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: Heading 'Current teaching work'
+  - problem: The heading 'Current teaching work' (H2, 16px/700) is visually understated compared to its importance as a major section divider. Its size is too close to some body text, reducing scannability.
+  - suggestion: Increase the font size and/or weight of 'Current teaching work' to clearly distinguish it as a major section heading. Consider adding more vertical space above it to visually separate it from the preceding content.
+- UIR-0906b88e → pending | run 20261006-182229 | partner-profile | typography | minor | agreement 1 (gemini)
+  - where: Footer links, descriptive text below the 'Rating' card, and other secondary information.
+  - problem: A significant portion of the text (36% at 12px/400 and 22% at 14px/400 on mobile) uses small font sizes and light weights.
+  - suggestion: Re-evaluate the type scale to ensure body text is at least 14px, and important descriptive text is at least 16px on mobile. Consider increasing line height for better readability, especially for longer paragraphs.
+- UIR-16b88100 → pending | run 20261006-182229 | campaign-create | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: 'This is a free class' checkbox and 'Price per learner (₹)' input
+  - problem: The text 'This is a free class Price per learner (₹)' appears next to the checkbox, which is redundant with the checkbox's own label ('This is a free class') and visually confusing.
+  - suggestion: Remove the redundant 'This is a free class' text. The checkbox label itself should be sufficient. If the checkbox is meant to disable the price input, ensure that interaction is clearly communicated visually.
+- UIR-1cb04a87 → pending | run 20261006-182229 | progress | copy-content | minor | agreement 1 (gemini)
+  - where: 'Your next steps' card #2, 'Review outstanding learning items'
+  - problem: The phrase '3 declared milestones are still outstanding across your classes. Keeping them visible protects your learning record and any later dispute.' is verbose and uses a slightly negative term ('dispute').
+  - suggestion: Rephrase to be more concise and positive, for example: '3 milestones are still outstanding. Review them to ensure your learning record is complete.' or 'Review your outstanding milestones to complete your learning record.'
+- UIR-2511ea00 → pending | run 20261006-182229 | campaign-promote | copy-content | minor | agreement 1 (gemini)
+  - where: Heading for the 'Pool status' section
+  - problem: The heading 'Where this is' for the pool status section is vague and could be more descriptive.
+  - suggestion: Change the heading to something more explicit like 'Your pool's progress', 'Current pool status', or 'How your pool is doing'.
+- UIR-2650a1d1 → pending | run 20261006-182229 | partner-dashboard | typography | minor | agreement 1 (gemini)
+  - where: Overall page typography, particularly secondary headings and body text
+  - problem: The type scale feels somewhat fragmented, with many different sizes and weights (e.g., 16px/600, 12px/500, 12px/400, 15px/600) used for body and secondary content, leading to less clear hierarchy and a less 'handcrafted' feel.
+  - suggestion: Refine the type scale to have clearer, more distinct steps between headings and body text. Ensure that secondary headings are sufficiently larger than the body text to establish a strong visual hierarchy.
+- UIR-42053829 → pending | run 20261006-182229 | progress | spacing-layout | minor | agreement 1 (gemini)
+  - where: 'History and what is next' section, specifically the 'Completed', 'Coming up', and 'Tracks' summary cards
+  - problem: The three summary cards at the top feel horizontally cramped on a 390px wide screen, with the descriptive text ('2 attended', '7 booked') being small and very close to the numbers.
+  - suggestion: Increase horizontal padding within these summary cards or consider a different layout for mobile, such as stacking them or using a single row with more space if content allows. Ensure sufficient line height for the small text.
+- UIR-42f82b5f → pending | run 20261006-182229 | campaign-promote | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: The 'Invite peers' section
+  - problem: The 'Invite peers' section, which is critical for the promotion purpose of this page, is visually less prominent than the 'Pool status' section above it. Its heading is styled like body text.
+  - suggestion: Elevate the visual prominence of the 'Invite peers' section. Make 'Invite peers' a distinct heading (e.g., H3 or a unique style) and consider a subtle background or border to visually group it as a key action area.
+- UIR-4af97420 → pending | run 20261006-182229 | class | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: Primary action button 'See price and pay'
+  - problem: The primary call to action button 'See price and pay' is not sticky on mobile. If a user scrolls down to read the 'Questions for the learning partner' section, they must scroll back up to take the primary action.
+  - suggestion: Make the 'See price and pay' button sticky at the bottom of the viewport on mobile devices. This ensures it's always accessible without requiring excessive scrolling.
+- UIR-5c7e09b6 → pending | run 20261006-182229 | home | colour-contrast | minor | agreement 1 (gemini)
+  - where: Upcoming section, status indicators (yellow/red bars)
+  - problem: The 'Upcoming' section uses a yellow bar for 'SSC foundation' and a red bar for 'BPSC Mains answer structure' and 'Full session with a waitlist'. While red for 'Full' makes sense, yellow for 'Upcoming' is less intuitive and clashes with the overall calm blue/purple palette.
+  - suggestion: Standardize the colour usage for status indicators. Use a consistent, calm colour (e.g., a light blue or green) for 'Upcoming' or 'Open' classes, and reserve red for critical states like 'Full' or 'Cancelled'. Ensure colour choices align with the 'fintech-grade calm' aesthetic.
+- UIR-68595ed7 → pending | run 20261006-182229 | pool | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: 'Create an invite link' button
+  - problem: The 'Create an invite link' button, a key action for the learner to progress the pool, is placed relatively low on the page and is not sticky, requiring scrolling to access.
+  - suggestion: Consider making the 'Create an invite link' button a sticky footer action or placing it higher up, perhaps immediately after the 'Invite peers' explanatory text, to ensure it's always easily accessible without excessive scrolling.
+- UIR-75a6317b → pending | run 20261006-182229 | partner-demand | spacing-layout | minor | agreement 1 (gemini)
+  - where: Overall page layout, particularly between major sections and content blocks
+  - problem: On mobile, the page feels somewhat dense with text blocks and cards, reducing scannability and visual breathing room.
+  - suggestion: Increase the vertical spacing (e.g., `margin-bottom` or `padding-bottom`) between major sections (headings and their associated content blocks/cards) to improve visual separation and reduce cognitive load.
+- UIR-95393b16 → pending | run 20261006-182229 | partner-dashboard | copy-content | minor | agreement 1 (gemini)
+  - where: Class link descriptions (e.g., 'SSC CGL Quant Sprint — 12 parts, join from where it is. Finished. Open class')
+  - problem: The phrase 'Open class' is redundantly appended to the end of some class link descriptions, even when the class is marked 'Finished'. This creates confusion and makes the link text unnecessarily long.
+  - suggestion: Remove 'Open class' from the link description. The action button/link at the end of the card (e.g., 'See what happened', 'Open', 'View class') already serves this purpose, and the status badge (e.g., 'Finished', 'Upcoming') indicates the class's state.
+- UIR-9a534312 → pending | run 20261006-182229 | campaign-create | typography | minor | agreement 1 (gemini)
+  - where: Body text, e.g., 'Everyone pays the same...', 'A learning partner sees this as worth...'
+  - problem: A significant portion of the body text (26%) uses a 12px/400 font size, which can be too small for optimal legibility on low-end Android phones and for users with visual impairments.
+  - suggestion: Increase the base font size for primary body text to at least 14px, and ideally 16px for better readability on mobile. Use 12px sparingly for less critical, supplementary information only.
+- UIR-aab433e9 → pending | run 20261006-182229 | discover | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: Class and learning pool cards
+  - problem: While the entire card is a tap target, the visual cue for interaction (the small 'Open' arrow icon) is very subtle and can be easily missed, especially on dense cards.
+  - suggestion: Enhance the visual prominence of the 'Open' action. Consider making it a more distinct button or a more visible link within the card, or ensure the card's interactive nature is more clearly communicated visually.
+- UIR-b0b093b0 → pending | run 20261006-182229 | paid-receipt | typography | minor | agreement 1 (gemini)
+  - where: Footer links on mobile
+  - problem: Footer links ('Help', 'Trust', 'Privacy') are 12px/400 or 12px/500 on mobile, which can be difficult to read for users on low-end Android phones or with visual impairments.
+  - suggestion: Increase the font size of critical footer links on mobile to at least 14px, or preferably 16px, to improve legibility.
+- UIR-b4a0b8d4 → pending | run 20261006-182229 | search-results | colour-contrast | minor | agreement 1 (gemini)
+  - where: Icons preceding the content type labels (e.g., 'Class', 'Learning Partner', 'Note', 'Learning pool') within each search result card.
+  - problem: All icons representing different content types (Class, Learning Partner, Note, Learning pool) use the same purple colour, which diminishes their ability to visually differentiate result types at a glance.
+  - suggestion: Introduce distinct, yet harmonious, colours for the icons representing 'Class', 'Learning Partner', 'Note', and 'Learning pool' to aid scannability and differentiation.
+- UIR-b8a60dc9 → pending | run 20261006-182229 | progress | spacing-layout | minor | agreement 1 (gemini)
+  - where: Class cards in 'Coming up' (e.g., 'SSC foundation') and 'Completed' (e.g., 'CUET strategy')
+  - problem: The progress bar and its associated text ('3 of 5 milestones delivered · 2 outstanding See each part') are very dense and hard to parse quickly. The 'See each part' link is inline with the progress text, making it less discoverable as an action.
+  - suggestion: Separate the progress bar and its descriptive text from the action link. Consider placing the link below the progress bar or making it a distinct button/chip for clearer visual separation.
+- UIR-e232e561 → pending | run 20261006-182229 | partner-dashboard | spacing-layout | minor | agreement 1 (gemini)
+  - where: Progress bar for 'X of Y joined' in class cards
+  - problem: The progress bar indicating 'X of Y joined' (e.g., '2 of 10 joined') in the class cards is extremely thin and has low visual prominence, making it hard to notice and interpret quickly.
+  - suggestion: Increase the height of the progress bar and potentially use a more distinct colour for the filled portion to make it more noticeable and legible. Ensure it's not just a thin line but a clear visual indicator.
+- UIR-ea37a765 → pending | run 20261006-182229 | discover | spacing-layout | minor | agreement 1 (gemini)
+  - where: Class and learning pool cards
+  - problem: The cards are highly dense with information, including multiple small badges, dates, teacher names, and progress indicators, making them difficult to scan and read quickly on a small mobile screen.
+  - suggestion: Re-evaluate the information hierarchy within the cards. Prioritize essential information (title, price, date, teacher) and consider consolidating or re-styling secondary details (like 'min · video · seats left') or making the progress bar more prominent and legible.
+- UIR-14090ac0 → pending | run 20261006-182229 | campaign-create | workflow-friction | minor | agreement 1 (gemini)
+  - where: 'Track' combobox
+  - problem: The 'Track' combobox includes an 'Anything else' option, but there is no clear follow-up mechanism (e.g., a new input field) for the user to specify what 'anything else' entails.
+  - suggestion: If 'Anything else' is selected, dynamically reveal a new text input field for the user to specify their desired track, or provide clear instructions on how to proceed with a custom track request.
+- UIR-14eec90a → pending | run 20261006-182229 | partner-dashboard | use-case-fit | minor | agreement 1 (gemini)
+  - where: Main dashboard content area
+  - problem: The introductory text promises to show 'what needs attention, what learners want,' but the dashboard doesn't proactively highlight specific, actionable demand or urgent insights beyond listing upcoming classes. Users must navigate to 'What people want' to see this.
+  - suggestion: Consider adding a small, dedicated section or a prominent call-out on the dashboard for 'Actionable Insights' or 'Learner Demand Highlights.' This could pull specific, urgent information (e.g., '3 new requests for BPSC Mains coaching,' 'Your SSC CGL Quant Sprint has a waitlist of 5 learners') directly onto the home screen.
+- UIR-17852d73 → pending | run 20261006-182229 | class | spacing-layout | minor | agreement 1 (gemini)
+  - where: The three cards: 'Joined', 'Seats left', and 'Status'
+  - problem: On mobile, the three cards ('Joined', 'Seats left', 'Status') are visually dense, and the supporting text ('of 8', '3 more needed to run', 'Seats available, not started yet') is small and tightly packed, making it less scannable.
+  - suggestion: Increase the line height or vertical padding within these cards, especially for the supporting text. Consider slightly increasing the font size of the supporting text to improve legibility and scannability.
+- UIR-1e32e2c8 → pending | run 20261006-182229 | campaign-create | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: Primary action button 'Create learning pool and invite peers'
+  - problem: The primary action button is located at the bottom of a potentially long form and is not sticky on mobile.
+  - suggestion: Make the primary action button sticky to the bottom of the viewport on mobile devices, ensuring it is always visible and within easy thumb reach as the user fills out the form.
+- UIR-34618521 → pending | run 20261006-182229 | partner-profile | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: Below the 'Rating' card, where 'New learning partner' and the rating explanation paragraph are located.
+  - problem: The 'New learning partner' text and the detailed explanation about rating withholding are presented as plain paragraphs, visually separated from the 'Rating' card.
+  - suggestion: Group 'New learning partner' more closely with the rating explanation. Consider making 'New learning partner' a distinct badge or chip, and visually associating the explanation more directly with the 'Rating' card, perhaps in a collapsed section or a tooltip, to improve scannability and emphasize its importance.
+- UIR-5eeafdb7 → pending | run 20261006-182229 | search-results | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: The 'Share' button within each search result card.
+  - problem: The 'Share' button is presented as a prominent, full-sized button component, which competes for attention with the more critical 'Why:' explanation and the primary action of selecting a result.
+  - suggestion: Reduce the visual prominence of the 'Share' button. Consider making it an icon-only button, a text link, or moving it to a less visually dominant position within the card.
+- UIR-6f80accc → pending | run 20261006-182229 | checkout | typography | minor | agreement 1 (gemini)
+  - where: Mobile footer links (Help, Trust, Privacy)
+  - problem: The footer links on mobile are rendered at 12px/400, which is quite small for body text on a low-end Android phone, potentially impacting legibility.
+  - suggestion: Increase the font size of the footer links on mobile to at least 14px/400 to improve legibility for the target audience.
+- UIR-9995f417 → pending | run 20261006-182229 | pool | components-consistency | minor | agreement 1 (gemini)
+  - where: 'Edit this group' button
+  - problem: The 'Edit this group' button uses an outlined style that, while indicating a secondary action, can sometimes appear less clickable or less like a primary interactive element compared to a filled button, especially on mobile.
+  - suggestion: Consider using a filled button style with a less prominent color for secondary actions, or a ghost button style with a stronger border and clear hover/active states, to ensure it clearly communicates its interactivity while remaining secondary.
+- UIR-a2d42804 → pending | run 20261006-182229 | partner-dashboard | components-consistency | minor | agreement 1 (gemini)
+  - where: Status badges ('Finished', 'Full', 'Open') within class cards
+  - problem: The 'Finished', 'Full', and 'Open' status badges, while consistent in their basic style (light background, dark text), lack sufficient visual differentiation to immediately convey their distinct meanings. They appear as generic labels.
+  - suggestion: Introduce distinct visual styles (e.g., different background colours, border styles, or small icons) for each status badge to make their meaning instantly clear. For example, 'Finished' could be a muted grey, 'Full' a soft red, and 'Upcoming/Open' a soft green.
+- UIR-b14bba6c → pending | run 20261006-182229 | progress | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: 'Your next steps' section
+  - problem: The 'Your next steps' section, which is crucial for guiding the learner, has a visual weight similar to the 'Private achievements' section, causing it to blend in rather than stand out as the primary actionable area.
+  - suggestion: Give 'Your next steps' a slightly more prominent visual treatment, such as a distinct background color for the entire section or a more emphasized heading, to clearly signal it as the most actionable part of the page.
+- UIR-b1bf1e23 → pending | run 20261006-182229 | settings | spacing-layout | minor | agreement 1 (gemini)
+  - where: The 'Preferred channel' radio buttons and their labels; text within the 'Always on' card, especially around the 'Always sent' checkbox and its explanatory paragraph.
+  - problem: Elements and text in these sections appear somewhat cramped, reducing readability and visual comfort.
+  - suggestion: Increase vertical spacing between the radio button options in 'Preferred channel'. Add more padding around the 'Always sent' checkbox and its explanatory paragraph within the 'Always on' card to create more breathing room.
+- UIR-b972fdd6 → pending | run 20261006-182229 | checkout | trust-money | minor | agreement 1 (gemini)
+  - where: Main content area, 'Nothing was charged.' paragraph
+  - problem: While the copy 'Nothing was charged.' is excellent and reassuring, its visual prominence is similar to the surrounding text, making it potentially less 'unmissable' than it should be given the critical nature of money clarity.
+  - suggestion: Increase the font weight (e.g., to bold or semibold) or slightly increase the font size of 'Nothing was charged.' to make it stand out more clearly. Alternatively, consider placing it in a subtle alert-style box or using a distinct color (while maintaining contrast) to draw immediate attention.
+- UIR-c864ad82 → pending | run 20261006-182229 | campaign-promote | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: 'Create an invite link' button
+  - problem: The 'Create an invite link' button is not sticky on a page with a height of 1355px, requiring users to scroll to find this important action.
+  - suggestion: Make the 'Create an invite link' button sticky at the bottom of the viewport on mobile to ensure it's always accessible without scrolling.
+- UIR-c9d4274d → pending | run 20261006-182229 | notifications | typography | minor | agreement 1 (gemini)
+  - where: Text elements within the notification card ('Done', date/time) and many footer links on desktop.
+  - problem: Some informational text, such as the 'Done' status (12px/500) and the date/time (12px/400) on mobile, and many footer links (12px/400) on desktop, are quite small.
+  - suggestion: Increase the font size for important secondary information like status indicators and timestamps to at least 14px on mobile. For footer links, consider a minimum of 14px or ensure generous line height and spacing if 12px is retained for density.
+- UIR-e4b18c25 → pending | run 20261006-182229 | partner-dashboard | accessibility | minor | agreement 1 (gemini)
+  - where: Accessible name for the 'Switch role' button
+  - problem: The accessible name 'Switch role — viewing your mentor area, active mode learner' is very verbose. While informative, it might be too long for screen reader users, potentially slowing down navigation.
+  - suggestion: Shorten the accessible name for the 'Switch role' button to something more concise, such as 'Switch role (currently Mentor)' or 'Switch to Learner role'. The full context can be provided as an `aria-description` or a tooltip if needed.
+- UIR-e9373626 → pending | run 20261006-182229 | search-results | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: Global navigation and user actions in the header (e.g., 'Notifications', 'Switch role', 'Open menu').
+  - problem: Key global actions and navigation elements are located at the very top of the screen, requiring a significant thumb stretch for one-handed use on mobile devices.
+  - suggestion: Consider relocating frequently used global actions or the main navigation entry point (e.g., 'Open menu') to a more easily accessible area, such as a bottom navigation bar or a floating action button, especially for mobile.
+- UIR-65cbde92 → pending | run 20261006-182229 | progress | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: Entire page
+  - problem: The page is very long (3585px at 390px wide), and there is no clear mechanism (e.g., 'Back to top' button or sticky navigation) to quickly navigate between sections or return to the top, which can be cumbersome on a mobile device.
+  - suggestion: Consider adding a 'Back to top' button that appears after scrolling down a certain distance, or a sticky navigation element for key sections (e.g., 'Coming up', 'Completed') if the content grows significantly.
+- UIR-70d9ade0 → pending | run 20261006-182229 | partner-dashboard | workflow-friction | minor | agreement 1 (gemini)
+  - where: Placement of the 'Switch role' button in the header
+  - problem: The 'Switch role' button's placement in the top right, next to notifications and the menu, might be less discoverable for a primary role-switching action, especially on desktop where it's a smaller button. On mobile, it's also a small tap target.
+  - suggestion: Consider making the 'Switch role' action more prominent or placing it in a more intuitive location, perhaps within a user profile menu or as a more distinct button, especially given its importance for a 'dual' persona. Ensure it meets tap target size requirements.
+- UIR-8f9a19b8 → pending | run 20261006-182229 | settings | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: The 'Notifications' button, 'Switch role' button, and 'Open menu' button in the mobile header.
+  - problem: These frequently used interactive elements are positioned at the very top of the screen, making them difficult to reach comfortably with a thumb on larger mobile devices.
+  - suggestion: Consider alternative placements for frequently accessed actions or navigation elements to improve one-handed thumb reach. For example, a bottom navigation bar for primary actions or ensuring the menu button is more centrally accessible.
+- UIR-a6a4626d → pending | run 20261006-182229 | search-results | workflow-friction | minor | agreement 1 (gemini)
+  - where: The group of secondary buttons below the main search button: 'Save privately', 'Keep looking for me', and 'Share this search'.
+  - problem: These three buttons are presented with equal visual prominence, which might dilute the importance of 'Keep looking for me' (a potentially significant feature for persistent search) and create minor decision fatigue.
+  - suggestion: Re-evaluate the visual hierarchy of these three buttons. If 'Keep looking for me' is a more critical or unique feature, consider giving it slightly more prominence (e.g., a different style or position) to guide users towards this valuable action.
+- UIR-cebac616 → pending | run 20261006-182229 | partner-profile | spacing-layout | minor | agreement 1 (gemini)
+  - where: Footer section on 390px wide mobile view.
+  - problem: The footer on mobile is a very long list of links, creating significant scroll depth at the end of the page.
+  - suggestion: Consider collapsing some footer sections into accordions or using a more compact layout for mobile, perhaps prioritizing the most important links and making others accessible on demand.
+- UIR-0bbf3a28 → pending | run 20261006-182229 | progress | components-consistency | polish | agreement 1 (gemini)
+  - where: Top banner
+  - problem: The 'DEVELOPMENT ENVIRONMENT — not production data' banner is very prominent and visually distracting, even if necessary for internal teams.
+  - suggestion: While acknowledging its necessity for development, consider a less intrusive visual style for production environments, or ensure it's completely removed for actual user-facing builds. If it is meant for beta users, a less jarring visual treatment would be beneficial.
+- UIR-4bb7edb0 → pending | run 20261006-182229 | pool | colour-contrast | polish | agreement 1 (gemini)
+  - where: Top banner: 'DEVELOPMENT ENVIRONMENT — not production data'
+  - problem: The 'DEVELOPMENT ENVIRONMENT' banner uses a very prominent, high-contrast color scheme (orange background, white text) that, while functional, detracts from the 'fintech-grade calm and clarity' desired for the main content.
+  - suggestion: Use a less saturated or contrasting color for the development environment banner, or consider moving it to a less prominent position (e.g., a small, fixed footer element or a more subtle overlay) to reduce visual distraction.
+- UIR-eb6a4a4d → pending | run 20261006-182229 | home | copy-content | polish | agreement 1 (gemini)
+  - where: Main content area, below header
+  - problem: The text 'AimRally' appears as a paragraph immediately below the main banner and logo, before the H1 'The right people...'. This is redundant as the brand name is already clearly visible in the header.
+  - suggestion: Remove the redundant 'AimRally' paragraph. The brand name is sufficiently communicated by the logo in the header.
+- UIR-ecefb097 → pending | run 20261006-182229 | partner-demand | components-consistency | polish | agreement 1 (gemini)
+  - where: Top of the page, fixed banner
+  - problem: The 'DEVELOPMENT ENVIRONMENT — not production data' banner is visible, which, while expected in dev, is a reminder of a potential production readiness issue.
+  - suggestion: Ensure this banner is conditionally rendered and is never present in the production environment. It should only be visible in non-production stages.
+- UIR-fea74164 → pending | run 20261006-182229 | home | copy-content | polish | agreement 1 (gemini)
+  - where: Top banner
+  - problem: The 'DEVELOPMENT ENVIRONMENT — not production data' banner is present, exposing internal information.
+  - suggestion: Ensure this banner is completely removed or hidden in any environment intended for user review or production. If it must be present for internal testing, make it significantly less intrusive.
+- UIR-2ff471ba → pending | run 20261006-182229 | campaign-promote | typography | polish | agreement 1 (gemini)
+  - where: Heading 'Invite peers'
+  - problem: The 'Invite peers' heading is styled similarly to body text, lacking the visual weight to clearly delineate it as a section title.
+  - suggestion: Increase the font size and/or weight of 'Invite peers' to make it a more prominent and clear section heading.
+- UIR-5adf0bbe → pending | run 20261006-182229 | search-results | spacing-layout | polish | agreement 1 (gemini)
+  - where: The 'Why:' explanation text block within each search result card.
+  - problem: The 'Why:' explanation text within each result card appears visually dense due to minimal line height and padding, making it slightly harder to scan and read quickly.
+  - suggestion: Increase the line height and add a small amount of vertical padding around the 'Why:' text block within each card to improve readability and visual breathing room.
+- UIR-6276ddbb → pending | run 20261006-182229 | partner-demand | visual-hierarchy | polish | agreement 1 (gemini)
+  - where: Within the 'BPSC interview panel practice' card, '80% match' text
+  - problem: The '80% match' text appears visually detached from the main title and details of the opportunity, floating to the right.
+  - suggestion: Integrate the '80% match' more closely with the title or as a distinct tag/chip directly below the title. This will clearly associate the match percentage with the specific opportunity it describes.
+- UIR-70d5fd4c → pending | run 20261006-182229 | campaign-promote | spacing-layout | polish | agreement 1 (gemini)
+  - where: Between the 'You pay' / 'Minimum to run' cards and the 'You are in this learning pool' banner
+  - problem: The vertical spacing between the financial details cards and the 'You are in this learning pool' banner feels slightly tight, creating a minor visual disconnect.
+  - suggestion: Increase the vertical spacing slightly between these two sections to improve visual grouping and readability.
+- UIR-93eaef3b → pending | run 20261006-182229 | campaign-create | colour-contrast | polish | agreement 1 (gemini)
+  - where: Top banner 'DEVELOPMENT ENVIRONMENT — not production data'
+  - problem: The 'DEVELOPMENT ENVIRONMENT' banner uses a strong orange background, which commonly signifies a warning or error state in UI design.
+  - suggestion: Change the background colour of the development environment banner to a more neutral, less alarming colour (e.g., a light grey or a muted blue) or reduce its prominence.
+- UIR-e1b0431c → pending | run 20261006-182229 | discover | typography | polish | agreement 1 (gemini)
+  - where: Across the entire page, especially within cards
+  - problem: The page uses a wide variety of font sizes and weights (e.g., 14px/400, 12px/400, 16px/600, 14px/600, 12px/500, 16px/700, 15px/500, 15px/600, 11px/600, 15px/400), which can lead to visual inconsistency and make it harder to establish a strong, clear hierarchy.
+  - suggestion: Define and adhere to a more disciplined and limited type scale (e.g., 3-5 sizes for body text, headings, and small text) and a consistent set of weights. This will create a more harmonious and 'handcrafted' look.
+- UIR-385205a4 → pending | run 20261006-182229 | class | components-consistency | polish | agreement 1 (gemini)
+  - where: Placeholder image with the scale icon in the header area
+  - problem: The placeholder image with the scale icon feels generic and does not align with the 'polished and handcrafted' aesthetic goal.
+  - suggestion: Replace the generic scale icon with a more custom, brand-aligned illustration or icon that reflects the 'polished and handcrafted' design direction. If it's a placeholder for a class image, ensure actual class images are used when available.
+- UIR-7194ffef → pending | run 20261006-182229 | discover | components-consistency | polish | agreement 1 (gemini)
+  - where: Badges/chips on class and learning pool cards
+  - problem: There are numerous small badges on cards (e.g., 'Your current field', 'Coming up soon', 'BPSC', 'You’re in', 'Full', 'Needs learners'), which can create visual clutter and make it harder to quickly grasp key information.
+  - suggestion: Review the purpose and visual design of each badge. Consolidate status badges where possible (e.g., 'You’re in' and 'Full' could be a single, clear status indicator). Consider if subject chips (like 'BPSC') are necessary if the subject is already prominent in the title.
+- UIR-9fe1614a → pending | run 20261006-182229 | progress | copy-content | polish | agreement 1 (gemini)
+  - where: 'Completed' class cards (e.g., 'CUET quantitative')
+  - problem: The information about '0 materials' or '1 material · you rated it 5/5' is very small and visually deemphasized, despite materials being an important part of the learning experience.
+  - suggestion: Give 'materials' information a slightly more prominent visual treatment, such as a small icon or a distinct text style, to make it more noticeable.
+- UIR-bbbf80c1 → pending | run 20261006-182229 | paid-receipt | typography | polish | agreement 1 (gemini)
+  - where: Overall text elements
+  - problem: The page uses a wide variety of font sizes and weights (10 distinct combinations on mobile, 9 on desktop), which can make the typography feel less disciplined and 'handcrafted'.
+  - suggestion: Review and consolidate the type scale to a more limited set of sizes and weights. Aim for a consistent hierarchy with fewer variations to achieve a more polished and deliberate look.
+- UIR-d4874aef → pending | run 20261006-182229 | partner-demand | typography | polish | agreement 1 (gemini)
+  - where: Throughout the page
+  - problem: The typography analysis indicates a wide variety of font sizes and weights (e.g., 14px/400, 12px/400, 16px/600, 16px/700, etc.), which can make the design feel less 'handcrafted' and more 'generic'.
+  - suggestion: Review the type scale and aim to reduce the number of distinct font sizes and weights used. Establish a more disciplined type scale with a limited, intentional set of sizes and weights for headings, body text, captions, and callouts.
+- UIR-f62c1b51 → pending | run 20261006-182229 | campaign-create | copy-content | polish | agreement 1 (gemini)
+  - where: Label for the large textbox: 'Anything a learning partner should know (optional)'
+  - problem: The label for the optional notes textbox is quite verbose, making it less scannable.
+  - suggestion: Shorten the label to a more concise phrase, such as 'Additional notes for partner (optional)' or 'Partner notes (optional)'.
+- UIR-f7ac2850 → pending | run 20261006-182229 | campaign-promote | colour-contrast | polish | agreement 1 (gemini)
+  - where: DEVELOPMENT ENVIRONMENT banner and 'You are in this learning pool' banner
+  - problem: The orange 'DEVELOPMENT ENVIRONMENT' banner is very prominent and could be slightly less saturated. The green success banner is quite bright and could be a calmer shade.
+  - suggestion: Consider a slightly less saturated orange for the development banner (if it's a persistent element) and a slightly calmer, more muted green for the 'You are in this learning pool' success banner.
+- UIR-22dc2ddc → pending | run 20261006-182229 | partner-profile | components-consistency | polish | agreement 1 (gemini)
+  - where: Bottom right of each 'Upcoming classes' card ('Open' and 'View class' links).
+  - problem: The calls to action for upcoming classes ('Open' and 'View class') are simple text links with an arrow, which might be less prominent than other interactive elements or expected button-like actions.
+  - suggestion: Consider making these calls to action more prominent, perhaps as button-like elements, or ensure the entire class card is a clear tap target, with the 'Open' / 'View class' acting as the primary visual cue. Ensure these links meet the 44x44px tap target requirement.
+- UIR-464a94f4 → pending | run 20261006-182229 | partner-dashboard | trust-money | polish | agreement 1 (gemini)
+  - where: Price display within class cards (e.g., 'Free' vs. '₹1,800')
+  - problem: While 'Free' is clearly stated, its visual treatment (size, placement) is very similar to that of a numerical price (e.g., '₹1,800'). This could lead to a quick scan missing that a class is free.
+  - suggestion: Give 'Free' a slightly more prominent or distinct visual treatment (e.g., a different, more vibrant colour, a small badge, or slightly larger font) to make it stand out more clearly from paid classes.
+- UIR-a61504f4 → pending | run 20261006-182229 | class | colour-contrast | polish | agreement 1 (gemini)
+  - where: The 'DEVELOPMENT ENVIRONMENT — not production data' banner
+  - problem: While necessary for a dev environment, the bright orange banner is very prominent and can be visually distracting from the main content.
+  - suggestion: Consider a slightly more subdued color for the development banner, or reduce its height, while still ensuring it's clearly visible and distinct from production. For example, a lighter shade of orange or a less saturated color with clear text.
+- UIR-b7926751 → pending | run 20261006-182229 | checkout | visual-hierarchy | polish | agreement 1 (gemini)
+  - where: Top banner, 'DEVELOPMENT ENVIRONMENT — not production data'
+  - problem: The 'DEVELOPMENT ENVIRONMENT' banner, while necessary, uses a strong orange background that makes it visually prominent, potentially drawing too much attention away from the main content.
+  - suggestion: Consider reducing the visual weight of the development environment banner. This could involve using a less saturated background color, a lighter text color, or a smaller font size, while still ensuring it remains visible and distinct from production UI.
+- UIR-baf0249b → pending | run 20261006-182229 | notifications | visual-hierarchy | polish | agreement 1 (gemini)
+  - where: The 'Done' status text within the notification card.
+  - problem: While colored, the 'Done' status (12px/500) is relatively small compared to the main message, making it less prominent for quick scanning.
+  - suggestion: Consider increasing the font size, weight, or using a small, distinct badge/chip component for the 'Done' status to make it stand out more prominently, while still maintaining the calm aesthetic.
+- UIR-48600603 → pending | run 20261006-182229 | partner-profile | colour-contrast | polish | agreement 1 (gemini)
+  - where: Chips within 'Upcoming classes' cards, specifically 'Needs learners' and 'Full'.
+  - problem: The 'Needs learners' chip uses an orange/red color, which can semantically imply a warning or negative state, while the 'Full' chip uses purple.
+  - suggestion: Re-evaluate the color palette for these status chips. Consider a more neutral or informational color for 'Needs learners' (e.g., a light blue or green if it's an 'opportunity' state) to avoid unintended negative connotations. Ensure 'Full' uses a distinct but not alarming color (e.g., a grey or a different shade of blue/purple).
+
+## Decisions for run 20261006-182229 — 7 Oct 2026 (judged, not applied blindly)
+
+116 findings: 44 adopted (implemented), 44 declined, 28 deferred.
+
+- UIR-44deec3d → declined | 7 Oct 2026 | The review server had payments switched off, so this target showed the payments-off checkout, not a receipt. Not a page defect; the receipt is covered by probe:paid-receipt. The target needs a paid order and payments on.
+- UIR-56863980 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-8abe8916 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-a7232648 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused. The whole checkbox card is now its label.
+- UIR-afc15e85 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-c701a3d3 → declined | 7 Oct 2026 | The review server had payments switched off, so this target showed the payments-off checkout, not a receipt. Not a page defect; the receipt is covered by probe:paid-receipt. The target needs a paid order and payments on.
+- UIR-e6284ce6 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-0a88de99 → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-101df539 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-13d27970 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-15847c97 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-1ad9eeaf → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused. A discover card is already tappable as a whole (stretched link).
+- UIR-1e8b7a6f → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-20507e8f → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-38776c9f → deferred | 7 Oct 2026 | A home-page restructure (length, hero vs search, progressive disclosure) is a product and design-direction decision for the owner, not a pass-through fix.
+- UIR-41bfc8a4 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-434c56fc → adopted | 7 Oct 2026 | The at-capacity sentence is now a notice-warning callout with role=status (mentor/demand/page.tsx).
+- UIR-5d38169c → adopted | 7 Oct 2026 | Popular-outcome chips are 44 px tall on phones and 14 px text.
+- UIR-7d77d929 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-8099245c → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-ad895a76 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-b7b2c5e4 → declined | 7 Oct 2026 | 'You pay' and 'Minimum to run' already sit side by side in one block with large numbers; the gap seen came from text extraction. Their notes are now 14 px.
+- UIR-d2e2fa90 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-dcbd6381 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-f411f791 → declined | 7 Oct 2026 | The review server had payments switched off, so this target showed the payments-off checkout, not a receipt. Not a page defect; the receipt is covered by probe:paid-receipt. The target needs a paid order and payments on.
+- UIR-2ffa2705 → adopted | 7 Oct 2026 | The disabled create button now says why, linked by aria-describedby (NewCampaignForm.tsx).
+- UIR-4e108f22 → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-7cf32288 → declined | 7 Oct 2026 | Where-to-share and what-to-say is the Promote panel (228: curated places, post templates, tracked links), behind enablePromoteChannels, which was off on the review server.
+- UIR-876de4f7 → declined | 7 Oct 2026 | The icon is lucide Link2, a chain link — the standard symbol for 'create a link'.
+- UIR-aaa29c2a → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused.
+- UIR-b733a5c0 → adopted | 7 Oct 2026 | 'Locked' is now a foreground chip with a lock icon (settings/notifications/page.tsx).
+- UIR-b7e1bf62 → declined | 7 Oct 2026 | Where-to-share and what-to-say is the Promote panel (228: curated places, post templates, tracked links), behind enablePromoteChannels, which was off on the review server.
+- UIR-d9268139 → deferred | 7 Oct 2026 | A home-page restructure (length, hero vs search, progressive disclosure) is a product and design-direction decision for the owner, not a pass-through fix.
+- UIR-d9ba27b3 → adopted | 7 Oct 2026 | Partner tools wrap at every width instead of scrolling (mentor/page.tsx); nothing is off-screen.
+- UIR-f491bfc8 → adopted | 7 Oct 2026 | Shared header (role switcher), footer links, hero chips, quiet Share button and settings/checkbox rows now give a 44 px target on phones (SiteFooter, RoleSwitcher, page.tsx, QuietShareButton, PreferencesForm, NewCampaignForm). Inline links inside sentences stay as they are — WCAG 2.5.8 exempts inline targets; 'Skip to main content' is invisible until focused. Footer links on phones are also two columns, 14 px.
+- UIR-fee9ae81 → adopted | 7 Oct 2026 | The positive tone label 'Done' (read as an action) is now 'Good news', and each card says what a tap does: 'Open' or 'Clear'.
+- UIR-d0ce9358 → declined | 7 Oct 2026 | Empty states exist and are reviewed as their own target (empty-progress, persona 'newbie'); this target had data.
+- UIR-e4fa9f96 → deferred | 7 Oct 2026 | A home-page restructure (length, hero vs search, progressive disclosure) is a product and design-direction decision for the owner, not a pass-through fix.
+- UIR-0e73a356 → deferred | 7 Oct 2026 | Partner dashboard empty/loading states: worth a dedicated pass with the 'newbie partner' persona; deferred.
+- UIR-269e6d65 → deferred | 7 Oct 2026 | Consolidating the whole type scale is a design-system change; deferred until the owner settles the design direction (PhonePe / Pearson / Dream11 conflict). The 14 px floor for critical text is done now.
+- UIR-411d1219 → adopted | 7 Oct 2026 | Pool stage list: done = check, now = arrow, not yet = dashed circle (PoolStagePanel.tsx).
+- UIR-541de695 → adopted | 7 Oct 2026 | Role switcher label shortened (see e4b1).
+- UIR-68d24ebf → declined | 7 Oct 2026 | 'your session' came from a seeded notice written before the payments service stopped sending that fallback (lib/payments/service.ts ~409); new notices carry the class title.
+- UIR-72b0ae9b → deferred | 7 Oct 2026 | Consolidating the whole type scale is a design-system change; deferred until the owner settles the design direction (PhonePe / Pearson / Dream11 conflict). The 14 px floor for critical text is done now.
+- UIR-9320b22f → adopted | 7 Oct 2026 | Home chips raised to 14 px; the rest of the 12 px text is in the type-scale deferral.
+- UIR-a5d83838 → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-af2b95c1 → deferred | 7 Oct 2026 | Header density on phones: a shared-header redesign belongs to the design-direction decision.
+- UIR-bbcc15bc → declined | 7 Oct 2026 | Deliberate: the link covers the whole card, and '. Open result' says what activating it does; owner case S8 J35 records it and ~20 probe checks use it as their hook.
+- UIR-ea72f3c7 → declined | 7 Oct 2026 | The text was clipped by the review tool's text extraction (it starts or ends mid-word); the page renders the full sentence.
+- UIR-ef936f7c → adopted | 7 Oct 2026 | '○' replaced: earned shows a check-circle, in progress shows its percentage (progress/page.tsx).
+- UIR-f8eada29 → declined | 7 Oct 2026 | The text was clipped by the review tool's text extraction (it starts or ends mid-word); the page renders the full sentence.
+- UIR-0748dd65 → deferred | 7 Oct 2026 | 'Current teaching work' heading size: deferred to the partner-dashboard pass.
+- UIR-0906b88e → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-16b88100 → declined | 7 Oct 2026 | Text-extraction artifact: 'This is a free class' and 'Price per learner (₹)' are two different labels.
+- UIR-1cb04a87 → deferred | 7 Oct 2026 | Milestone copy on Progress: deferred to the progress-page pass.
+- UIR-2511ea00 → deferred | 7 Oct 2026 | 'Where this is' heading on the pool status: copy pass deferred.
+- UIR-2650a1d1 → deferred | 7 Oct 2026 | Consolidating the whole type scale is a design-system change; deferred until the owner settles the design direction (PhonePe / Pearson / Dream11 conflict). The 14 px floor for critical text is done now.
+- UIR-42053829 → adopted | 7 Oct 2026 | Progress summary notes are 14 px and wrap instead of truncating.
+- UIR-42f82b5f → deferred | 7 Oct 2026 | Invite-section prominence on the pool page: deferred with 2ff4.
+- UIR-4af97420 → declined | 7 Oct 2026 | Sticky actions on every page would collide with the mobile bottom bar (enableMobileBottomNav) and the call dock; primary actions sit high on the page instead.
+- UIR-5c7e09b6 → declined | 7 Oct 2026 | The status colours are a documented system (SessionCard.tsx): amber = may not run, red = live now, muted = finished/full, always with the word. Changing them would blur meaning.
+- UIR-68595ed7 → declined | 7 Oct 2026 | Sticky actions on every page would collide with the mobile bottom bar (enableMobileBottomNav) and the call dock; primary actions sit high on the page instead.
+- UIR-75a6317b → deferred | 7 Oct 2026 | More vertical rhythm on the partner demand page: deferred spacing pass.
+- UIR-95393b16 → deferred | 7 Oct 2026 | Redundant 'Open class' in partner card link text: needs a check of the accessible names; deferred.
+- UIR-9a534312 → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-aab433e9 → declined | 7 Oct 2026 | The whole card is the link (stretched link); the arrow is a hint, not the target.
+- UIR-b0b093b0 → adopted | 7 Oct 2026 | Footer links are 14 px on phones.
+- UIR-b4a0b8d4 → declined | 7 Oct 2026 | Result kinds differ by icon shape and their label. The spare hues (green/amber/red) already carry status meaning; new non-status hues are a palette decision for the owner.
+- UIR-b8a60dc9 → deferred | 7 Oct 2026 | Progress bar and link density on Progress: deferred to the progress-page pass.
+- UIR-e232e561 → deferred | 7 Oct 2026 | Thicker seat progress bar on partner cards: deferred to a component pass with the seat meter.
+- UIR-ea37a765 → deferred | 7 Oct 2026 | Card information density on Discover: deferred card pass.
+- UIR-14090ac0 → declined | 7 Oct 2026 | 'Anything else' is answered by the description field directly below the track.
+- UIR-14eec90a → deferred | 7 Oct 2026 | An 'actionable insights' block on the partner dashboard is a feature, not a fix; deferred.
+- UIR-17852d73 → adopted | 7 Oct 2026 | Text that carries money, seat or class conditions raised from 12 px to 14 px (class facts, refund/seat terms, stat notes on class/pool/invite/partner/progress, search 'Why:', settings reasons, create-pool helpers). Secondary metadata such as timestamps stays 12 px.
+- UIR-1e32e2c8 → declined | 7 Oct 2026 | Sticky actions on every page would collide with the mobile bottom bar (enableMobileBottomNav) and the call dock; primary actions sit high on the page instead.
+- UIR-34618521 → deferred | 7 Oct 2026 | Grouping 'New learning partner' with the rating note: deferred partner-profile pass.
+- UIR-5eeafdb7 → adopted | 7 Oct 2026 | Share stays the quiet compact button (muted, small text) with a 44 px touch area.
+- UIR-6f80accc → adopted | 7 Oct 2026 | Footer links are 14 px on phones.
+- UIR-9995f417 → declined | 7 Oct 2026 | 'Edit this group' is correctly a secondary (outlined) action beside the primary one.
+- UIR-a2d42804 → declined | 7 Oct 2026 | The status colours are a documented system (SessionCard.tsx): amber = may not run, red = live now, muted = finished/full, always with the word. Changing them would blur meaning.
+- UIR-b14bba6c → declined | 7 Oct 2026 | 'Your next steps' already has its own tinted panel (border-primary/20 bg-primary/5).
+- UIR-b1bf1e23 → adopted | 7 Oct 2026 | Settings rows are 44 px tall with more spacing; the whole checkbox card is the label.
+- UIR-b972fdd6 → adopted | 7 Oct 2026 | 'Nothing was charged.' is its own bold line in the foreground colour (both checkout pages).
+- UIR-c864ad82 → declined | 7 Oct 2026 | Sticky actions on every page would collide with the mobile bottom bar (enableMobileBottomNav) and the call dock; primary actions sit high on the page instead.
+- UIR-c9d4274d → adopted | 7 Oct 2026 | Footer links 14 px; the tone label is now 'Good news'; timestamps stay 12 px as secondary metadata.
+- UIR-e4b18c25 → adopted | 7 Oct 2026 | Accessible name shortened to 'Switch role — <area> area, <mode> mode'; still starts 'Switch role' for the tests.
+- UIR-e9373626 → declined | 7 Oct 2026 | Thumb reach on phones is served by the mobile bottom bar (enableMobileBottomNav), shipped off until the owner switches it on.
+- UIR-65cbde92 → declined | 7 Oct 2026 | A back-to-top button adds chrome; sections are headed and the page is shorter with the bigger stat notes wrapping instead of truncating.
+- UIR-70d9ade0 → declined | 7 Oct 2026 | The role switcher sits with the identity controls on every page, where people look for it; moving it per page would break that.
+- UIR-8f9a19b8 → declined | 7 Oct 2026 | Header actions on phones: the mobile bottom bar (enableMobileBottomNav) is the thumb-reach answer.
+- UIR-a6a4626d → deferred | 7 Oct 2026 | Hierarchy of the three no-result actions on Search: deferred.
+- UIR-cebac616 → adopted | 7 Oct 2026 | Footer on phones is two columns with 44 px rows — shorter, and easier to tap.
+- UIR-0bbf3a28 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-4bb7edb0 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-eb6a4a4d → declined | 7 Oct 2026 | The brand line in the hero is the deliberate eyebrow (name · slogan).
+- UIR-ecefb097 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-fea74164 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-2ff471ba → deferred | 7 Oct 2026 | 'Invite peers' heading weight: deferred with the invite-section prominence (42f8).
+- UIR-5adf0bbe → adopted | 7 Oct 2026 | 'Why:' line is 14 px with relaxed line height.
+- UIR-6276ddbb → adopted | 7 Oct 2026 | '80% match' is a brand chip beside the title (mentor/demand/page.tsx).
+- UIR-70d5fd4c → deferred | 7 Oct 2026 | Spacing between money cards and banner on the pool: deferred spacing pass.
+- UIR-93eaef3b → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-e1b0431c → deferred | 7 Oct 2026 | Consolidating the whole type scale is a design-system change; deferred until the owner settles the design direction (PhonePe / Pearson / Dream11 conflict). The 14 px floor for critical text is done now.
+- UIR-385205a4 → deferred | 7 Oct 2026 | A custom class illustration is a brand asset decision; deferred.
+- UIR-7194ffef → declined | 7 Oct 2026 | Cards already follow a two-badge budget (SessionCard.tsx 'BADGE BUDGET: TWO').
+- UIR-9fe1614a → deferred | 7 Oct 2026 | Materials prominence on Progress: deferred to the progress-page pass.
+- UIR-bbbf80c1 → deferred | 7 Oct 2026 | Consolidating the whole type scale is a design-system change; deferred until the owner settles the design direction (PhonePe / Pearson / Dream11 conflict). The 14 px floor for critical text is done now.
+- UIR-d4874aef → deferred | 7 Oct 2026 | Consolidating the whole type scale is a design-system change; deferred until the owner settles the design direction (PhonePe / Pearson / Dream11 conflict). The 14 px floor for critical text is done now.
+- UIR-f62c1b51 → declined | 7 Oct 2026 | The notes label names who reads it ('a partner should know'); kept.
+- UIR-f7ac2850 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-22dc2ddc → deferred | 7 Oct 2026 | Making 'Open'/'View class' button-like on the partner profile is a component-consistency pass; deferred.
+- UIR-464a94f4 → declined | 7 Oct 2026 | 'Free' deliberately stopped being a pill (SessionCard.tsx); it reads as a price, which it is.
+- UIR-a61504f4 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-b7926751 → declined | 7 Oct 2026 | The DEVELOPMENT banner renders only when !IS_PRODUCTION (src/app/layout.tsx); production never shows it. Its strong colour is deliberate so nobody mistakes a test server for the real one.
+- UIR-baf0249b → adopted | 7 Oct 2026 | Tone label renamed and each card shows 'Open'/'Clear' (see fee9).
+- UIR-48600603 → declined | 7 Oct 2026 | The status colours are a documented system (SessionCard.tsx): amber = may not run, red = live now, muted = finished/full, always with the word. Changing them would blur meaning.
+
+## Run 20261007-220423 — 37 new finding(s)
+
+- UIR-3bd0ac54 → pending | run 20261007-220423 | admin-flags | accessibility | blocker | agreement 1 (gemini)
+  - where: Across all interactive elements, especially radio buttons and buttons
+  - problem: 85 interactive elements at 390px wide (and 129 at 1280px) are smaller than the WCAG 2.2 AA recommended 44x44px tap target size.
+  - suggestion: Increase the size of all interactive elements, particularly the 'On', 'Off', and 'Master' radio buttons within the audience groups, and the 'User overrides' buttons, to at least 44x44px. This may require adjusting spacing and layout.
+- UIR-4f81ff8a → pending | run 20261007-220423 | campaign-create | accessibility | blocker | agreement 1 (gemini)
+  - where: Spinbutton for 'Price per learner (₹)', 'Minimum learners to run', 'Close after (days)'; 'Skip to main content' link; 'AimRally home' link in header
+  - problem: Multiple interactive elements have tap targets smaller than the WCAG recommended 44x44px. Specifically, the 'INPUT' (likely spinbutton arrows) is 20x20px, and several links are 32x16px or 109x32px.
+  - suggestion: Increase the tap target size for all interactive elements to at least 44x44px. For spinbuttons, ensure the increment/decrement controls are sufficiently large and spaced.
+- UIR-c07ee340 → pending | run 20261007-220423 | search-results | copy-content | blocker | agreement 1 (gemini)
+  - where: Top banner
+  - problem: The 'DEVELOPMENT ENVIRONMENT — not production data' banner is visible on the page.
+  - suggestion: Ensure this banner is conditionally rendered and completely removed for production environments.
+- UIR-002d0214 → pending | run 20261007-220423 | search-results | accessibility | major | agreement 1 (gemini)
+  - where: Multiple interactive elements (e.g., 'Share' buttons, result titles, top navigation links)
+  - problem: Numerous interactive tap targets, including the 'Share' buttons (e.g., 69x32px on desktop, smaller on mobile) and result title links (e.g., 274x42px on mobile), are smaller than the WCAG recommended 44x44px minimum.
+  - suggestion: Increase the size of all interactive tap targets to a minimum of 44x44px, either by increasing the element's dimensions or by adding sufficient padding around the interactive area.
+- UIR-2080c261 → pending | run 20261007-220423 | search-results | components-consistency | major | agreement 1 (gemini)
+  - where: Search result titles (e.g., 'BPSC Mains — live answer-writing clinic. Open result')
+  - problem: The phrase 'Open result' is appended to the visible text of every search result link, which is redundant and verbose for both visual users and screen readers.
+  - suggestion: Remove 'Open result' from the visible link text. The fact that it's a link implies it can be opened. If additional context is needed for screen readers, use `aria-label` or `aria-describedby` more sparingly and contextually.
+- UIR-6b5f044c → pending | run 20261007-220423 | admin-flags | mobile-ergonomics | major | agreement 1 (gemini)
+  - where: Radio groups for 'Learner audience', 'Learning Partner audience', 'Anonymous audience' within each feature flag card
+  - problem: The 'Master', 'On', and 'Off' radio buttons for each audience type are extremely small and tightly packed, making them difficult to accurately tap on a mobile device.
+  - suggestion: Enlarge these radio buttons to meet the 44x44px tap target size and add sufficient horizontal and vertical spacing between them to prevent accidental taps on adjacent controls. Consider a segmented control design for better visual and interactive grouping.
+- UIR-97a3318c → pending | run 20261007-220423 | discover | accessibility | major | agreement 1 (gemini)
+  - where: Header links and various navigation links (e.g., 'Skip to main content', 'AimRally home', 'Discover', 'Search', 'Advisory', 'Your learning', 'Explore', 'Sign out', 'Help', 'Learning requests')
+  - problem: Multiple tap targets are smaller than the recommended 44x44px, especially on desktop (24 instances) and some on mobile (3 instances).
+  - suggestion: Increase the size of all interactive elements to at least 44x44px. This may require adjusting padding or the overall size of the elements to meet WCAG 2.2 AA guidelines.
+- UIR-bfee1b1e → pending | run 20261007-220423 | admin-flags | components-consistency | major | agreement 1 (gemini)
+  - where: Radio groups for 'Who gets this feature' vs. 'Learner/Learning Partner/Anonymous audience'
+  - problem: There is an inconsistency in the styling and sizing of radio buttons. The 'Who gets this feature' radio group uses larger, more button-like controls, while the audience-specific radio groups ('Master', 'On', 'Off') use much smaller, less distinct buttons.
+  - suggestion: Standardize the visual design and tap target size for all radio button groups across the page. If the larger button-like style is preferred for 'Who gets this feature', apply a similar, appropriately sized and spaced style to the audience radio groups.
+- UIR-d979b8d7 → pending | run 20261007-220423 | campaign-create | copy-content | major | agreement 1 (gemini)
+  - where: Checkbox 'This is a free class' and label 'Price per learner (₹)'
+  - problem: The checkbox 'This is a free class' is visually separate from the 'Price per learner (₹)' label and input, but they are functionally related. The current layout implies both can be active, which is confusing.
+  - suggestion: When 'This is a free class' is checked, the 'Price per learner (₹)' input should be disabled or hidden. The label 'Price per learner (₹)' should also be clearly associated with its input, perhaps by placing it directly above or to the left of the input field.
+- UIR-dd5de979 → pending | run 20261007-220423 | campaign-create | trust-money | major | agreement 1 (gemini)
+  - where: Introductory paragraph below H1 'Start a learning pool'
+  - problem: The crucial information about money guarantees ('Nothing is charged until a learning partner accepts — and if none does, nothing is charged at all.') is embedded within a standard paragraph, making it easy to overlook.
+  - suggestion: Visually elevate this critical trust statement. Consider using a distinct visual treatment (e.g., a callout box, a different background colour, a larger font size, or an icon) to make it unmissable.
+- UIR-06c47fb7 → pending | run 20261007-220423 | search-results | typography | major | agreement 1 (gemini)
+  - where: Body text, prices, and 'Why:' explanations within search results
+  - problem: Small font sizes (12px and 14px) are used for significant portions of text, including critical details like prices and the 'Why:' explanations, which might be hard to read on low-end mobile devices with potentially lower screen quality.
+  - suggestion: Increase the base font size for body text to at least 16px and ensure critical information like prices and 'Why:' explanations are at least 14px, or preferably 16px, for improved legibility.
+- UIR-1100ff9e → pending | run 20261007-220423 | discover | mobile-ergonomics | major | agreement 1 (gemini)
+  - where: 'Live Track' section on mobile
+  - problem: The horizontal scrolling in the 'Live Track' section is not ergonomic for mobile use.
+  - suggestion: Convert the 'Live Track' section to a vertical list of cards or a well-designed carousel with clear pagination/navigation controls that are easy to tap with a thumb.
+- UIR-38a24d68 → pending | run 20261007-220423 | campaign-create | colour-contrast | major | agreement 1 (gemini)
+  - where: Disabled button 'Create learning pool and invite peers'
+  - problem: The disabled button's colour is a light purple that has low visual weight and blends too much with the card background, making it appear less interactive or even invisible at a quick glance, especially on low-end screens.
+  - suggestion: Use a disabled state colour that clearly communicates non-interactivity while still being distinct from the background. A slightly darker shade or a more desaturated version of the primary button colour, with sufficient contrast, would be better.
+- UIR-7666dbc7 → pending | run 20261007-220423 | discover | spacing-layout | major | agreement 1 (gemini)
+  - where: 'Live Track' section on mobile (390px)
+  - problem: The 'Live Track' section uses horizontal scrolling for class cards, which hides content and is generally poor for discoverability on mobile.
+  - suggestion: Re-evaluate the 'Live Track' layout for mobile. Consider a vertical list of cards, similar to the 'Join now' section, or a well-designed carousel with clear navigation indicators that are easy to tap.
+- UIR-7d5bf8de → pending | run 20261007-220423 | campaign-create | visual-hierarchy | major | agreement 1 (gemini)
+  - where: Paragraph below 'Close after (days)' input: 'A learning partner sees this as worth ₹5,000 once 5 learners join.'
+  - problem: The feedback on the potential value of the learning pool is important for the organiser but is presented as a regular paragraph, making it blend into the surrounding text.
+  - suggestion: Give this value proposition a more prominent visual treatment. Consider a distinct style (e.g., a larger, bolder font, a different colour, or placing it in a small summary box) to highlight its significance.
+- UIR-4896267a → pending | run 20261007-220423 | admin-flags | typography | minor | agreement 1 (gemini)
+  - where: Smallest text sizes (10px/400, 11px/400) used for descriptions and metadata
+  - problem: Text sizes of 10px/400 and 11px/400 are used for a significant portion of the content, which can be difficult to read on low-end Android phones, especially for an internal tool where precision is important.
+  - suggestion: Increase the minimum font size for body text to at least 12px/400, and ideally 14px/400 for primary content, to improve legibility on small, low-resolution screens.
+- UIR-4b1b4dbd → pending | run 20261007-220423 | admin-flags | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: The 'Order' explanation paragraph
+  - problem: The 'Order' explanation is a dense block of text that is difficult to quickly scan and comprehend, despite its importance for understanding flag logic.
+  - suggestion: Break down the 'Order' explanation into a more scannable format, perhaps using a numbered list, bullet points, or a visual diagram to illustrate the hierarchy of flag application. Highlight key terms or conditions.
+- UIR-8e235d63 → pending | run 20261007-220423 | campaign-create | states | minor | agreement 1 (gemini)
+  - where: Error message 'Say what you want taught above, in at least 3 characters, to continue.'
+  - problem: The error message explaining why the 'Create learning pool' button is disabled is placed below the button, rather than directly next to the input field it refers to ('What do you want taught?').
+  - suggestion: Place the error message directly below or next to the 'What do you want taught?' input field, and consider styling it as an error (e.g., red text) to draw immediate attention to the problematic field.
+- UIR-9e5896da → pending | run 20261007-220423 | campaign-create | copy-content | minor | agreement 1 (gemini)
+  - where: Label 'Close after (days)'
+  - problem: The phrase 'Close after (days)' is slightly ambiguous. It's unclear if this refers to the pool closing for new learners, or if the entire campaign is cancelled if the minimum learners aren't met by this deadline.
+  - suggestion: Clarify the consequence of the 'Close after (days)' setting. For example, 'Campaign ends if minimum learners not met after (days)' or 'Enrollment closes after (days)'.
+- UIR-af38dfa6 → pending | run 20261007-220423 | discover | typography | minor | agreement 1 (gemini)
+  - where: Class cards, specifically the teacher's name/qualification (e.g., 'Anita Qualifier BPSC 2024 Mains Qualifier')
+  - problem: Small font sizes (e.g., 12px/400, 11px/600) and long lines of text within cards can be difficult to read on low-end mobile devices, especially for important details like the teacher's qualification.
+  - suggestion: Increase the base font size for body text within cards to at least 14px/400, and consider increasing line height for better readability. For the teacher's qualification, break it into two lines or use a slightly larger font/weight to make it more prominent.
+- UIR-badd4ed5 → pending | run 20261007-220423 | search-results | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: 'Why:' explanation within each search result card
+  - problem: The 'Why:' explanation, while visually distinct with its background, is presented in a smaller font size and can be easily overlooked, despite being a key trust-building element.
+  - suggestion: Increase the font size of the 'Why:' text to at least 14px (or 16px if possible) and consider a slightly bolder weight for the 'Why:' label itself to emphasize its importance.
+- UIR-d34f8eda → pending | run 20261007-220423 | search-results | spacing-layout | minor | agreement 1 (gemini)
+  - where: Filter section above search results (mobile 390px)
+  - problem: The filter section (search input, track, medium, free classes checkbox, and action buttons) is very tall on mobile, pushing the actual search results significantly down the page and requiring substantial scrolling to see the first result.
+  - suggestion: Explore options to condense the filter section on mobile, such as arranging 'Track' and 'Medium of instruction' dropdowns side-by-side if space allows, or implementing a 'Show/Hide filters' toggle to collapse less frequently used options.
+- UIR-03e682cf → pending | run 20261007-220423 | discover | states | minor | agreement 1 (gemini)
+  - where: Content areas, especially 'Live Track' and 'Join now' sections
+  - problem: No visible loading states or skeleton indicators are mentioned or shown for the content cards.
+  - suggestion: Implement skeleton loaders or clear loading indicators for content sections, especially the class cards, to reassure users that content is on its way.
+- UIR-071b4d2b → pending | run 20261007-220423 | campaign-create | copy-content | minor | agreement 1 (gemini)
+  - where: Introductory paragraph below H1 'Start a learning pool'
+  - problem: The initial introductory paragraph is quite dense and long, making it harder to quickly scan and digest all the information, especially on a small mobile screen.
+  - suggestion: Break down the introductory text into shorter sentences or bullet points. Highlight key phrases (e.g., 'Nothing is charged until...') to improve scannability and readability.
+- UIR-2b98a5c3 → pending | run 20261007-220423 | search-results | mobile-ergonomics | minor | agreement 1 (gemini)
+  - where: Top banner navigation elements (Notifications, Menu, Switch role)
+  - problem: The main navigation elements (notifications, menu, role switch) are located at the very top of the screen, requiring a significant thumb stretch on mobile devices.
+  - suggestion: Consider moving frequently used actions or navigation controls to a more thumb-friendly area, such as a bottom navigation bar or a sticky header with key actions accessible without stretching.
+- UIR-38b15bd4 → pending | run 20261007-220423 | campaign-create | spacing-layout | minor | agreement 1 (gemini)
+  - where: Inputs for 'Minimum learners to run' and 'Close after (days)'
+  - problem: The 'Minimum learners to run' and 'Close after (days)' inputs are placed side-by-side, making them quite narrow on a 390px mobile screen. This can make input difficult and feel cramped.
+  - suggestion: Consider stacking these inputs vertically on mobile to give them more horizontal space, improving tap accuracy and readability of the input values.
+- UIR-82b6c9d6 → pending | run 20261007-220423 | discover | visual-hierarchy | minor | agreement 1 (gemini)
+  - where: Below the 'Origin' combobox
+  - problem: The status message '10 classes and 2 learning pools shown' is small and easily missed, making it hard for users to quickly understand the scope of what they are seeing after applying filters.
+  - suggestion: Make the status message more prominent, perhaps by using a slightly larger font, bolding, or a distinct color, and position it closer to the filter controls.
+- UIR-ac8b25f3 → pending | run 20261007-220423 | discover | trust-money | minor | agreement 1 (gemini)
+  - where: 'Full session with a waitlist' card in the 'Join now' section
+  - problem: For a full class, the primary action might be to join a waitlist or be notified, rather than just 'View class'. The 'View class' link is also small and not a primary action.
+  - suggestion: For full classes, consider a more prominent button or link that explicitly states 'Join Waitlist' or 'Notify Me When Available', making it the primary action. The 'View class' link could be secondary.
+- UIR-cc948fa5 → pending | run 20261007-220423 | discover | copy-content | minor | agreement 1 (gemini)
+  - where: Section title above 'What is approaching next'
+  - problem: The phrase 'Live Track' as a section title is somewhat abstract and might not immediately convey its purpose to all users.
+  - suggestion: Consider renaming 'Live Track' to something more descriptive like 'Upcoming Classes for You' or 'Personalized Feed' to immediately convey its content.
+- UIR-d0e89c75 → pending | run 20261007-220423 | discover | trust-money | minor | agreement 1 (gemini)
+  - where: Bottom right of 'Live Track' cards
+  - problem: The 'Open' text next to the progress bar in 'Live Track' cards is redundant with the 'Open class' text in the link description and could be more explicit about the action.
+  - suggestion: Change 'Open' to a clear call to action like 'View Class Details' or 'Learn More' to guide the user.
+- UIR-ff404841 → pending | run 20261007-220423 | discover | colour-contrast | minor | agreement 1 (gemini)
+  - where: Progress bars within 'Live Track' class cards
+  - problem: The blue progress bar is visually subtle and doesn't clearly communicate the 'X of Y joined' status at a glance, especially when 0 learners have joined, which might indicate a class at risk of not running.
+  - suggestion: Use a more distinct color or a stronger visual indicator for the progress bar, especially for classes with low enrollment. Consider a different color (e.g., a warm color like orange/red) or a more prominent visual style for classes that 'Needs learners' or have 0 joined.
+- UIR-71760cbe → pending | run 20261007-220423 | discover | workflow-friction | minor | agreement 1 (gemini)
+  - where: Header, 'Switch role — currently learner' button/element
+  - problem: The 'Switch role' wording implies a fundamental change in user persona, which might not be the primary intent for a learner just wanting to access profile settings. The visual inconsistency between mobile (button) and desktop (dropdown-like) also adds friction.
+  - suggestion: Consider renaming 'Switch role' to something like 'Account' or 'Profile' with a clear dropdown for role switching if that's a secondary function. Ensure consistent visual treatment across breakpoints.
+- UIR-c28d94ae → pending | run 20261007-220423 | search-results | colour-contrast | polish | agreement 1 (gemini)
+  - where: First search result card, 'Live now' text
+  - problem: The 'Live now' indicator in the first search result is not visually prominent, making it easy to miss a time-sensitive opportunity.
+  - suggestion: Use a distinct, perhaps slightly brighter, color or a small, eye-catching badge/chip for 'Live now' to make it stand out immediately.
+- UIR-b80b0d3a → pending | run 20261007-220423 | admin-flags | spacing-layout | polish | agreement 1 (gemini)
+  - where: Overall density of information within feature flag cards on mobile
+  - problem: While horizontal overflow is avoided, the vertical stacking of information within each feature flag card on mobile feels dense, especially with the multiple radio groups and 'User overrides' button.
+  - suggestion: Introduce slightly more vertical padding between distinct sections within each feature flag card (e.g., between the description, code, last changed info, and 'Who gets this' section) to improve readability and reduce visual clutter.
+- UIR-9b8cd9c8 → pending | run 20261007-220423 | campaign-create | mobile-ergonomics | polish | agreement 1 (gemini)
+  - where: Header elements (Notifications, Switch role, Open menu)
+  - problem: The primary interactive elements in the header (notifications, user menu) are positioned at the very top of the screen, requiring a significant thumb stretch on larger mobile devices.
+  - suggestion: Consider if any critical actions could be moved to a more thumb-friendly zone, or if a sticky bottom navigation could house frequently used actions. For this page, perhaps less critical, but generally a consideration.
+- UIR-b26d3b04 → pending | run 20261007-220423 | campaign-create | typography | polish | agreement 1 (gemini)
+  - where: Introductory paragraph and explanatory text below price input
+  - problem: The line height for body text in longer paragraphs (e.g., the intro and the explanation below 'Price per learner') could be slightly increased for better readability on mobile.
+  - suggestion: Increase the line height for body text by 10-20% to improve visual separation between lines, making dense text easier to read.
+- UIR-e78850db → pending | run 20261007-220423 | admin-flags | copy-content | polish | agreement 1 (gemini)
+  - where: Text 'Minus anyone you have forced off.'
+  - problem: The phrase 'Minus anyone you have forced off.' is slightly informal and could be more precise or formal for an admin console.
+  - suggestion: Consider rephrasing to something like 'Excluding any explicitly disabled users.' or 'Except for users with individual overrides set to off.' to maintain a professional tone.
+
+## Decisions for run 20261007-220423 — 7 Oct 2026 (judged, not applied blindly)
+
+Read alongside two external visual reviews pasted by the owner the same day, which agreed on the main point: discovery surfaces were under-weighted (white cards, one purple icon for every kind, a footnote-like "Why", labelled extras looking like a second main grid). Adopted from them, with the existing tokens and on Search only: kind tint for partners/notes through `--domain-h`, kind-coloured icon chip, partners shown with their lettermark avatar (verified ring only where a verified title is shown), "Why this matches:" on the accent surface, labelled sections in a muted panel with quiet cards, a filled bell on the accent surface when something is unread, the header wordmark shown whole or not at all, and Discover reduced to one filter (the Live Track shelf follows it). Not adopted from them: per-state pool colours across the product and a page-by-page fill pass — both are a wider change than this release; checkout, receipts, trust and admin stay calm, as both reviews also said.
+
+37 findings: 6 adopted (implemented), 22 declined, 9 deferred.
+
+- UIR-3bd0ac54 → declined | 7 Oct 2026 | A blanket count of targets under 44 px. WCAG 2.2 AA (2.5.8) asks for 24 px and exempts inline links; the primary controls were raised to 44 px on 7 Oct. Admin radio groups are tracked under UIR-6b5f044c.
+- UIR-41bfc8a4 → declined | 7 Oct 2026 | The development banner is deliberate on every lower environment and never renders in production.
+- UIR-4f81ff8a → declined | 7 Oct 2026 | The 20 px targets are the browser's native number-input spinners; the field itself is full height and typeable.
+- UIR-c07ee340 → declined | 7 Oct 2026 | As UIR-41bfc8a4: the development banner is deliberate on lower environments.
+- UIR-002d0214 → declined | 7 Oct 2026 | Each result is one card-wide link (the whole card is the target), and Share already meets the 24 px AA minimum.
+- UIR-2080c261 → declined | 7 Oct 2026 | "Open result" is never visible: it is the accessible name of the card-wide link. Twenty owner-case probes select results by it, so removing it would break evidence for a marginal gain.
+- UIR-6b5f044c → deferred | 7 Oct 2026 | Admin audience radios on a phone. Admin density is deliberately unchanged in this pass (the outside review: do not redesign admin to look pretty); a mobile admin layout is a separate change.
+- UIR-97a3318c → declined | 7 Oct 2026 | Header and skip links: the skip link is off-screen until focused, and the header controls are 44 px since 7 Oct.
+- UIR-bfee1b1e → deferred | 7 Oct 2026 | Two radio styles on the flags console. Real, admin-only; with UIR-6b5f044c.
+- UIR-d979b8d7 → declined | 7 Oct 2026 | Not reproduced: the free/paid choice sits directly above the price field it controls.
+- UIR-dd5de979 → adopted | 7 Oct 2026 | The money promise ("Nothing is charged until a partner accepts. If none does, nothing is charged at all.") is now its own line on /campaigns/new instead of the end of the intro paragraph.
+- UIR-06c47fb7 → adopted | 7 Oct 2026 | The reason block is now "Why this matches:" in the body colour on the accent surface, with a larger icon; prices were already 18 px bold.
+- UIR-1100ff9e → declined | 7 Oct 2026 | The Live Track is a deliberate horizontal shelf (scroll-shelf); the full list is the grid below it.
+- UIR-38a24d68 → declined | 7 Oct 2026 | A disabled button is meant to look disabled; it now says why underneath (added 7 Oct).
+- UIR-7666dbc7 → declined | 7 Oct 2026 | As UIR-1100ff9e.
+- UIR-7d5bf8de → adopted | 7 Oct 2026 | "A partner sees this as worth ₹… once N learners join" is now an accent callout, not a muted footnote.
+- UIR-4896267a → deferred | 7 Oct 2026 | Admin flags typography; with the admin mobile pass.
+- UIR-4b1b4dbd → deferred | 7 Oct 2026 | The flags console's "Order" explanation; with the admin pass.
+- UIR-8e235d63 → deferred | 7 Oct 2026 | The disabled-reason hint could sit by the field it refers to; acceptable under the button for now.
+- UIR-9e5896da → deferred | 7 Oct 2026 | "Close after (days)" wording; needs the owner's word for how long a pool gathers.
+- UIR-af38dfa6 → declined | 7 Oct 2026 | Card meta text was raised to 14 px on 7 Oct; the remaining 12 px is deliberate secondary meta.
+- UIR-badd4ed5 → adopted | 7 Oct 2026 | As UIR-06c47fb7.
+- UIR-d34f8eda → deferred | 7 Oct 2026 | The search form is tall on a phone; collapsing filters is a design change worth doing properly, not in a polish pass.
+- UIR-03e682cf → declined | 7 Oct 2026 | Discover has a skeleton (app/discover/loading.tsx); a server-rendered page has nothing to show while loading beyond it.
+- UIR-071b4d2b → adopted | 7 Oct 2026 | As UIR-dd5de979: the intro is shorter and the money promise stands alone.
+- UIR-14090ac0 → declined | 7 Oct 2026 | The track select is validated at the boundary and the form says so on submit.
+- UIR-2b98a5c3 → declined | 7 Oct 2026 | A top header is the platform convention; thumb-zone navigation would be a new pattern for the whole product.
+- UIR-38b15bd4 → declined | 7 Oct 2026 | Not reproduced: the two inputs stack below 640 px (`grid sm:grid-cols-2`).
+- UIR-82b6c9d6 → declined | 7 Oct 2026 | The count is a screen-reader status by design; the visible headings already say what is shown.
+- UIR-ac8b25f3 → deferred | 7 Oct 2026 | A full class could lead with the waitlist; depends on the waitlist flag's audience and is a card change across surfaces.
+- UIR-cc948fa5 → deferred | 7 Oct 2026 | "Live Track" naming is the owner's.
+- UIR-d0e89c75 → declined | 7 Oct 2026 | "Open" is the seat state (open/full), not a link label.
+- UIR-ff404841 → declined | 7 Oct 2026 | The seat bar is paired with the "X of Y joined" text; colour is not the only carrier.
+- UIR-71760cbe → declined | 7 Oct 2026 | Roles are memberships the person switches between; the accessible name was shortened on 7 Oct.
+- UIR-c28d94ae → adopted | 7 Oct 2026 | Live classes already carry a "Live now" chip on cards; on search results the kind chip now takes the card's hue, which lifts the class cards it applies to. (Partial: no separate live chip on search results yet.)
+- UIR-b80b0d3a → declined | 7 Oct 2026 | Admin density is deliberate (outside review: do not redesign admin pages to make them pretty).
+- UIR-9b8cd9c8 → declined | 7 Oct 2026 | As UIR-2b98a5c3.
+- UIR-b26d3b04 → declined | 7 Oct 2026 | Body line height is the design system's (leading-relaxed on long copy).
+- UIR-e78850db → declined | 7 Oct 2026 | Admin copy, read by staff; plain wording is intended.

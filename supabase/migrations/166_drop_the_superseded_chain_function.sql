@@ -1,0 +1,27 @@
+-- ═══════════════════════════════════════════════════════════════════════
+--  166. Drop `flag_chain_on_for_user`.
+--
+--  164 moved the parent-chain rule into `feature_flags_for_current_user`,
+--  which is the only flag reader the product has. This function answered the
+--  same question for a single flag and had no caller anywhere in `src/` — it
+--  was the last entry on `verify:rpc-reachability`.
+--
+--  164 left it in place with a comment, on the grounds that dropping it would
+--  be a second irreversible change in a migration that already touched every
+--  flag in the product. That was the right call THEN. It is now its own
+--  migration, which is what makes it safe to do.
+--
+--  ⚠️  THE REASON TO DROP RATHER THAN LEAVE IT COMMENTED: it is granted to
+--      `authenticated`. Every signed-in person can execute it. A function
+--      nobody calls is not inert — it is reachable code with no test, no
+--      caller to constrain its arguments, and a comment as its only defence
+--      against being wired up again by mistake. That is exactly how 160's
+--      hierarchy came to be built on the wrong function in the first place.
+--
+--  ⚠️  NOT A DATA CHANGE. No table, column or row is touched, and
+--      `feature_flags.parent_key` — which 164 depends on — stays. This
+--      removes one function and nothing else, so the rollback is to re-run
+--      160's definition.
+-- ═══════════════════════════════════════════════════════════════════════
+
+drop function if exists public.flag_chain_on_for_user(text, uuid, text);

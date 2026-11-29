@@ -1,0 +1,4369 @@
+{
+  "recordedAt": "2026-10-03T08:08:10.913Z",
+  "base": "http://127.0.0.1:3200",
+  "flags": {
+    "anonymous": {
+      "enable360Sessions": false,
+      "enableAccountRecovery": true,
+      "enableAchievements": false,
+      "enableAdaptiveOnboarding": false,
+      "enableAnonymousQuestions": true,
+      "enableAnyEmailLogin": true,
+      "enableAssessmentPublicResults": false,
+      "enableAssessmentRandomization": false,
+      "enableAssessmentShareLinks": false,
+      "enableAssessmentSocialSharing": false,
+      "enableAssessments": false,
+      "enableAutoRefunds": true,
+      "enableAutomaticPayoutRelease": false,
+      "enableAvailabilityQueue": false,
+      "enableCampaignSocialCards": false,
+      "enableCampaignWaitingRoom": false,
+      "enableCareerAdvisory": false,
+      "enableCertificates": false,
+      "enableChapterPurchase": false,
+      "enableChargebacks": false,
+      "enableCloudflareRealtimeKit": false,
+      "enableCoTeaching": false,
+      "enableCohortCodePads": false,
+      "enableCohortLeaderboard": false,
+      "enableCohortSpaces": false,
+      "enableCohorts": false,
+      "enableCommitmentLimits": true,
+      "enableConsumerAuctions": false,
+      "enableConsumerPooling": true,
+      "enableContactSupport": true,
+      "enableCredentialEndorsements": false,
+      "enableDeepFind": false,
+      "enableDeepSearch": true,
+      "enableDigiLockerCredentials": false,
+      "enableDisputes": false,
+      "enableEmailNotifications": false,
+      "enableEmailPasswordLogin": false,
+      "enableEscrow": false,
+      "enableExternalResultInvites": false,
+      "enableFormSubmitContactFallback": false,
+      "enableFreeSessions": true,
+      "enableFullSelfEditing": false,
+      "enableGoogleLogin": true,
+      "enableHandsOnWorkshops": false,
+      "enableHyperPersonalRecommendations": false,
+      "enableIdentityFlags": true,
+      "enableIdleSessionTimeout": false,
+      "enableInstallHub": true,
+      "enableInstantPartnerAvailability": false,
+      "enableInstitutionInitiatedRefunds": false,
+      "enableInstitutionRefundRuleSetting": false,
+      "enableInternationalPayments": false,
+      "enableInvoices": false,
+      "enableLateJoinRequests": false,
+      "enableLearnerCredentials": false,
+      "enableLearnerProfileLinks": true,
+      "enableLearnerSeatTransferRequests": false,
+      "enableLearnerWithdrawalRefunds": false,
+      "enableLearningCircles": false,
+      "enableLearningNetworkBanner": true,
+      "enableLearningPassport": false,
+      "enableLearningShares": true,
+      "enableLiveAudio": false,
+      "enableLiveProviderFallback": false,
+      "enableLivePulse": true,
+      "enableLiveReconnect": false,
+      "enableLiveRecordingControl": false,
+      "enableLiveScreenShare": false,
+      "enableLiveSessions": true,
+      "enableLiveTextFallback": false,
+      "enableLiveVideo": false,
+      "enableLmsConnectors": false,
+      "enableLowBandwidthMode": false,
+      "enableLowerEnvTestLab": false,
+      "enableMentorDiscounts": false,
+      "enableMentorFollows": false,
+      "enableMentorProfileLinks": true,
+      "enableMentorPublishingRestriction": false,
+      "enableMentorReconfirmation": false,
+      "enableMentorReliabilityStat": false,
+      "enableMentorReplacement": false,
+      "enableMentorReplacementRequests": false,
+      "enableMentorRoleSelfRequest": true,
+      "enableMentorSkillEndorsements": true,
+      "enableMentorStandby": false,
+      "enableMentorWithdrawal": true,
+      "enableMicrosoftLogin": false,
+      "enableMilestoneAutoSplit": false,
+      "enableMultilingualSubtitles": false,
+      "enableNativeAnalytics": true,
+      "enableNativeStoreLinks": false,
+      "enableNearbyPartnerDiscovery": false,
+      "enableNonDeliveryRefunds": false,
+      "enableNotePublishing": false,
+      "enableNotificationRetention": false,
+      "enableOfflineConsulting": false,
+      "enableOfflineConsultingPayments": false,
+      "enableOfflineCostPlanner": false,
+      "enableOfflineLearning": false,
+      "enableOfflineVisitRequests": false,
+      "enablePartnerInitiatedRefunds": false,
+      "enablePartnerLearnerDiscovery": false,
+      "enablePartnerRefundRuleSetting": false,
+      "enablePartnerSessionInvites": false,
+      "enablePayments": false,
+      "enablePayoutOnboarding": false,
+      "enablePayouts": false,
+      "enablePeerIntentSuggestions": false,
+      "enablePersonalizedLearnerHome": false,
+      "enablePersonalizedPartnerHome": false,
+      "enablePhoneOtpLogin": true,
+      "enablePlatformFee": false,
+      "enablePlaybackResume": false,
+      "enablePoolFaq": false,
+      "enablePreJoinQuestions": true,
+      "enableProctoringCamera": false,
+      "enableProfileFocusEditing": false,
+      "enableProfileMatchScores": false,
+      "enableProfilePhotos": false,
+      "enableProviderCoOps": false,
+      "enablePublicLearnerProfiles": false,
+      "enableQrSharing": true,
+      "enableQuickMatch": false,
+      "enableR2MediaStorage": false,
+      "enableRecommendationBehaviorSignals": false,
+      "enableRecommendationDigests": false,
+      "enableRecommendationDiversity": true,
+      "enableRecommendationIntentTone": false,
+      "enableReconciliation": true,
+      "enableRecordings": true,
+      "enableReferralDeepLinks": false,
+      "enableReferralRewards": false,
+      "enableReferrals": false,
+      "enableRefundPolicies": false,
+      "enableRefundTermsAtCreation": false,
+      "enableRefunds": false,
+      "enableRescheduling": false,
+      "enableResearchDataExport": false,
+      "enableResearchInterviewRecording": false,
+      "enableResearchStudies": false,
+      "enableReviewModeration": true,
+      "enableRuntimeBranding": false,
+      "enableRuntimeTerminology": false,
+      "enableScheduledAssessments": false,
+      "enableSeasonalCountdowns": false,
+      "enableSeasonalSpotlights": false,
+      "enableSeries": false,
+      "enableSeriesMilestones": false,
+      "enableSessionActionPlans": false,
+      "enableSessionChat": true,
+      "enableSessionQuestions": true,
+      "enableSessionVisibility": false,
+      "enableSharedSessionScratchpad": false,
+      "enableSingleDeviceLiveJoin": false,
+      "enableSkillCredentialOpenBadgePreview": false,
+      "enableSkillCredentials": false,
+      "enableSmartNextSteps": false,
+      "enableSmartRecommendations": true,
+      "enableStakeholderDemo": false,
+      "enableStandaloneChapterPricing": false,
+      "enableStandingPoolRequests": false,
+      "enableStoreCreditRail": false,
+      "enableStrictDomainRecommendations": false,
+      "enableStudentCampaigns": true,
+      "enableSupportBot": true,
+      "enableTaxOnInvoices": false,
+      "enableTdsDeductions": false,
+      "enableThirdPartyPayment": false,
+      "enableTopicFollows": true,
+      "enableTopicModeration": true,
+      "enableTopics": true,
+      "enableTrustCentre": true,
+      "enableTrustWeightedPartnerRanking": false,
+      "enableVocationalLearning": false,
+      "enableVolumeTiers": false,
+      "enableWebinarPolls": false,
+      "enableWebinarQna": false,
+      "enableWebinarStagePromotion": false,
+      "enableWebinars": false,
+      "enableWhatsAppNotifications": false,
+      "enableWiderNetworkResults": false
+    },
+    "learner": {
+      "enable360Sessions": false,
+      "enableAccountRecovery": true,
+      "enableAchievements": true,
+      "enableAdaptiveOnboarding": true,
+      "enableAnonymousQuestions": true,
+      "enableAnyEmailLogin": true,
+      "enableAssessmentPublicResults": false,
+      "enableAssessmentRandomization": false,
+      "enableAssessmentShareLinks": false,
+      "enableAssessmentSocialSharing": false,
+      "enableAssessments": false,
+      "enableAutoRefunds": true,
+      "enableAutomaticPayoutRelease": false,
+      "enableAvailabilityQueue": false,
+      "enableCampaignSocialCards": false,
+      "enableCampaignWaitingRoom": false,
+      "enableCareerAdvisory": true,
+      "enableCertificates": false,
+      "enableChapterPurchase": false,
+      "enableChargebacks": false,
+      "enableCloudflareRealtimeKit": false,
+      "enableCoTeaching": false,
+      "enableCohortCodePads": false,
+      "enableCohortLeaderboard": false,
+      "enableCohortSpaces": false,
+      "enableCohorts": false,
+      "enableCommitmentLimits": true,
+      "enableConsumerAuctions": false,
+      "enableConsumerPooling": true,
+      "enableContactSupport": true,
+      "enableCredentialEndorsements": true,
+      "enableDeepFind": false,
+      "enableDeepSearch": true,
+      "enableDigiLockerCredentials": false,
+      "enableDisputes": false,
+      "enableEmailNotifications": true,
+      "enableEmailPasswordLogin": false,
+      "enableEscrow": false,
+      "enableExternalResultInvites": false,
+      "enableFormSubmitContactFallback": false,
+      "enableFreeSessions": true,
+      "enableFullSelfEditing": false,
+      "enableGoogleLogin": true,
+      "enableHandsOnWorkshops": false,
+      "enableHyperPersonalRecommendations": false,
+      "enableIdentityFlags": true,
+      "enableIdleSessionTimeout": true,
+      "enableInstallHub": true,
+      "enableInstantPartnerAvailability": false,
+      "enableInstitutionInitiatedRefunds": false,
+      "enableInstitutionRefundRuleSetting": false,
+      "enableInternationalPayments": false,
+      "enableInvoices": false,
+      "enableLateJoinRequests": false,
+      "enableLearnerCredentials": true,
+      "enableLearnerProfileLinks": true,
+      "enableLearnerSeatTransferRequests": false,
+      "enableLearnerWithdrawalRefunds": false,
+      "enableLearningCircles": false,
+      "enableLearningNetworkBanner": true,
+      "enableLearningPassport": true,
+      "enableLearningShares": true,
+      "enableLiveAudio": true,
+      "enableLiveProviderFallback": true,
+      "enableLivePulse": true,
+      "enableLiveReconnect": true,
+      "enableLiveRecordingControl": false,
+      "enableLiveScreenShare": false,
+      "enableLiveSessions": true,
+      "enableLiveTextFallback": true,
+      "enableLiveVideo": true,
+      "enableLmsConnectors": false,
+      "enableLowBandwidthMode": true,
+      "enableLowerEnvTestLab": false,
+      "enableMentorDiscounts": false,
+      "enableMentorFollows": true,
+      "enableMentorProfileLinks": true,
+      "enableMentorPublishingRestriction": false,
+      "enableMentorReconfirmation": true,
+      "enableMentorReliabilityStat": false,
+      "enableMentorReplacement": false,
+      "enableMentorReplacementRequests": false,
+      "enableMentorRoleSelfRequest": true,
+      "enableMentorSkillEndorsements": true,
+      "enableMentorStandby": false,
+      "enableMentorWithdrawal": true,
+      "enableMicrosoftLogin": false,
+      "enableMilestoneAutoSplit": true,
+      "enableMultilingualSubtitles": true,
+      "enableNativeAnalytics": true,
+      "enableNativeStoreLinks": false,
+      "enableNearbyPartnerDiscovery": false,
+      "enableNonDeliveryRefunds": false,
+      "enableNotePublishing": false,
+      "enableNotificationRetention": true,
+      "enableOfflineConsulting": false,
+      "enableOfflineConsultingPayments": false,
+      "enableOfflineCostPlanner": false,
+      "enableOfflineLearning": false,
+      "enableOfflineVisitRequests": false,
+      "enablePartnerInitiatedRefunds": false,
+      "enablePartnerLearnerDiscovery": false,
+      "enablePartnerRefundRuleSetting": false,
+      "enablePartnerSessionInvites": false,
+      "enablePayments": false,
+      "enablePayoutOnboarding": false,
+      "enablePayouts": false,
+      "enablePeerIntentSuggestions": false,
+      "enablePersonalizedLearnerHome": true,
+      "enablePersonalizedPartnerHome": false,
+      "enablePhoneOtpLogin": true,
+      "enablePlatformFee": false,
+      "enablePlaybackResume": true,
+      "enablePoolFaq": false,
+      "enablePreJoinQuestions": true,
+      "enableProctoringCamera": false,
+      "enableProfileFocusEditing": true,
+      "enableProfileMatchScores": true,
+      "enableProfilePhotos": false,
+      "enableProviderCoOps": false,
+      "enablePublicLearnerProfiles": false,
+      "enableQrSharing": true,
+      "enableQuickMatch": true,
+      "enableR2MediaStorage": false,
+      "enableRecommendationBehaviorSignals": false,
+      "enableRecommendationDigests": false,
+      "enableRecommendationDiversity": true,
+      "enableRecommendationIntentTone": false,
+      "enableReconciliation": true,
+      "enableRecordings": true,
+      "enableReferralDeepLinks": false,
+      "enableReferralRewards": false,
+      "enableReferrals": false,
+      "enableRefundPolicies": false,
+      "enableRefundTermsAtCreation": false,
+      "enableRefunds": false,
+      "enableRescheduling": true,
+      "enableResearchDataExport": false,
+      "enableResearchInterviewRecording": false,
+      "enableResearchStudies": false,
+      "enableReviewModeration": true,
+      "enableRuntimeBranding": false,
+      "enableRuntimeTerminology": false,
+      "enableScheduledAssessments": false,
+      "enableSeasonalCountdowns": false,
+      "enableSeasonalSpotlights": false,
+      "enableSeries": false,
+      "enableSeriesMilestones": true,
+      "enableSessionActionPlans": false,
+      "enableSessionChat": true,
+      "enableSessionQuestions": true,
+      "enableSessionVisibility": true,
+      "enableSharedSessionScratchpad": false,
+      "enableSingleDeviceLiveJoin": true,
+      "enableSkillCredentialOpenBadgePreview": false,
+      "enableSkillCredentials": false,
+      "enableSmartNextSteps": true,
+      "enableSmartRecommendations": true,
+      "enableStakeholderDemo": false,
+      "enableStandaloneChapterPricing": false,
+      "enableStandingPoolRequests": true,
+      "enableStoreCreditRail": false,
+      "enableStrictDomainRecommendations": true,
+      "enableStudentCampaigns": true,
+      "enableSupportBot": true,
+      "enableTaxOnInvoices": false,
+      "enableTdsDeductions": false,
+      "enableThirdPartyPayment": false,
+      "enableTopicFollows": true,
+      "enableTopicModeration": true,
+      "enableTopics": true,
+      "enableTrustCentre": true,
+      "enableTrustWeightedPartnerRanking": true,
+      "enableVocationalLearning": false,
+      "enableVolumeTiers": false,
+      "enableWebinarPolls": false,
+      "enableWebinarQna": false,
+      "enableWebinarStagePromotion": false,
+      "enableWebinars": false,
+      "enableWhatsAppNotifications": false,
+      "enableWiderNetworkResults": true
+    },
+    "dual": {
+      "enable360Sessions": false,
+      "enableAccountRecovery": true,
+      "enableAchievements": true,
+      "enableAdaptiveOnboarding": true,
+      "enableAnonymousQuestions": true,
+      "enableAnyEmailLogin": true,
+      "enableAssessmentPublicResults": false,
+      "enableAssessmentRandomization": false,
+      "enableAssessmentShareLinks": false,
+      "enableAssessmentSocialSharing": false,
+      "enableAssessments": false,
+      "enableAutoRefunds": true,
+      "enableAutomaticPayoutRelease": false,
+      "enableAvailabilityQueue": false,
+      "enableCampaignSocialCards": false,
+      "enableCampaignWaitingRoom": false,
+      "enableCareerAdvisory": true,
+      "enableCertificates": false,
+      "enableChapterPurchase": false,
+      "enableChargebacks": false,
+      "enableCloudflareRealtimeKit": false,
+      "enableCoTeaching": false,
+      "enableCohortCodePads": false,
+      "enableCohortLeaderboard": false,
+      "enableCohortSpaces": false,
+      "enableCohorts": false,
+      "enableCommitmentLimits": true,
+      "enableConsumerAuctions": false,
+      "enableConsumerPooling": true,
+      "enableContactSupport": true,
+      "enableCredentialEndorsements": true,
+      "enableDeepFind": false,
+      "enableDeepSearch": true,
+      "enableDigiLockerCredentials": false,
+      "enableDisputes": false,
+      "enableEmailNotifications": true,
+      "enableEmailPasswordLogin": false,
+      "enableEscrow": false,
+      "enableExternalResultInvites": false,
+      "enableFormSubmitContactFallback": false,
+      "enableFreeSessions": true,
+      "enableFullSelfEditing": false,
+      "enableGoogleLogin": true,
+      "enableHandsOnWorkshops": false,
+      "enableHyperPersonalRecommendations": false,
+      "enableIdentityFlags": true,
+      "enableIdleSessionTimeout": true,
+      "enableInstallHub": true,
+      "enableInstantPartnerAvailability": false,
+      "enableInstitutionInitiatedRefunds": false,
+      "enableInstitutionRefundRuleSetting": false,
+      "enableInternationalPayments": false,
+      "enableInvoices": false,
+      "enableLateJoinRequests": false,
+      "enableLearnerCredentials": true,
+      "enableLearnerProfileLinks": true,
+      "enableLearnerSeatTransferRequests": false,
+      "enableLearnerWithdrawalRefunds": false,
+      "enableLearningCircles": false,
+      "enableLearningNetworkBanner": true,
+      "enableLearningPassport": true,
+      "enableLearningShares": true,
+      "enableLiveAudio": true,
+      "enableLiveProviderFallback": true,
+      "enableLivePulse": true,
+      "enableLiveReconnect": true,
+      "enableLiveRecordingControl": false,
+      "enableLiveScreenShare": false,
+      "enableLiveSessions": true,
+      "enableLiveTextFallback": true,
+      "enableLiveVideo": true,
+      "enableLmsConnectors": false,
+      "enableLowBandwidthMode": true,
+      "enableLowerEnvTestLab": false,
+      "enableMentorDiscounts": false,
+      "enableMentorFollows": true,
+      "enableMentorProfileLinks": true,
+      "enableMentorPublishingRestriction": false,
+      "enableMentorReconfirmation": true,
+      "enableMentorReliabilityStat": false,
+      "enableMentorReplacement": false,
+      "enableMentorReplacementRequests": false,
+      "enableMentorRoleSelfRequest": true,
+      "enableMentorSkillEndorsements": true,
+      "enableMentorStandby": false,
+      "enableMentorWithdrawal": true,
+      "enableMicrosoftLogin": false,
+      "enableMilestoneAutoSplit": true,
+      "enableMultilingualSubtitles": true,
+      "enableNativeAnalytics": true,
+      "enableNativeStoreLinks": false,
+      "enableNearbyPartnerDiscovery": false,
+      "enableNonDeliveryRefunds": false,
+      "enableNotePublishing": false,
+      "enableNotificationRetention": true,
+      "enableOfflineConsulting": false,
+      "enableOfflineConsultingPayments": false,
+      "enableOfflineCostPlanner": false,
+      "enableOfflineLearning": false,
+      "enableOfflineVisitRequests": false,
+      "enablePartnerInitiatedRefunds": false,
+      "enablePartnerLearnerDiscovery": false,
+      "enablePartnerRefundRuleSetting": false,
+      "enablePartnerSessionInvites": false,
+      "enablePayments": false,
+      "enablePayoutOnboarding": false,
+      "enablePayouts": false,
+      "enablePeerIntentSuggestions": false,
+      "enablePersonalizedLearnerHome": true,
+      "enablePersonalizedPartnerHome": false,
+      "enablePhoneOtpLogin": true,
+      "enablePlatformFee": false,
+      "enablePlaybackResume": true,
+      "enablePoolFaq": false,
+      "enablePreJoinQuestions": true,
+      "enableProctoringCamera": false,
+      "enableProfileFocusEditing": true,
+      "enableProfileMatchScores": true,
+      "enableProfilePhotos": false,
+      "enableProviderCoOps": false,
+      "enablePublicLearnerProfiles": false,
+      "enableQrSharing": true,
+      "enableQuickMatch": true,
+      "enableR2MediaStorage": false,
+      "enableRecommendationBehaviorSignals": false,
+      "enableRecommendationDigests": false,
+      "enableRecommendationDiversity": true,
+      "enableRecommendationIntentTone": false,
+      "enableReconciliation": true,
+      "enableRecordings": true,
+      "enableReferralDeepLinks": false,
+      "enableReferralRewards": false,
+      "enableReferrals": false,
+      "enableRefundPolicies": false,
+      "enableRefundTermsAtCreation": false,
+      "enableRefunds": false,
+      "enableRescheduling": true,
+      "enableResearchDataExport": false,
+      "enableResearchInterviewRecording": false,
+      "enableResearchStudies": false,
+      "enableReviewModeration": true,
+      "enableRuntimeBranding": false,
+      "enableRuntimeTerminology": false,
+      "enableScheduledAssessments": false,
+      "enableSeasonalCountdowns": false,
+      "enableSeasonalSpotlights": false,
+      "enableSeries": false,
+      "enableSeriesMilestones": true,
+      "enableSessionActionPlans": false,
+      "enableSessionChat": true,
+      "enableSessionQuestions": true,
+      "enableSessionVisibility": true,
+      "enableSharedSessionScratchpad": false,
+      "enableSingleDeviceLiveJoin": true,
+      "enableSkillCredentialOpenBadgePreview": false,
+      "enableSkillCredentials": false,
+      "enableSmartNextSteps": true,
+      "enableSmartRecommendations": true,
+      "enableStakeholderDemo": false,
+      "enableStandaloneChapterPricing": false,
+      "enableStandingPoolRequests": true,
+      "enableStoreCreditRail": false,
+      "enableStrictDomainRecommendations": true,
+      "enableStudentCampaigns": true,
+      "enableSupportBot": true,
+      "enableTaxOnInvoices": false,
+      "enableTdsDeductions": false,
+      "enableThirdPartyPayment": false,
+      "enableTopicFollows": true,
+      "enableTopicModeration": true,
+      "enableTopics": true,
+      "enableTrustCentre": true,
+      "enableTrustWeightedPartnerRanking": true,
+      "enableVocationalLearning": false,
+      "enableVolumeTiers": false,
+      "enableWebinarPolls": false,
+      "enableWebinarQna": false,
+      "enableWebinarStagePromotion": false,
+      "enableWebinars": false,
+      "enableWhatsAppNotifications": false,
+      "enableWiderNetworkResults": true
+    },
+    "rahul": {
+      "enable360Sessions": false,
+      "enableAccountRecovery": true,
+      "enableAchievements": true,
+      "enableAdaptiveOnboarding": true,
+      "enableAnonymousQuestions": true,
+      "enableAnyEmailLogin": true,
+      "enableAssessmentPublicResults": false,
+      "enableAssessmentRandomization": false,
+      "enableAssessmentShareLinks": false,
+      "enableAssessmentSocialSharing": false,
+      "enableAssessments": false,
+      "enableAutoRefunds": true,
+      "enableAutomaticPayoutRelease": false,
+      "enableAvailabilityQueue": false,
+      "enableCampaignSocialCards": false,
+      "enableCampaignWaitingRoom": false,
+      "enableCareerAdvisory": true,
+      "enableCertificates": false,
+      "enableChapterPurchase": false,
+      "enableChargebacks": false,
+      "enableCloudflareRealtimeKit": false,
+      "enableCoTeaching": false,
+      "enableCohortCodePads": false,
+      "enableCohortLeaderboard": false,
+      "enableCohortSpaces": false,
+      "enableCohorts": false,
+      "enableCommitmentLimits": true,
+      "enableConsumerAuctions": false,
+      "enableConsumerPooling": true,
+      "enableContactSupport": true,
+      "enableCredentialEndorsements": true,
+      "enableDeepFind": false,
+      "enableDeepSearch": true,
+      "enableDigiLockerCredentials": false,
+      "enableDisputes": false,
+      "enableEmailNotifications": true,
+      "enableEmailPasswordLogin": false,
+      "enableEscrow": false,
+      "enableExternalResultInvites": false,
+      "enableFormSubmitContactFallback": false,
+      "enableFreeSessions": true,
+      "enableFullSelfEditing": false,
+      "enableGoogleLogin": true,
+      "enableHandsOnWorkshops": false,
+      "enableHyperPersonalRecommendations": false,
+      "enableIdentityFlags": true,
+      "enableIdleSessionTimeout": true,
+      "enableInstallHub": true,
+      "enableInstantPartnerAvailability": false,
+      "enableInstitutionInitiatedRefunds": false,
+      "enableInstitutionRefundRuleSetting": false,
+      "enableInternationalPayments": false,
+      "enableInvoices": false,
+      "enableLateJoinRequests": false,
+      "enableLearnerCredentials": true,
+      "enableLearnerProfileLinks": true,
+      "enableLearnerSeatTransferRequests": false,
+      "enableLearnerWithdrawalRefunds": false,
+      "enableLearningCircles": false,
+      "enableLearningNetworkBanner": true,
+      "enableLearningPassport": true,
+      "enableLearningShares": true,
+      "enableLiveAudio": true,
+      "enableLiveProviderFallback": true,
+      "enableLivePulse": true,
+      "enableLiveReconnect": true,
+      "enableLiveRecordingControl": false,
+      "enableLiveScreenShare": false,
+      "enableLiveSessions": true,
+      "enableLiveTextFallback": true,
+      "enableLiveVideo": true,
+      "enableLmsConnectors": false,
+      "enableLowBandwidthMode": true,
+      "enableLowerEnvTestLab": false,
+      "enableMentorDiscounts": false,
+      "enableMentorFollows": true,
+      "enableMentorProfileLinks": true,
+      "enableMentorPublishingRestriction": false,
+      "enableMentorReconfirmation": true,
+      "enableMentorReliabilityStat": false,
+      "enableMentorReplacement": false,
+      "enableMentorReplacementRequests": false,
+      "enableMentorRoleSelfRequest": true,
+      "enableMentorSkillEndorsements": true,
+      "enableMentorStandby": false,
+      "enableMentorWithdrawal": true,
+      "enableMicrosoftLogin": false,
+      "enableMilestoneAutoSplit": true,
+      "enableMultilingualSubtitles": true,
+      "enableNativeAnalytics": true,
+      "enableNativeStoreLinks": false,
+      "enableNearbyPartnerDiscovery": false,
+      "enableNonDeliveryRefunds": false,
+      "enableNotePublishing": false,
+      "enableNotificationRetention": true,
+      "enableOfflineConsulting": false,
+      "enableOfflineConsultingPayments": false,
+      "enableOfflineCostPlanner": false,
+      "enableOfflineLearning": false,
+      "enableOfflineVisitRequests": false,
+      "enablePartnerInitiatedRefunds": false,
+      "enablePartnerLearnerDiscovery": false,
+      "enablePartnerRefundRuleSetting": false,
+      "enablePartnerSessionInvites": false,
+      "enablePayments": false,
+      "enablePayoutOnboarding": false,
+      "enablePayouts": false,
+      "enablePeerIntentSuggestions": false,
+      "enablePersonalizedLearnerHome": true,
+      "enablePersonalizedPartnerHome": false,
+      "enablePhoneOtpLogin": true,
+      "enablePlatformFee": false,
+      "enablePlaybackResume": true,
+      "enablePoolFaq": false,
+      "enablePreJoinQuestions": true,
+      "enableProctoringCamera": false,
+      "enableProfileFocusEditing": true,
+      "enableProfileMatchScores": true,
+      "enableProfilePhotos": false,
+      "enableProviderCoOps": false,
+      "enablePublicLearnerProfiles": false,
+      "enableQrSharing": true,
+      "enableQuickMatch": true,
+      "enableR2MediaStorage": false,
+      "enableRecommendationBehaviorSignals": false,
+      "enableRecommendationDigests": false,
+      "enableRecommendationDiversity": true,
+      "enableRecommendationIntentTone": false,
+      "enableReconciliation": true,
+      "enableRecordings": true,
+      "enableReferralDeepLinks": false,
+      "enableReferralRewards": false,
+      "enableReferrals": false,
+      "enableRefundPolicies": false,
+      "enableRefundTermsAtCreation": false,
+      "enableRefunds": false,
+      "enableRescheduling": true,
+      "enableResearchDataExport": false,
+      "enableResearchInterviewRecording": false,
+      "enableResearchStudies": false,
+      "enableReviewModeration": true,
+      "enableRuntimeBranding": false,
+      "enableRuntimeTerminology": false,
+      "enableScheduledAssessments": false,
+      "enableSeasonalCountdowns": false,
+      "enableSeasonalSpotlights": false,
+      "enableSeries": false,
+      "enableSeriesMilestones": true,
+      "enableSessionActionPlans": false,
+      "enableSessionChat": true,
+      "enableSessionQuestions": true,
+      "enableSessionVisibility": true,
+      "enableSharedSessionScratchpad": false,
+      "enableSingleDeviceLiveJoin": true,
+      "enableSkillCredentialOpenBadgePreview": false,
+      "enableSkillCredentials": false,
+      "enableSmartNextSteps": true,
+      "enableSmartRecommendations": true,
+      "enableStakeholderDemo": false,
+      "enableStandaloneChapterPricing": false,
+      "enableStandingPoolRequests": true,
+      "enableStoreCreditRail": false,
+      "enableStrictDomainRecommendations": true,
+      "enableStudentCampaigns": true,
+      "enableSupportBot": true,
+      "enableTaxOnInvoices": false,
+      "enableTdsDeductions": false,
+      "enableThirdPartyPayment": false,
+      "enableTopicFollows": true,
+      "enableTopicModeration": true,
+      "enableTopics": true,
+      "enableTrustCentre": true,
+      "enableTrustWeightedPartnerRanking": true,
+      "enableVocationalLearning": false,
+      "enableVolumeTiers": false,
+      "enableWebinarPolls": false,
+      "enableWebinarQna": false,
+      "enableWebinarStagePromotion": false,
+      "enableWebinars": false,
+      "enableWhatsAppNotifications": false,
+      "enableWiderNetworkResults": true
+    },
+    "raj": {
+      "enable360Sessions": false,
+      "enableAccountRecovery": true,
+      "enableAchievements": true,
+      "enableAdaptiveOnboarding": true,
+      "enableAnonymousQuestions": true,
+      "enableAnyEmailLogin": true,
+      "enableAssessmentPublicResults": false,
+      "enableAssessmentRandomization": false,
+      "enableAssessmentShareLinks": false,
+      "enableAssessmentSocialSharing": false,
+      "enableAssessments": false,
+      "enableAutoRefunds": true,
+      "enableAutomaticPayoutRelease": false,
+      "enableAvailabilityQueue": false,
+      "enableCampaignSocialCards": false,
+      "enableCampaignWaitingRoom": false,
+      "enableCareerAdvisory": true,
+      "enableCertificates": false,
+      "enableChapterPurchase": false,
+      "enableChargebacks": false,
+      "enableCloudflareRealtimeKit": false,
+      "enableCoTeaching": false,
+      "enableCohortCodePads": false,
+      "enableCohortLeaderboard": false,
+      "enableCohortSpaces": false,
+      "enableCohorts": false,
+      "enableCommitmentLimits": true,
+      "enableConsumerAuctions": false,
+      "enableConsumerPooling": true,
+      "enableContactSupport": true,
+      "enableCredentialEndorsements": true,
+      "enableDeepFind": false,
+      "enableDeepSearch": true,
+      "enableDigiLockerCredentials": false,
+      "enableDisputes": false,
+      "enableEmailNotifications": true,
+      "enableEmailPasswordLogin": false,
+      "enableEscrow": false,
+      "enableExternalResultInvites": false,
+      "enableFormSubmitContactFallback": false,
+      "enableFreeSessions": true,
+      "enableFullSelfEditing": false,
+      "enableGoogleLogin": true,
+      "enableHandsOnWorkshops": false,
+      "enableHyperPersonalRecommendations": false,
+      "enableIdentityFlags": true,
+      "enableIdleSessionTimeout": true,
+      "enableInstallHub": true,
+      "enableInstantPartnerAvailability": false,
+      "enableInstitutionInitiatedRefunds": false,
+      "enableInstitutionRefundRuleSetting": false,
+      "enableInternationalPayments": false,
+      "enableInvoices": false,
+      "enableLateJoinRequests": false,
+      "enableLearnerCredentials": true,
+      "enableLearnerProfileLinks": true,
+      "enableLearnerSeatTransferRequests": false,
+      "enableLearnerWithdrawalRefunds": false,
+      "enableLearningCircles": false,
+      "enableLearningNetworkBanner": true,
+      "enableLearningPassport": true,
+      "enableLearningShares": true,
+      "enableLiveAudio": true,
+      "enableLiveProviderFallback": true,
+      "enableLivePulse": true,
+      "enableLiveReconnect": true,
+      "enableLiveRecordingControl": false,
+      "enableLiveScreenShare": false,
+      "enableLiveSessions": true,
+      "enableLiveTextFallback": true,
+      "enableLiveVideo": true,
+      "enableLmsConnectors": false,
+      "enableLowBandwidthMode": true,
+      "enableLowerEnvTestLab": false,
+      "enableMentorDiscounts": false,
+      "enableMentorFollows": true,
+      "enableMentorProfileLinks": true,
+      "enableMentorPublishingRestriction": false,
+      "enableMentorReconfirmation": true,
+      "enableMentorReliabilityStat": false,
+      "enableMentorReplacement": false,
+      "enableMentorReplacementRequests": false,
+      "enableMentorRoleSelfRequest": true,
+      "enableMentorSkillEndorsements": true,
+      "enableMentorStandby": false,
+      "enableMentorWithdrawal": true,
+      "enableMicrosoftLogin": false,
+      "enableMilestoneAutoSplit": true,
+      "enableMultilingualSubtitles": true,
+      "enableNativeAnalytics": true,
+      "enableNativeStoreLinks": false,
+      "enableNearbyPartnerDiscovery": false,
+      "enableNonDeliveryRefunds": false,
+      "enableNotePublishing": false,
+      "enableNotificationRetention": true,
+      "enableOfflineConsulting": false,
+      "enableOfflineConsultingPayments": false,
+      "enableOfflineCostPlanner": false,
+      "enableOfflineLearning": false,
+      "enableOfflineVisitRequests": false,
+      "enablePartnerInitiatedRefunds": false,
+      "enablePartnerLearnerDiscovery": false,
+      "enablePartnerRefundRuleSetting": false,
+      "enablePartnerSessionInvites": false,
+      "enablePayments": false,
+      "enablePayoutOnboarding": false,
+      "enablePayouts": false,
+      "enablePeerIntentSuggestions": false,
+      "enablePersonalizedLearnerHome": true,
+      "enablePersonalizedPartnerHome": false,
+      "enablePhoneOtpLogin": true,
+      "enablePlatformFee": false,
+      "enablePlaybackResume": true,
+      "enablePoolFaq": false,
+      "enablePreJoinQuestions": true,
+      "enableProctoringCamera": false,
+      "enableProfileFocusEditing": true,
+      "enableProfileMatchScores": true,
+      "enableProfilePhotos": false,
+      "enableProviderCoOps": false,
+      "enablePublicLearnerProfiles": false,
+      "enableQrSharing": true,
+      "enableQuickMatch": true,
+      "enableR2MediaStorage": false,
+      "enableRecommendationBehaviorSignals": false,
+      "enableRecommendationDigests": false,
+      "enableRecommendationDiversity": true,
+      "enableRecommendationIntentTone": false,
+      "enableReconciliation": true,
+      "enableRecordings": true,
+      "enableReferralDeepLinks": false,
+      "enableReferralRewards": false,
+      "enableReferrals": false,
+      "enableRefundPolicies": false,
+      "enableRefundTermsAtCreation": false,
+      "enableRefunds": false,
+      "enableRescheduling": true,
+      "enableResearchDataExport": false,
+      "enableResearchInterviewRecording": false,
+      "enableResearchStudies": false,
+      "enableReviewModeration": true,
+      "enableRuntimeBranding": false,
+      "enableRuntimeTerminology": false,
+      "enableScheduledAssessments": false,
+      "enableSeasonalCountdowns": false,
+      "enableSeasonalSpotlights": false,
+      "enableSeries": false,
+      "enableSeriesMilestones": true,
+      "enableSessionActionPlans": false,
+      "enableSessionChat": true,
+      "enableSessionQuestions": true,
+      "enableSessionVisibility": true,
+      "enableSharedSessionScratchpad": false,
+      "enableSingleDeviceLiveJoin": true,
+      "enableSkillCredentialOpenBadgePreview": false,
+      "enableSkillCredentials": false,
+      "enableSmartNextSteps": true,
+      "enableSmartRecommendations": true,
+      "enableStakeholderDemo": false,
+      "enableStandaloneChapterPricing": false,
+      "enableStandingPoolRequests": true,
+      "enableStoreCreditRail": false,
+      "enableStrictDomainRecommendations": true,
+      "enableStudentCampaigns": true,
+      "enableSupportBot": true,
+      "enableTaxOnInvoices": false,
+      "enableTdsDeductions": false,
+      "enableThirdPartyPayment": false,
+      "enableTopicFollows": true,
+      "enableTopicModeration": true,
+      "enableTopics": true,
+      "enableTrustCentre": true,
+      "enableTrustWeightedPartnerRanking": true,
+      "enableVocationalLearning": false,
+      "enableVolumeTiers": false,
+      "enableWebinarPolls": false,
+      "enableWebinarQna": false,
+      "enableWebinarStagePromotion": false,
+      "enableWebinars": false,
+      "enableWhatsAppNotifications": false,
+      "enableWiderNetworkResults": true
+    },
+    "gita": {
+      "enable360Sessions": false,
+      "enableAccountRecovery": true,
+      "enableAchievements": true,
+      "enableAdaptiveOnboarding": true,
+      "enableAnonymousQuestions": true,
+      "enableAnyEmailLogin": true,
+      "enableAssessmentPublicResults": false,
+      "enableAssessmentRandomization": false,
+      "enableAssessmentShareLinks": false,
+      "enableAssessmentSocialSharing": false,
+      "enableAssessments": false,
+      "enableAutoRefunds": true,
+      "enableAutomaticPayoutRelease": false,
+      "enableAvailabilityQueue": false,
+      "enableCampaignSocialCards": false,
+      "enableCampaignWaitingRoom": false,
+      "enableCareerAdvisory": true,
+      "enableCertificates": false,
+      "enableChapterPurchase": false,
+      "enableChargebacks": false,
+      "enableCloudflareRealtimeKit": false,
+      "enableCoTeaching": false,
+      "enableCohortCodePads": false,
+      "enableCohortLeaderboard": false,
+      "enableCohortSpaces": false,
+      "enableCohorts": false,
+      "enableCommitmentLimits": true,
+      "enableConsumerAuctions": false,
+      "enableConsumerPooling": true,
+      "enableContactSupport": true,
+      "enableCredentialEndorsements": true,
+      "enableDeepFind": false,
+      "enableDeepSearch": true,
+      "enableDigiLockerCredentials": false,
+      "enableDisputes": false,
+      "enableEmailNotifications": true,
+      "enableEmailPasswordLogin": false,
+      "enableEscrow": false,
+      "enableExternalResultInvites": false,
+      "enableFormSubmitContactFallback": false,
+      "enableFreeSessions": true,
+      "enableFullSelfEditing": false,
+      "enableGoogleLogin": true,
+      "enableHandsOnWorkshops": false,
+      "enableHyperPersonalRecommendations": false,
+      "enableIdentityFlags": true,
+      "enableIdleSessionTimeout": true,
+      "enableInstallHub": true,
+      "enableInstantPartnerAvailability": false,
+      "enableInstitutionInitiatedRefunds": false,
+      "enableInstitutionRefundRuleSetting": false,
+      "enableInternationalPayments": false,
+      "enableInvoices": false,
+      "enableLateJoinRequests": false,
+      "enableLearnerCredentials": true,
+      "enableLearnerProfileLinks": true,
+      "enableLearnerSeatTransferRequests": false,
+      "enableLearnerWithdrawalRefunds": false,
+      "enableLearningCircles": false,
+      "enableLearningNetworkBanner": true,
+      "enableLearningPassport": true,
+      "enableLearningShares": true,
+      "enableLiveAudio": true,
+      "enableLiveProviderFallback": true,
+      "enableLivePulse": true,
+      "enableLiveReconnect": true,
+      "enableLiveRecordingControl": false,
+      "enableLiveScreenShare": false,
+      "enableLiveSessions": true,
+      "enableLiveTextFallback": true,
+      "enableLiveVideo": true,
+      "enableLmsConnectors": false,
+      "enableLowBandwidthMode": true,
+      "enableLowerEnvTestLab": false,
+      "enableMentorDiscounts": false,
+      "enableMentorFollows": true,
+      "enableMentorProfileLinks": true,
+      "enableMentorPublishingRestriction": false,
+      "enableMentorReconfirmation": true,
+      "enableMentorReliabilityStat": false,
+      "enableMentorReplacement": false,
+      "enableMentorReplacementRequests": false,
+      "enableMentorRoleSelfRequest": true,
+      "enableMentorSkillEndorsements": true,
+      "enableMentorStandby": false,
+      "enableMentorWithdrawal": true,
+      "enableMicrosoftLogin": false,
+      "enableMilestoneAutoSplit": true,
+      "enableMultilingualSubtitles": true,
+      "enableNativeAnalytics": true,
+      "enableNativeStoreLinks": false,
+      "enableNearbyPartnerDiscovery": false,
+      "enableNonDeliveryRefunds": false,
+      "enableNotePublishing": false,
+      "enableNotificationRetention": true,
+      "enableOfflineConsulting": false,
+      "enableOfflineConsultingPayments": false,
+      "enableOfflineCostPlanner": false,
+      "enableOfflineLearning": false,
+      "enableOfflineVisitRequests": false,
+      "enablePartnerInitiatedRefunds": false,
+      "enablePartnerLearnerDiscovery": false,
+      "enablePartnerRefundRuleSetting": false,
+      "enablePartnerSessionInvites": false,
+      "enablePayments": false,
+      "enablePayoutOnboarding": false,
+      "enablePayouts": false,
+      "enablePeerIntentSuggestions": false,
+      "enablePersonalizedLearnerHome": true,
+      "enablePersonalizedPartnerHome": false,
+      "enablePhoneOtpLogin": true,
+      "enablePlatformFee": false,
+      "enablePlaybackResume": true,
+      "enablePoolFaq": false,
+      "enablePreJoinQuestions": true,
+      "enableProctoringCamera": false,
+      "enableProfileFocusEditing": true,
+      "enableProfileMatchScores": true,
+      "enableProfilePhotos": false,
+      "enableProviderCoOps": false,
+      "enablePublicLearnerProfiles": false,
+      "enableQrSharing": true,
+      "enableQuickMatch": true,
+      "enableR2MediaStorage": false,
+      "enableRecommendationBehaviorSignals": false,
+      "enableRecommendationDigests": false,
+      "enableRecommendationDiversity": true,
+      "enableRecommendationIntentTone": false,
+      "enableReconciliation": true,
+      "enableRecordings": true,
+      "enableReferralDeepLinks": false,
+      "enableReferralRewards": false,
+      "enableReferrals": false,
+      "enableRefundPolicies": false,
+      "enableRefundTermsAtCreation": false,
+      "enableRefunds": false,
+      "enableRescheduling": true,
+      "enableResearchDataExport": false,
+      "enableResearchInterviewRecording": false,
+      "enableResearchStudies": false,
+      "enableReviewModeration": true,
+      "enableRuntimeBranding": false,
+      "enableRuntimeTerminology": false,
+      "enableScheduledAssessments": false,
+      "enableSeasonalCountdowns": false,
+      "enableSeasonalSpotlights": false,
+      "enableSeries": false,
+      "enableSeriesMilestones": true,
+      "enableSessionActionPlans": false,
+      "enableSessionChat": true,
+      "enableSessionQuestions": true,
+      "enableSessionVisibility": true,
+      "enableSharedSessionScratchpad": false,
+      "enableSingleDeviceLiveJoin": true,
+      "enableSkillCredentialOpenBadgePreview": false,
+      "enableSkillCredentials": false,
+      "enableSmartNextSteps": true,
+      "enableSmartRecommendations": true,
+      "enableStakeholderDemo": false,
+      "enableStandaloneChapterPricing": false,
+      "enableStandingPoolRequests": true,
+      "enableStoreCreditRail": false,
+      "enableStrictDomainRecommendations": true,
+      "enableStudentCampaigns": true,
+      "enableSupportBot": true,
+      "enableTaxOnInvoices": false,
+      "enableTdsDeductions": false,
+      "enableThirdPartyPayment": false,
+      "enableTopicFollows": true,
+      "enableTopicModeration": true,
+      "enableTopics": true,
+      "enableTrustCentre": true,
+      "enableTrustWeightedPartnerRanking": true,
+      "enableVocationalLearning": false,
+      "enableVolumeTiers": false,
+      "enableWebinarPolls": false,
+      "enableWebinarQna": false,
+      "enableWebinarStagePromotion": false,
+      "enableWebinars": false,
+      "enableWhatsAppNotifications": false,
+      "enableWiderNetworkResults": true
+    }
+  },
+  "cases": {
+    "api/search? as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations? as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012"
+      ]
+    },
+    "api/search?query=bpsc&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "note:17dde63a-9d3d-44db-b042-13b71a550fe0",
+        "session:11111111-1111-4111-8111-000000000001",
+        "mentor:00000000-0000-0000-0000-000000000008",
+        "note:2fba0fe4-3713-4e60-9d33-0f1c682eb8af",
+        "session:11111111-1111-4111-8111-000000000009",
+        "note:a589def8-2a82-4e18-8cdc-1b0628644828",
+        "session:11111111-1111-4111-8111-000000000002",
+        "note:7db02f11-8e0c-4949-b070-5eda3c467b28",
+        "session:11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=polity as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=polity as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=history as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015"
+      ]
+    },
+    "api/search?query=ssc&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=ssc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "mentor:00000000-0000-0000-0000-00000000000f",
+        "note:f17c96b9-baa6-4b94-b51b-a09d351ba52e",
+        "session:11111111-1111-4111-8111-000000000011",
+        "note:80754ca7-63e9-40a2-94b5-2c5d37a3d4e6",
+        "session:11111111-1111-4111-8111-000000000015",
+        "note:7244bb07-2e20-48e9-9e4e-c142df6cdc06"
+      ]
+    },
+    "api/search?query=interview as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=interview as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "mentor:00000000-0000-0000-0000-000000000011",
+        "note:378d479a-057f-412e-9484-240a77423192",
+        "campaign:22222222-2222-4222-8222-000000000001",
+        "mentor:00000000-0000-0000-0000-00000000000b",
+        "mentor:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "api/search?query=sql as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=sql as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=anita as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "campaign:22222222-2222-4222-8222-000000000003",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000008",
+        "session:11111111-1111-4111-8111-000000000003",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000006",
+        "session:11111111-1111-4111-8111-000000000013",
+        "session:11111111-1111-4111-8111-000000000015",
+        "session:11111111-1111-4111-8111-000000000014"
+      ]
+    },
+    "api/search?query=geography as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=geography as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=zzzxxqqq123 as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&language=hi as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc&language=en as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&freeOnly=true as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=zzzxxqqq123 as anonymous": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "page / as anonymous": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "page /discover as anonymous": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001"
+      ]
+    },
+    "page /search as anonymous": {
+      "status": 200,
+      "ids": []
+    },
+    "page /search?q=bpsc as anonymous": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "mentors:00000000-0000-0000-0000-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "mentors:00000000-0000-0000-0000-000000000008",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002"
+      ]
+    },
+    "page /search?q=interview as anonymous": {
+      "status": 200,
+      "ids": [
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "mentors:00000000-0000-0000-0000-000000000011",
+        "campaigns:22222222-2222-4222-8222-000000000001",
+        "mentors:00000000-0000-0000-0000-00000000000b",
+        "mentors:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "page /for-you as anonymous": {
+      "status": 200,
+      "ids": []
+    },
+    "api/search? as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations? as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012"
+      ]
+    },
+    "api/search?query=bpsc&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "session:11111111-1111-4111-8111-000000000002",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000009",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "note:17dde63a-9d3d-44db-b042-13b71a550fe0",
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "session:11111111-1111-4111-8111-000000000010",
+        "note:2fba0fe4-3713-4e60-9d33-0f1c682eb8af",
+        "note:a589def8-2a82-4e18-8cdc-1b0628644828",
+        "note:7db02f11-8e0c-4949-b070-5eda3c467b28",
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=polity as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=polity as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=history as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015"
+      ]
+    },
+    "api/search?query=ssc&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=ssc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000015",
+        "note:f17c96b9-baa6-4b94-b51b-a09d351ba52e",
+        "note:80754ca7-63e9-40a2-94b5-2c5d37a3d4e6",
+        "note:7244bb07-2e20-48e9-9e4e-c142df6cdc06",
+        "mentor:00000000-0000-0000-0000-00000000000f"
+      ]
+    },
+    "api/search?query=interview as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=interview as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "note:378d479a-057f-412e-9484-240a77423192",
+        "mentor:00000000-0000-0000-0000-000000000008",
+        "campaign:22222222-2222-4222-8222-000000000001",
+        "mentor:00000000-0000-0000-0000-000000000011",
+        "mentor:00000000-0000-0000-0000-00000000000b"
+      ]
+    },
+    "api/search?query=sql as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=sql as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=anita as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "session:11111111-1111-4111-8111-000000000002",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000006",
+        "session:11111111-1111-4111-8111-000000000009",
+        "session:11111111-1111-4111-8111-000000000010",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000003",
+        "session:11111111-1111-4111-8111-000000000008",
+        "session:11111111-1111-4111-8111-000000000013"
+      ]
+    },
+    "api/search?query=geography as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=geography as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=zzzxxqqq123 as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&language=hi as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc&language=en as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&freeOnly=true as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=zzzxxqqq123 as learner": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "page / as learner": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000011",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "sessions:11111111-1111-4111-8111-000000000017",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "mentors:00000000-0000-0000-0000-000000000002",
+        "mentors:00000000-0000-0000-0000-000000000008",
+        "sessions:11111111-1111-4111-8111-000000000008",
+        "sessions:11111111-1111-4111-8111-000000000003"
+      ]
+    },
+    "page /discover as learner": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001"
+      ]
+    },
+    "page /search as learner": {
+      "status": 200,
+      "ids": []
+    },
+    "page /search?q=bpsc as learner": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "mentors:00000000-0000-0000-0000-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "page /search?q=interview as learner": {
+      "status": 200,
+      "ids": [
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "mentors:00000000-0000-0000-0000-000000000008",
+        "campaigns:22222222-2222-4222-8222-000000000001",
+        "mentors:00000000-0000-0000-0000-000000000011",
+        "mentors:00000000-0000-0000-0000-00000000000b"
+      ]
+    },
+    "page /for-you as learner": {
+      "status": 404,
+      "ids": []
+    },
+    "api/search? as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations? as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012"
+      ]
+    },
+    "api/search?query=bpsc&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "note:17dde63a-9d3d-44db-b042-13b71a550fe0",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000009",
+        "session:11111111-1111-4111-8111-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "session:11111111-1111-4111-8111-000000000010",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "note:2fba0fe4-3713-4e60-9d33-0f1c682eb8af",
+        "note:a589def8-2a82-4e18-8cdc-1b0628644828",
+        "note:7db02f11-8e0c-4949-b070-5eda3c467b28",
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=polity as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=polity as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=history as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015"
+      ]
+    },
+    "api/search?query=ssc&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=ssc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000015",
+        "note:f17c96b9-baa6-4b94-b51b-a09d351ba52e",
+        "note:80754ca7-63e9-40a2-94b5-2c5d37a3d4e6",
+        "note:7244bb07-2e20-48e9-9e4e-c142df6cdc06",
+        "mentor:00000000-0000-0000-0000-00000000000f"
+      ]
+    },
+    "api/search?query=interview as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=interview as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000001",
+        "mentor:00000000-0000-0000-0000-000000000011",
+        "note:378d479a-057f-412e-9484-240a77423192",
+        "mentor:00000000-0000-0000-0000-00000000000b",
+        "mentor:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "api/search?query=sql as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=sql as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=anita as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000013",
+        "session:11111111-1111-4111-8111-000000000007",
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000008",
+        "session:11111111-1111-4111-8111-000000000003",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000006",
+        "session:11111111-1111-4111-8111-000000000015",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "session:11111111-1111-4111-8111-000000000014",
+        "session:11111111-1111-4111-8111-000000000009"
+      ]
+    },
+    "api/search?query=geography as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=geography as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=zzzxxqqq123 as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&language=hi as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc&language=en as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&freeOnly=true as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=zzzxxqqq123 as dual": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "page / as dual": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "page /discover as dual": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001"
+      ]
+    },
+    "page /search as dual": {
+      "status": 200,
+      "ids": []
+    },
+    "page /search?q=bpsc as dual": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "mentors:00000000-0000-0000-0000-000000000002"
+      ]
+    },
+    "page /search?q=interview as dual": {
+      "status": 200,
+      "ids": [
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001",
+        "mentors:00000000-0000-0000-0000-000000000011",
+        "mentors:00000000-0000-0000-0000-00000000000b",
+        "mentors:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "page /for-you as dual": {
+      "status": 404,
+      "ids": []
+    },
+    "api/search? as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations? as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012"
+      ]
+    },
+    "api/search?query=bpsc&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "note:17dde63a-9d3d-44db-b042-13b71a550fe0",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000009",
+        "session:11111111-1111-4111-8111-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "session:11111111-1111-4111-8111-000000000010",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "note:2fba0fe4-3713-4e60-9d33-0f1c682eb8af",
+        "note:a589def8-2a82-4e18-8cdc-1b0628644828",
+        "note:7db02f11-8e0c-4949-b070-5eda3c467b28",
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=polity as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=polity as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=history as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015"
+      ]
+    },
+    "api/search?query=ssc&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=ssc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000015",
+        "note:f17c96b9-baa6-4b94-b51b-a09d351ba52e",
+        "note:80754ca7-63e9-40a2-94b5-2c5d37a3d4e6",
+        "note:7244bb07-2e20-48e9-9e4e-c142df6cdc06",
+        "mentor:00000000-0000-0000-0000-00000000000f"
+      ]
+    },
+    "api/search?query=interview as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=interview as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000001",
+        "mentor:00000000-0000-0000-0000-000000000011",
+        "note:378d479a-057f-412e-9484-240a77423192",
+        "mentor:00000000-0000-0000-0000-00000000000b",
+        "mentor:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "api/search?query=sql as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=sql as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=anita as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000015",
+        "session:11111111-1111-4111-8111-000000000007",
+        "session:11111111-1111-4111-8111-000000000008",
+        "session:11111111-1111-4111-8111-000000000003",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000006",
+        "session:11111111-1111-4111-8111-000000000013",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "session:11111111-1111-4111-8111-000000000014",
+        "session:11111111-1111-4111-8111-000000000009"
+      ]
+    },
+    "api/search?query=geography as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=geography as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=zzzxxqqq123 as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&language=hi as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc&language=en as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&freeOnly=true as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=zzzxxqqq123 as rahul": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "page / as rahul": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "mentors:00000000-0000-0000-0000-00000000000f"
+      ]
+    },
+    "page /discover as rahul": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001"
+      ]
+    },
+    "page /search as rahul": {
+      "status": 200,
+      "ids": []
+    },
+    "page /search?q=bpsc as rahul": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "mentors:00000000-0000-0000-0000-000000000002"
+      ]
+    },
+    "page /search?q=interview as rahul": {
+      "status": 200,
+      "ids": [
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001",
+        "mentors:00000000-0000-0000-0000-000000000011",
+        "mentors:00000000-0000-0000-0000-00000000000b",
+        "mentors:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "page /for-you as rahul": {
+      "status": 404,
+      "ids": []
+    },
+    "api/search? as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations? as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012"
+      ]
+    },
+    "api/search?query=bpsc&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "note:17dde63a-9d3d-44db-b042-13b71a550fe0",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000009",
+        "session:11111111-1111-4111-8111-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "session:11111111-1111-4111-8111-000000000010",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "note:2fba0fe4-3713-4e60-9d33-0f1c682eb8af",
+        "note:a589def8-2a82-4e18-8cdc-1b0628644828",
+        "note:7db02f11-8e0c-4949-b070-5eda3c467b28",
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=polity as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=polity as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=history as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015"
+      ]
+    },
+    "api/search?query=ssc&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=ssc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000015",
+        "note:f17c96b9-baa6-4b94-b51b-a09d351ba52e",
+        "note:80754ca7-63e9-40a2-94b5-2c5d37a3d4e6",
+        "note:7244bb07-2e20-48e9-9e4e-c142df6cdc06",
+        "mentor:00000000-0000-0000-0000-00000000000f"
+      ]
+    },
+    "api/search?query=interview as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=interview as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000001",
+        "mentor:00000000-0000-0000-0000-000000000011",
+        "note:378d479a-057f-412e-9484-240a77423192",
+        "mentor:00000000-0000-0000-0000-00000000000b",
+        "mentor:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "api/search?query=sql as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=sql as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=anita as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000012",
+        "session:11111111-1111-4111-8111-000000000007",
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000008",
+        "session:11111111-1111-4111-8111-000000000003",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000006",
+        "session:11111111-1111-4111-8111-000000000013",
+        "session:11111111-1111-4111-8111-000000000015",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "session:11111111-1111-4111-8111-000000000014"
+      ]
+    },
+    "api/search?query=geography as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=geography as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=zzzxxqqq123 as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&language=hi as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc&language=en as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&freeOnly=true as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=zzzxxqqq123 as raj": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "page / as raj": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "page /discover as raj": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001"
+      ]
+    },
+    "page /search as raj": {
+      "status": 200,
+      "ids": []
+    },
+    "page /search?q=bpsc as raj": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "mentors:00000000-0000-0000-0000-000000000002"
+      ]
+    },
+    "page /search?q=interview as raj": {
+      "status": 200,
+      "ids": [
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001",
+        "mentors:00000000-0000-0000-0000-000000000011",
+        "mentors:00000000-0000-0000-0000-00000000000b",
+        "mentors:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "page /for-you as raj": {
+      "status": 404,
+      "ids": []
+    },
+    "api/search? as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations? as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000016",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012"
+      ]
+    },
+    "api/search?query=bpsc&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=bpsc&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/search?query=bpsc&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000007",
+        "note:17dde63a-9d3d-44db-b042-13b71a550fe0",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000009",
+        "session:11111111-1111-4111-8111-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "session:11111111-1111-4111-8111-000000000010",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "note:2fba0fe4-3713-4e60-9d33-0f1c682eb8af",
+        "note:a589def8-2a82-4e18-8cdc-1b0628644828",
+        "note:7db02f11-8e0c-4949-b070-5eda3c467b28",
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=polity as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=polity&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=polity as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=history&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=history as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015"
+      ]
+    },
+    "api/search?query=ssc&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=ssc&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=ssc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000015",
+        "note:f17c96b9-baa6-4b94-b51b-a09d351ba52e",
+        "note:80754ca7-63e9-40a2-94b5-2c5d37a3d4e6",
+        "note:7244bb07-2e20-48e9-9e4e-c142df6cdc06",
+        "mentor:00000000-0000-0000-0000-00000000000f"
+      ]
+    },
+    "api/search?query=interview as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=interview&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=interview as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "campaign:22222222-2222-4222-8222-000000000002",
+        "campaign:22222222-2222-4222-8222-000000000001",
+        "mentor:00000000-0000-0000-0000-000000000011",
+        "note:378d479a-057f-412e-9484-240a77423192",
+        "mentor:00000000-0000-0000-0000-00000000000b",
+        "mentor:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "api/search?query=sql as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=sql&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=sql as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000015",
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000013",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000014",
+        "11111111-1111-4111-8111-000000000012",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=anita&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006",
+        "11111111-1111-4111-8111-000000000009",
+        "11111111-1111-4111-8111-000000000002",
+        "11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "api/search?query=anita&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "11111111-1111-4111-8111-000000000001",
+        "11111111-1111-4111-8111-000000000006"
+      ]
+    },
+    "api/recommendations?q=anita as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "session:11111111-1111-4111-8111-000000000008",
+        "session:11111111-1111-4111-8111-000000000003",
+        "campaign:22222222-2222-4222-8222-000000000003",
+        "session:11111111-1111-4111-8111-000000000007",
+        "session:11111111-1111-4111-8111-000000000017",
+        "session:11111111-1111-4111-8111-000000000011",
+        "session:11111111-1111-4111-8111-000000000001",
+        "session:11111111-1111-4111-8111-000000000006",
+        "session:11111111-1111-4111-8111-000000000013",
+        "session:11111111-1111-4111-8111-000000000015",
+        "mentor:00000000-0000-0000-0000-000000000002",
+        "session:11111111-1111-4111-8111-000000000014"
+      ]
+    },
+    "api/search?query=geography as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=geography&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=geography as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": [
+        "note:b64a9a3d-0efe-4f99-ae77-5fc8fef7eabf"
+      ]
+    },
+    "api/search?query=zzzxxqqq123 as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&language=hi as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&vertical=bpsc&language=en as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/search?query=zzzxxqqq123&freeOnly=true as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "api/recommendations?q=zzzxxqqq123 as gita": {
+      "status": 200,
+      "ok": true,
+      "code": null,
+      "ids": []
+    },
+    "page / as gita": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010"
+      ]
+    },
+    "page /discover as gita": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000016",
+        "sessions:11111111-1111-4111-8111-000000000013",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000015",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000012",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "sessions:11111111-1111-4111-8111-000000000006",
+        "sessions:11111111-1111-4111-8111-000000000014",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001"
+      ]
+    },
+    "page /search as gita": {
+      "status": 200,
+      "ids": []
+    },
+    "page /search?q=bpsc as gita": {
+      "status": 200,
+      "ids": [
+        "sessions:11111111-1111-4111-8111-000000000007",
+        "sessions:11111111-1111-4111-8111-000000000001",
+        "sessions:11111111-1111-4111-8111-000000000009",
+        "sessions:11111111-1111-4111-8111-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "sessions:11111111-1111-4111-8111-000000000010",
+        "mentors:00000000-0000-0000-0000-000000000002"
+      ]
+    },
+    "page /search?q=interview as gita": {
+      "status": 200,
+      "ids": [
+        "campaigns:22222222-2222-4222-8222-000000000002",
+        "campaigns:22222222-2222-4222-8222-000000000001",
+        "mentors:00000000-0000-0000-0000-000000000011",
+        "mentors:00000000-0000-0000-0000-00000000000b",
+        "mentors:00000000-0000-0000-0000-000000000008"
+      ]
+    },
+    "page /for-you as gita": {
+      "status": 404,
+      "ids": []
+    }
+  }
+}

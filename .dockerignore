@@ -1,0 +1,82 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  Docker build context
+# ═══════════════════════════════════════════════════════════════════════════
+#
+#  ⚠️  THIS FILE DID NOT EXIST, AND THE DOCKERFILE DOES `COPY . .`
+#
+#      So every environment file in the working tree entered the build
+#      context: `.env.local`, and a stale `.env.local.bak-before-video` that
+#      `.gitignore`'s `.env.local` pattern did not cover. Consequences,
+#      independent of whether today's values happen to be harmless:
+#
+#      · Next reads `.env.local` during `next build`, so a local value could
+#        be baked into the built output.
+#      · Docker layers retain whatever was copied. A `docker history` or a
+#        pushed intermediate layer can surface a file that was later deleted
+#        in a subsequent instruction.
+#      · The build context is uploaded to the daemon in full, so on a remote
+#        or CI builder the files leave the machine.
+#
+#      Nothing here proves a production secret leaked. It removes a path by
+#      which one easily could — which is the point of a build-context
+#      allowlist.
+#
+#  Also excluded: everything that makes the context large and the build slow
+#  or non-reproducible. `node_modules` in particular must come from
+#  `npm ci` inside the image, not from the host, or the image inherits this
+#  machine's platform binaries.
+
+# ── Secrets and environment ────────────────────────────────────────────────
+# Deliberately broad: `.env*` first, then re-admit only the examples.
+.env*
+!.env.example
+!.env*.example
+
+# ── Dependencies and build output (regenerated in the image) ───────────────
+node_modules
+.next
+out
+build
+dist
+
+# ── Local databases, uploads and generated artefacts ───────────────────────
+mock-data/storage
+.mock-snapshot
+.vitest-mock-data
+.vitest-mock-data-staleness
+*.tsbuildinfo
+.pglite-migration-report.json
+
+# ── Test and review output ─────────────────────────────────────────────────
+test-results
+playwright-report
+screenshots
+coverage
+
+# ── Logs and scratch files ─────────────────────────────────────────────────
+*.log
+npm-debug.log*
+.[a-z0-9][a-z0-9]*.txt
+
+# ── VCS, editors, CI, tooling ──────────────────────────────────────────────
+.git
+.gitignore
+.github
+.claude
+.vscode
+.idea
+*.swp
+.DS_Store
+
+# ── Archives ───────────────────────────────────────────────────────────────
+*.zip
+*.tar
+*.tgz
+
+# ── Documentation: not needed to run the app ───────────────────────────────
+# Kept OUT of the image to reduce surface, not because it is unimportant.
+docs
+*.md
+!README.md
+# 237: local encrypted credential files (never commit, never ship)
+.channel-secrets*

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#1c2763" />
+    <!-- No product name in this file: it is static, so it cannot follow
+         `brand.name`, and it said "MentorPool" / "MP" long after the rename.
+         The mark is the cached app icon, which `npm run icons` keeps current. -->
+    <title>You are offline</title>
+    <style>
+      :root{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#14162e;background:#e7e8f4;color-scheme:light}
+      body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+      main{width:min(560px,100%);background:#fff;border:1px solid #d3d6e5;border-radius:24px;padding:32px;box-sizing:border-box;box-shadow:0 18px 50px rgba(28,39,99,.10)}
+      .mark{display:block;width:40px;height:40px;border-radius:12px}
+      h1{margin:20px 0 8px;font-size:1.7rem;line-height:1.2}
+      p{line-height:1.6;color:#4a4d73}
+      button{border:0;border-radius:10px;background:#1c2763;color:#fff;font-weight:700;padding:11px 16px;min-height:44px;cursor:pointer}
+      button:focus-visible{outline:none;box-shadow:0 0 0 3px #fff,0 0 0 6px #1c2763}
+      small{display:block;margin-top:18px;color:#4a4d73}
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="mark" src="/icon.svg" width="40" height="40" alt="" />
+      <h1>You are offline</h1>
+      <p>The requested page was not cached because it may contain private or time-sensitive information. Reconnect to continue. Materials you explicitly saved can be opened from the in-app offline library while that page remains open.</p>
+      <button type="button" onclick="location.reload()">Try again</button>
+      <small>Live rooms, recordings, payments, support, account pages and private cohort content are never stored in the public page cache.</small>
+    </main>
+  </body>
+</html>

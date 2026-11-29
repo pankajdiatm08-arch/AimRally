@@ -1,0 +1,913 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MentorPool Playbooks</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='.9em' font-size='56'>🧭</text></svg>">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --surface-2: #f4f2ee;
+    --ink: #1a1917;
+    --ink-soft: #57534e;
+    --ink-faint: #78716c;
+    --line: #e3dfd8;
+    --line-strong: #cfc9bf;
+    --accent: #6d4aff;
+    --accent-soft: #efeaff;
+    --warn: #9a3412;
+    --warn-bg: #fff4ed;
+    --warn-line: #fed7aa;
+    --stop: #9f1239;
+    --stop-bg: #fff1f4;
+    --stop-line: #fecdd3;
+    --go: #166534;
+    --go-bg: #f0fdf4;
+    --go-line: #bbf7d0;
+    --radius: 14px;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14131a;
+      --surface: #1c1b24;
+      --surface-2: #24222d;
+      --ink: #f0eef5;
+      --ink-soft: #b9b4c4;
+      --ink-faint: #8d8799;
+      --line: #322f3d;
+      --line-strong: #45414f;
+      --accent: #a78bfa;
+      --accent-soft: #2a2340;
+      --warn: #fdba74;
+      --warn-bg: #2b1d12;
+      --warn-line: #57340f;
+      --stop: #fda4af;
+      --stop-bg: #2c1119;
+      --stop-line: #5c1f2e;
+      --go: #86efac;
+      --go-bg: #10251a;
+      --go-line: #1f4d32;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #14131a;
+    --surface: #1c1b24;
+    --surface-2: #24222d;
+    --ink: #f0eef5;
+    --ink-soft: #b9b4c4;
+    --ink-faint: #8d8799;
+    --line: #322f3d;
+    --line-strong: #45414f;
+    --accent: #a78bfa;
+    --accent-soft: #2a2340;
+    --warn: #fdba74;
+    --warn-bg: #2b1d12;
+    --warn-line: #57340f;
+    --stop: #fda4af;
+    --stop-bg: #2c1119;
+    --stop-line: #5c1f2e;
+    --go: #86efac;
+    --go-bg: #10251a;
+    --go-line: #1f4d32;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.65 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 40px 20px 100px; }
+
+  /* ── Masthead ─────────────────────────────────────────────── */
+  .masthead { border-bottom: 1px solid var(--line); padding-bottom: 28px; margin-bottom: 28px; }
+  .eyebrow {
+    font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--ink-faint); margin: 0 0 10px;
+  }
+  h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 14px; letter-spacing: -.02em; }
+  .lede { font-size: 18px; color: var(--ink-soft); max-width: 68ch; margin: 0; }
+
+  /* ── The one thing everybody must know ────────────────────── */
+  .gate {
+    margin: 26px 0 0; padding: 18px 20px;
+    background: var(--stop-bg); border: 1px solid var(--stop-line);
+    border-left: 4px solid var(--stop); border-radius: var(--radius);
+  }
+  .gate h2 { margin: 0 0 8px; font-size: 16px; color: var(--stop); letter-spacing: -.01em; }
+  .gate p { margin: 0; color: var(--ink-soft); font-size: 15px; }
+  .gate strong { color: var(--ink); }
+
+  /* ── Facts strip ──────────────────────────────────────────── */
+  .facts {
+    display: grid; gap: 12px; margin: 22px 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+  .fact {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 14px;
+  }
+  .fact b { display: block; font-size: 21px; letter-spacing: -.02em; }
+  .fact span { font-size: 12.5px; color: var(--ink-faint); }
+
+  /* ── Role navigation ──────────────────────────────────────── */
+  nav.roles { margin: 34px 0 12px; }
+  nav.roles h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .09em; color: var(--ink-faint); margin: 0 0 12px; }
+  .rolegrid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); }
+  .rolegrid a {
+    display: block; padding: 11px 13px; text-decoration: none;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 11px; color: var(--ink); font-weight: 600; font-size: 14.5px;
+    transition: border-color .12s ease, transform .12s ease;
+  }
+  .rolegrid a:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .rolegrid a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .rolegrid a small { display: block; font-weight: 400; color: var(--ink-faint); font-size: 12px; margin-top: 2px; }
+
+  /* ── Group headings ───────────────────────────────────────── */
+  .group {
+    margin: 52px 0 20px; padding-top: 20px; border-top: 2px solid var(--line-strong);
+    font-size: 13px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--accent);
+  }
+
+  /* ── Playbook card ────────────────────────────────────────── */
+  article {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 26px; margin-bottom: 20px;
+    scroll-margin-top: 20px;
+  }
+  article > h3 {
+    margin: 0 0 4px; font-size: 22px; letter-spacing: -.02em;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .tag {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em;
+    background: var(--accent-soft); color: var(--accent);
+    padding: 3px 8px; border-radius: 999px;
+  }
+  .whoami { color: var(--ink-soft); margin: 0 0 18px; font-size: 15px; }
+
+  h4 {
+    margin: 20px 0 8px; font-size: 12.5px; text-transform: uppercase;
+    letter-spacing: .08em; color: var(--ink-faint);
+  }
+  article ul, article ol { margin: 0; padding-left: 20px; }
+  article li { margin: 6px 0; }
+  article li::marker { color: var(--ink-faint); }
+
+  code {
+    font-family: var(--mono); font-size: .875em;
+    background: var(--surface-2); border: 1px solid var(--line);
+    padding: 1px 5px; border-radius: 5px; white-space: nowrap;
+  }
+  pre {
+    font-family: var(--mono); font-size: 13px; line-height: 1.6;
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 13px 15px; overflow-x: auto; margin: 10px 0 0;
+  }
+  pre code { background: none; border: none; padding: 0; white-space: pre; }
+
+  .trap {
+    background: var(--warn-bg); border: 1px solid var(--warn-line);
+    border-left: 3px solid var(--warn);
+    border-radius: 10px; padding: 12px 15px; margin: 10px 0 0; font-size: 14.5px;
+  }
+  .trap b { color: var(--warn); }
+
+  .ok {
+    background: var(--go-bg); border: 1px solid var(--go-line);
+    border-left: 3px solid var(--go);
+    border-radius: 10px; padding: 12px 15px; margin: 10px 0 0; font-size: 14.5px;
+  }
+  .ok b { color: var(--go); }
+
+  .scroller { overflow-x: auto; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 460px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-faint); font-weight: 700; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .backtop { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--ink-faint); text-decoration: none; }
+  .backtop:hover { color: var(--accent); }
+
+  footer {
+    margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--ink-faint); font-size: 14px;
+  }
+  footer a { color: var(--accent); }
+
+  @media print {
+    body { background: #fff; color: #000; }
+    nav.roles, .backtop { display: none; }
+    article { break-inside: avoid; border-color: #ccc; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <header class="masthead" id="top">
+    <p class="eyebrow">MentorPool · role handbook</p>
+    <h1>Playbooks</h1>
+    <p class="lede">
+      Sixteen roles, each with the first thing to do, the thing that will trip you up, and where
+      the real answer lives. Written from a measured read of the tree, not from the summaries —
+      where a document disagrees with the code, that is called out.
+    </p>
+
+    <div class="gate">
+      <h2>Read this before anything else</h2>
+      <p>
+        <strong>No migration has ever been executed against a real Postgres database.</strong>
+        There are 154 of them. Every policy, trigger and constraint in this product is currently an
+        <em>intention</em> — the offline mock cannot enforce row-level security, so a green test run
+        proves the application logic and says nothing about the database rules. This is the one
+        gating item before production, and it belongs in every plan until it is closed.
+      </p>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>154</b><span>migrations, none run</span></div>
+      <div class="fact"><b>1,008</b><span>unit tests, 73 files</span></div>
+      <div class="fact"><b>200</b><span>tables, RLS on all</span></div>
+      <div class="fact"><b>227</b><span>API routes</span></div>
+      <div class="fact"><b>112</b><span>pages</span></div>
+      <div class="fact"><b>0</b><span>error tracking wired</span></div>
+    </div>
+  </header>
+
+  <nav class="roles">
+    <h2>Jump to your playbook</h2>
+    <div class="rolegrid">
+      <a href="#thinking">Thinking of joining<small>not signed up yet</small></a>
+      <a href="#joined">Just joined<small>empty account, day one</small></a>
+      <a href="#learner">Learner<small>buying seats, attending</small></a>
+      <a href="#mentor">Mentor<small>verified, teaching</small></a>
+      <a href="#dual">Learner + Mentor<small>both, one profile</small></a>
+      <a href="#college">College / coaching centre<small>institution owner</small></a>
+      <a href="#coordinator">Batch coordinator<small>runs one cohort</small></a>
+      <a href="#admin">Platform admin<small>internal staff only</small></a>
+      <a href="#support">Support<small>first line</small></a>
+      <a href="#prodsupport">Production support<small>incidents, money</small></a>
+      <a href="#developer">Developer<small>the seams and rules</small></a>
+      <a href="#qa">QA<small>what can and cannot be proven</small></a>
+      <a href="#devops">DevOps<small>deploys, environments</small></a>
+      <a href="#dba">DBA<small>the 154 unrun migrations</small></a>
+      <a href="#analyst">Data analyst<small>there is no warehouse</small></a>
+      <a href="#po">Product owner<small>flags, scope, sequencing</small></a>
+    </div>
+  </nav>
+
+  <!-- ════════════ PEOPLE USING THE PRODUCT ════════════ -->
+  <p class="group">People using the product</p>
+
+  <article id="thinking">
+    <h3>Thinking of joining <span class="tag">no account</span></h3>
+    <p class="whoami">You have landed on the site and are deciding whether this is for you.</p>
+
+    <h4>What this actually is</h4>
+    <ul>
+      <li>Group mentoring where learners <strong>pool small payments</strong> so one session costs each person little.</li>
+      <li>The person teaching is a <strong>verified recent qualifier</strong> — someone who passed the exam you are sitting, recently, with evidence checked by staff.</li>
+      <li>The part nobody else does: you can <strong>form the group first by invitation, then recruit the mentor</strong>. You do not have to wait for a class to exist.</li>
+    </ul>
+
+    <h4>What you can see without signing in</h4>
+    <ul>
+      <li><code>/discover</code> and <code>/search</code> — public classes and pools</li>
+      <li><code>/mentors/[id]</code> — a verified mentor's public profile, their title and their public classes</li>
+      <li><code>/institutions</code> — if you are a college rather than an individual</li>
+      <li><code>/trust</code> — how verification and money are handled</li>
+    </ul>
+
+    <div class="trap">
+      <b>What you will not see:</b> a mentor whose verification is still pending has no public page at
+      all — deliberately, because an unverified claim shown next to our name reads as our endorsement
+      of it. An empty result is a real answer, not a broken page.
+    </div>
+
+    <div class="ok">
+      <b>Money, plainly:</b> a licensed payment aggregator holds and splits the funds. Money never
+      lands in the platform's own bank account — that is a regulatory requirement, not a policy
+      choice. Nothing you pay is held by us.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="joined">
+    <h3>Just joined <span class="tag">day one</span></h3>
+    <p class="whoami">Your account exists and holds nothing: no interests, no seats, no history.</p>
+
+    <h4>Your first fifteen minutes</h4>
+    <ol>
+      <li>Set what you are preparing for — the whole product keys off your <strong>field</strong>, and an empty one means empty recommendations.</li>
+      <li>Open <code>/discover</code> and take one free class if there is one in your field.</li>
+      <li>Check <code>/settings/notifications</code>. WhatsApp is the primary channel with email as fallback; transactional notices are deliberately locked on and shown as locked.</li>
+    </ol>
+
+    <div class="trap">
+      <b>An empty home page is not a bug.</b> Recommendations are strict about your learning field
+      on purpose — the product will not fill the space with unrelated classes to look busy. Set your
+      field and it populates.
+    </div>
+
+    <h4>Worth knowing early</h4>
+    <ul>
+      <li>Joining a cohort or accepting a pool invitation <strong>never charges you</strong>. A pool is a commitment to pay; money only moves after a mentor accepts.</li>
+      <li>You are one profile. If you later qualify and become a mentor, that <strong>adds</strong> a role — your learner history is never overwritten.</li>
+    </ul>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="learner">
+    <h3>Learner</h3>
+    <p class="whoami">You buy seats, attend classes, and can start a pool of your own.</p>
+
+    <h4>The two ways to get a class</h4>
+    <ol>
+      <li><strong>Take a seat</strong> in one a mentor has already scheduled — <code>/discover</code>, open it, buy a seat.</li>
+      <li><strong>Start a pool</strong> — say what you want taught, invite peers, and once enough
+        have committed it opens to verified mentors in that field, who can accept it.</li>
+    </ol>
+
+    <h4>How a pool actually grows</h4>
+    <ul>
+      <li>There is no "join this pool" button, and that is the design — membership comes from an <strong>invitation</strong>.</li>
+      <li>Any member may invite, not only whoever started it. The invite chain is the growth mechanic.</li>
+      <li>An invited peer sees the topic, the price, how many have committed and the pooled value — <strong>never who the others are</strong>.</li>
+    </ul>
+
+    <h4>During a live class</h4>
+    <ul>
+      <li>Chat, questions, and a pace signal. The mentor can turn chat off or make it read-only; if they do, the page <em>says so</em> rather than the box vanishing.</li>
+      <li>Your attendance is recorded by a heartbeat separate from chat, so a chat failure cannot cost you your attendance — and therefore your certificate.</li>
+    </ul>
+
+    <div class="trap">
+      <b>Cancelling:</b> refund terms are frozen onto your order at purchase. Whatever the mentor
+      changes later does not change what you agreed to.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="mentor">
+    <h3>Mentor</h3>
+    <p class="whoami">A verified recent qualifier. Your title is evidence-backed and permanent.</p>
+
+    <h4>Getting verified</h4>
+    <ol>
+      <li><code>/mentor/verify</code> — submit evidence of your result.</li>
+      <li>Staff review it at <code>/admin/verifications</code>. Approval <strong>adds</strong> the mentor role; it never replaces your learner identity.</li>
+      <li>Verification is <strong>per field</strong>. Qualified in BPSC does not make you eligible to teach CUET.</li>
+    </ol>
+
+    <div class="trap">
+      <b>Your verified title cannot be changed afterwards.</b> It is written once and is immutable —
+      it says exactly what was evidenced. The form warns you before you submit, deliberately, because
+      discovering permanence afterwards is too late.
+    </div>
+
+    <h4>Running classes</h4>
+    <ul>
+      <li><code>/mentor/sessions/new</code> — create one. You choose <strong>who can find it</strong> at creation, not after.</li>
+      <li><code>/sessions/[id]/manage</code> — materials, co-teaching, attaching the class to a college cohort.</li>
+      <li>Opening the room marks the class live and records that you were there — that is the difference between delivery and a no-show.</li>
+    </ul>
+
+    <h4>Who can find your class</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Setting</th><th>What it really means</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Anyone</strong></td><td>Listed in discovery, search and recommendations.</td></tr>
+          <tr><td><strong>Link only</strong></td><td>Out of every listing and out of search engines. <strong>Anyone holding the link can still open it</strong> — and anyone they forward it to. This is not privacy.</td></tr>
+          <tr><td><strong>My group</strong></td><td>Cohort members and existing seat-holders only. Nobody else can open it, even with the link.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="trap">
+      <b>You cannot narrow a class once a seat is paid for.</b> Somebody chose a class they could
+      see; moving them into a private roster afterwards is not your call. Widening is always allowed.
+      Past that point it takes staff, who record a reason.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="dual">
+    <h3>Learner + Mentor <span class="tag">one human, one profile</span></h3>
+    <p class="whoami">You are preparing for something and teaching something else. This is the normal case, not an edge case.</p>
+
+    <ul>
+      <li>Roles are <strong>memberships, not a column</strong>. You hold both; neither overwrites the other.</li>
+      <li>The role switcher changes what you are looking at. The <code>active_role</code> cookie is a <strong>performance hint only</strong> — every guard re-validates it against your actual memberships, so switching cannot grant you anything.</li>
+      <li>Your learner history and your teaching record are separate and both survive.</li>
+    </ul>
+
+    <div class="trap">
+      <b>You cannot be your own counterparty.</b> You cannot accept your own advisory request, teach
+      a pool you started, or review yourself. These are refused in the database, not just hidden in
+      the UI — a real bug once let a dual-role person do exactly this, and the tests that pin it are
+      still there.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <!-- ════════════ ORGANISATIONS ════════════ -->
+  <p class="group">Colleges, coaching centres and institutes</p>
+
+  <article id="college">
+    <h3>College / coaching centre <span class="tag">owner</span></h3>
+    <p class="whoami">You already have the group a learning pool is trying to form.</p>
+
+    <h4>Setting up</h4>
+    <ol>
+      <li><code>/institutions</code> → register. Anyone may; you become its <strong>owner</strong>.</li>
+      <li>You arrive <strong>unverified</strong> and stay out of public listings until staff verify you — self-registration confers no trust. Everything works for your own members meanwhile.</li>
+      <li>Create cohorts (batches), one per track. Add staff as <code>owner</code> or <code>staff</code>.</li>
+      <li>Invite students and mentors onto a cohort roster. Being placed on a roster needs their answer before it counts.</li>
+    </ol>
+
+    <h4>What a cohort is and is not</h4>
+    <div class="ok">
+      <b>Membership grants visibility, never liability.</b> A cohort organises people and shows them
+      classes. It holds no money and <strong>cannot enrol anybody into a paid class</strong> — every
+      learner opens the class and buys their own seat with their own refund terms. There is
+      deliberately no bulk-purchase call, because it would put the platform between a payer and a
+      beneficiary.
+    </div>
+
+    <h4>Bringing in an outside mentor</h4>
+    <ul>
+      <li>Invite the mentor onto your cohort as a <code>mentor</code> member.</li>
+      <li>They create the class and set it to <strong>"only my group"</strong>.</li>
+      <li>They attach it to your cohort — attaching requires the mentor's own consent, so a college cannot hijack somebody's class.</li>
+      <li>Result: only your students can find or open it.</li>
+    </ul>
+
+    <div class="trap">
+      <b>You cannot make a mentor's class private yourself.</b> Visibility belongs to the mentor or to
+      platform staff. Your lever is <em>attaching</em> the class to your cohort. This is a product
+      decision, not a technical limit — say so if you want it changed.
+    </div>
+
+    <h4>Connecting your systems</h4>
+    <ul>
+      <li><code>/institutions/[id]/integrations</code> — signed webhooks (asynchronous, retryable) or a private CSV export. No secret is stored in the database.</li>
+      <li>An LMS outage never blocks a class.</li>
+    </ul>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="coordinator">
+    <h3>Batch coordinator <span class="tag">staff</span></h3>
+    <p class="whoami">You run one batch for your institution.</p>
+
+    <ul>
+      <li>You administer <strong>only the cohorts you are assigned to</strong>. An owner assigns you at <code>/cohorts/[id]</code> → "Who runs this batch".</li>
+      <li>On your batch you can: rename it, set its dates, close it, invite and remove members, and see which classes are attached.</li>
+      <li>Closing a batch <strong>archives</strong> it. Nothing is deleted — a cohort holds attendance somebody may later need to prove.</li>
+    </ul>
+
+    <div class="ok">
+      <b>Why you cannot see other batches:</b> until recently any staff admin could run every cohort
+      of their institution — twenty coordinators with the run of twenty batches, including removing
+      learners from batches they had nothing to do with. That is now scoped. Owners still administer
+      everything, so a batch whose coordinator leaves is never stranded.
+    </div>
+
+    <div class="trap">
+      <b>You cannot appoint another coordinator</b> — only an owner can. If coordinators could appoint
+      each other, any one of them could take every batch and the scoping would mean nothing.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <!-- ════════════ RUNNING THE PLATFORM ════════════ -->
+  <p class="group">Running the platform</p>
+
+  <article id="admin">
+    <h3>Platform admin <span class="tag">internal staff only</span></h3>
+    <p class="whoami">You are on the inside. There is no public route to this role and there never will be.</p>
+
+    <h4>How you exist</h4>
+    <p style="color:var(--ink-soft);margin:0 0 10px">Three conditions, enforced by the database, not the app:</p>
+    <ul>
+      <li>a granting admin is recorded,</li>
+      <li>the granter is not the target, and</li>
+      <li>the target has <code>is_internal = true</code> with an email domain on the allowlist.</li>
+    </ul>
+    <p style="color:var(--ink-soft)">The first one per environment comes from <code>npm run bootstrap:admin</code>.</p>
+
+    <h4>Your consoles</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Where</th><th>What you do there</th></tr></thead>
+        <tbody>
+          <tr><td><code>/admin/flags</code></td><td>Turn features on and off at runtime, per audience or per user. No deploy.</td></tr>
+          <tr><td><code>/admin/verifications</code></td><td>Approve or refuse mentor evidence. Approval grants a role and writes an immutable title.</td></tr>
+          <tr><td><code>/admin/payouts</code></td><td>Release held money. Refuses while a co-teaching split is unanswered, and says why.</td></tr>
+          <tr><td><code>/admin/profile-links</code></td><td>Review links mentors add to their profiles.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>What only you can do</h4>
+    <ul>
+      <li>Change a class or pool's <strong>terms</strong> — but not once a seat is paid for.</li>
+      <li>Set <strong>visibility</strong> on a class, a whole series, or a pool. This is the escape hatch when a mentor cannot narrow their own class, and when a pool needs hiding on a complaint.</li>
+      <li>Revoke <strong>one</strong> credential without suspending the whole mentor role.</li>
+    </ul>
+
+    <div class="trap">
+      <b>Every privileged action needs a reason and writes an audit row.</b> <code>audit_log</code> is
+      append-only, enforced by trigger. Visibility overrides demand at least ten characters — you are
+      overruling somebody's decision about their own class, and your reason is what they are told.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="support">
+    <h3>Support <span class="tag">first line</span></h3>
+    <p class="whoami">Somebody is stuck and has written in.</p>
+
+    <h4>The five you will actually get</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>They say</th><th>What is really happening</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>"My class disappeared"</td>
+            <td>Almost always visibility. Check whether it was set to link-only or group-only. Terminal-state classes cannot be changed at all.</td>
+          </tr>
+          <tr>
+            <td>"I can't change my title"</td>
+            <td>Correct and permanent. The verified title is written once. A wrong title needs the credential revoked and re-evidenced, not edited.</td>
+          </tr>
+          <tr>
+            <td>"I can't make my class private now"</td>
+            <td>Someone has paid for a seat. This needs an admin, with a recorded reason. It is not a bug.</td>
+          </tr>
+          <tr>
+            <td>"I never got the invite"</td>
+            <td>Notifications are WhatsApp-first with email fallback in the same call. Check the notification log before blaming delivery.</td>
+          </tr>
+          <tr>
+            <td>"I was signed out"</td>
+            <td>Idle timeout — 20 minutes plus a 5 minute warning, when the flag is on. Installed app is exempt.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ok">
+      <b>Say what is true of their class, never how our machinery works.</b> "This class has no room
+      here — your partner will say how to join" rather than anything about flags. There is a checker
+      for this: <code>npm run verify:copy</code>.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="prodsupport">
+    <h3>Production support <span class="tag">incidents</span></h3>
+    <p class="whoami">Something is wrong in production and money may be involved.</p>
+
+    <div class="gate" style="margin-top:0">
+      <h2>You are flying without instruments</h2>
+      <p>
+        <strong>Sentry and PostHog are not wired</strong> — zero references in the tree. There is no
+        error tracking and no product analytics. Your only signals are the platform logs, the
+        <code>audit_log</code> table and what users tell you. Treat closing this as prerequisite to
+        carrying a pager.
+      </p>
+    </div>
+
+    <h4>Start here, not here</h4>
+    <p style="color:var(--ink-soft);margin:0">
+      <code>docs/RUNBOOK.md</code> has ten worked incidents, and they are the real procedures —
+      a webhook for an unknown order, the gateway down at capture, a payout failing after release,
+      a chargeback after release, reconciliation drift over 48 hours, a mentor no-show with learners
+      waiting, the flag store unreachable, a migration failing halfway, restoring from backup, and
+      somebody locked out. Do not improvise these.
+    </p>
+
+    <h4>Principles that decide the ambiguous cases</h4>
+    <ul>
+      <li><strong>Fail closed</strong> on flags, safety and payments. Fail open only on cosmetics — a class page must not 500 because something decorative is off.</li>
+      <li><strong>Every money mutation is idempotent</strong>, keyed by an external event id. Replaying a webhook is safe by design; if it is not, that is the bug.</li>
+      <li><strong>The flag store fails closed.</strong> If it is unreachable, features read as off. That is intended, and it is in the runbook.</li>
+    </ul>
+
+    <div class="trap">
+      <b>Money never sits in our account.</b> The aggregator holds and splits it. Any incident that
+      appears to show funds in a platform account is a reporting error or a serious compliance
+      problem — escalate rather than reconcile it yourself.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <!-- ════════════ BUILDING IT ════════════ -->
+  <p class="group">Building it</p>
+
+  <article id="developer">
+    <h3>Developer</h3>
+    <p class="whoami">You are about to change something. These are the rules the linter cannot fully express.</p>
+
+    <h4>Running it</h4>
+    <pre><code>npm run dev            # Turbopack, ~4x faster cold compile
+npm run typecheck      # must pass before commit
+npm run lint           # enforces the portability seams
+npm run test:unit      # 1,008 tests, 73 files
+npm run verify:migrations   # structural, no database needed
+npm run docs:verify    # STATUS.md must match the tree
+npm run release:check   # the whole gate</code></pre>
+
+    <div class="trap">
+      <b>Never run <code>next build</code> while the dev server is live.</b> They fight over
+      <code>.next</code> and the running server starts answering 500 to everything. This has produced
+      false findings more than once — including a security probe that reported a permission failure
+      when the server was simply broken.
+    </div>
+
+    <h4>The seams — ESLint enforces these</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Seam</th><th>The only place the vendor may appear</th></tr></thead>
+        <tbody>
+          <tr><td>Data</td><td><code>src/lib/db/client.ts</code></td></tr>
+          <tr><td>Auth</td><td><code>src/lib/auth/*</code></td></tr>
+          <tr><td>Storage</td><td><code>src/lib/storage/*</code></td></tr>
+          <tr><td>Payments</td><td><code>src/lib/payments/*</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--ink-soft);margin-top:10px">
+      Everything else goes through <code>store()</code> from <code>@/lib/db</code>. Route handlers and
+      components never see a query builder or a snake_case column — repositories map rows to camelCase
+      domain types.
+    </p>
+
+    <h4>Rules worth memorising</h4>
+    <ul>
+      <li>Money is <strong>integer paise</strong>. ₹99.00 is <code>9900</code>. Never a float.</li>
+      <li>Validate at the boundary with <strong>Zod</strong> before touching a service.</li>
+      <li>No <code>any</code> in auth, identity, verification or payment code.</li>
+      <li>Store storage <strong>paths</strong>, never URLs. Store IANA timezone names, never offsets.</li>
+      <li>Ship <strong>vertical slices</strong> — DB + API + UI together. An API with no screen is not a shipped feature.</li>
+      <li>The product name is <code>brand.name</code>, never a literal.</li>
+    </ul>
+
+    <div class="trap">
+      <b>A security-definer function does not see RLS.</b> Every discovery surface here is one. A
+      privacy control added only to a table policy will look correct on the page it guards and leak
+      through search, recommendations, the partner feed and the digest. If you add a visibility rule,
+      grep for the projections too.
+    </div>
+
+    <div class="trap">
+      <b><code>CLAUDE.md</code>'s "Current state" section is badly stale</b> — it claims 19 migrations
+      and 72 unit tests against an actual 154 and 1,008. <code>docs/STATUS.md</code> is the canonical,
+      measured status and is verified by <code>npm run docs:verify</code>. It also says the flag cache
+      is 30 seconds; <code>src/lib/config/flags.ts</code> says <code>CACHE_MS = 5_000</code>. Trust the
+      code.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="qa">
+    <h3>QA</h3>
+    <p class="whoami">Your hardest job here is knowing what the green tick does not cover.</p>
+
+    <div class="gate" style="margin-top:0">
+      <h2>The mock cannot enforce RLS</h2>
+      <p>
+        Unit tests run against a CSV-backed offline driver with <strong>no row-level security</strong>.
+        Every access-control assertion in them is a TypeScript restatement of a policy, not proof of
+        it. Those belong in the cucumber suite against real Postgres — which needs a real Supabase
+        project, and no migration has yet run against one.
+      </p>
+    </div>
+
+    <h4>What you can run</h4>
+    <pre><code>npm run test:unit       # pure logic, offline
+npm run test:e2e        # cucumber + playwright, needs real Supabase
+npm run test:pending    # specs written but not yet automated
+npm run a11y:scan       # accessibility
+npm run copy:scan       # user-facing copy
+npm run ui:explore      # drives the real UI in installed Chrome</code></pre>
+
+    <h4>Personas — twelve, via the panel on <code>/login</code> in mock mode</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Key</th><th>Who</th><th>Use them for</th></tr></thead>
+        <tbody>
+          <tr><td><code>learner</code></td><td>Ravi</td><td>the ordinary learner</td></tr>
+          <tr><td><code>dual</code></td><td>Anita</td><td>learner + verified mentor, owns the demo institution</td></tr>
+          <tr><td><code>admin</code></td><td>Staff</td><td>internal consoles</td></tr>
+          <tr><td><code>learner2</code></td><td>Priya</td><td>Hindi UI, in pools</td></tr>
+          <tr><td><code>mentor2</code></td><td>Vikram</td><td>verification pending, serving government</td></tr>
+          <tr><td><code>learner3</code></td><td>Sunil</td><td>waitlisted, unverified phone, has a block</td></tr>
+          <tr><td><code>newbie</code></td><td>Meera</td><td>registered two minutes ago, holds nothing</td></tr>
+          <tr><td><code>mentor3</code></td><td>Sanjay</td><td>second verified mentor — co-teaching needs two</td></tr>
+          <tr><td><code>college</code></td><td>Ritwik</td><td>registrar of Durgapur Institute — institution <strong>owner</strong>, runs every batch</td></tr>
+          <tr><td><code>coordinator</code></td><td>Farida</td><td>staff, runs the placement batch <strong>only</strong> — the one way to see per-cohort scoping</td></tr>
+          <tr><td><code>mentor4</code></td><td>Neha</td><td>verified in <code>fde</code> (tech) — the only partner who can take a career advisory request</td></tr>
+          <tr><td><code>learner4</code></td><td>Arjun</td><td>final-year student, on both Durgapur batches</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Traps that have produced false results here</h4>
+    <ul>
+      <li><strong>Never wait on a clock, wait on the response.</strong> Fixed sleeps have reported "nothing was sent" four times when the request simply took longer than the sleep.</li>
+      <li><strong><code>networkidle</code> never fires</strong> on the live room — it polls by design. Use <code>domcontentloaded</code> plus an explicit wait.</li>
+      <li><strong>A 5xx is not a refusal.</strong> Check three outcomes — allowed, refused, or the server fell over and the question went unanswered.</li>
+      <li><strong>Any refusal is not the right refusal.</strong> Assert the specific error code, or your probe keeps passing after the rule it guards is gone.</li>
+      <li><strong>Digits look like phone numbers.</strong> A timestamp in test text trips the content scanner and your negative case passes for the wrong reason.</li>
+      <li><strong>Client-rendered panels are empty at first paint.</strong> Counting elements immediately measures your timing, not the app.</li>
+      <li><strong>Restoring mock data does not reach a running server</strong> — it caches the store in memory. Restore, then restart.</li>
+    </ul>
+
+    <div class="ok">
+      <b>Snapshot before anything destructive:</b> <code>node scripts/mock-snapshot.mjs save</code>,
+      then <code>restore</code>. Approving a verification grants a role and there is no "unapprove".
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="devops">
+    <h3>DevOps</h3>
+    <p class="whoami">Two environments, two Supabase projects, two Render services.</p>
+
+    <h4>The flow</h4>
+    <ul>
+      <li><code>develop</code> → QA · <code>main</code> → production</li>
+      <li>Migrations run against <strong>QA first, always</strong>. Never production first.</li>
+      <li>QA has seed data. Production never does.</li>
+      <li><code>npm run migrate -- --env qa</code>; production refuses to boot on <code>DB_DRIVER=mock</code>.</li>
+    </ul>
+
+    <h4>The switch that changes everything</h4>
+    <p style="color:var(--ink-soft);margin:0 0 10px">
+      One variable picks the driver. <code>mock</code> is CSV-backed and offline with local-disk
+      storage; <code>supabase</code> is real. Everything else — auth, storage, payments, SMS,
+      notifications — has the same shape: an interface, a dry-run implementation, and a real one
+      chosen by environment. <code>docs/ENVIRONMENTS.md</code> lists every seam and its switch.
+    </p>
+
+    <h4>Scheduled work</h4>
+    <ul>
+      <li><code>POST /api/cron/campaign-sweep</code> with <code>Authorization: Bearer $CRON_SECRET</code>.</li>
+      <li>Not pg_cron. It <strong>fails closed when the secret is unset</strong>, and is safe to run as often as you like.</li>
+    </ul>
+
+    <div class="trap">
+      <b>Dry-run flags are not conveniences.</b> <code>OTP_DRY_RUN</code> exists because India's DLT
+      regime requires every transactional SMS template to be registered with the regulator first, and
+      that takes weeks. <code>NOTIFICATIONS_DRY_RUN</code> exists for WhatsApp Business verification.
+      Turning these off before the third party has cleared will not send messages — it will fail.
+    </div>
+
+    <div class="trap">
+      <b>No observability.</b> Sentry and PostHog are unwired. A deploy today is a deploy you cannot
+      watch.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="dba">
+    <h3>DBA</h3>
+    <p class="whoami">200 tables, 662 functions, 295 policies, 104 triggers — and none of it has ever run.</p>
+
+    <div class="gate" style="margin-top:0">
+      <h2>Your first job is the only job that matters</h2>
+      <p>
+        Execute the 154 migrations against a real Postgres, in order, in QA. Until that happens
+        nobody knows whether they apply. <code>npm run verify:migrations</code> is a
+        <strong>structural</strong> check — it parses the SQL and counts objects; it does not execute
+        anything. <code>npm run verify:replay</code> dry-runs them. Neither is the same as applying.
+      </p>
+    </div>
+
+    <h4>The rules</h4>
+    <ul>
+      <li>Migrations are <strong>plain SQL</strong>, numbered, <strong>forward-only</strong>.</li>
+      <li><strong>Never edit schema in the Supabase dashboard.</strong> A change made there exists in no migration and will be lost or will collide.</li>
+      <li>RLS on every table: default deny, then grant explicitly. All 200 have it enabled; 191 have explicit policies and 9 are deliberately RPC-only — those deny all direct access on purpose.</li>
+      <li><code>audit_log</code> is append-only, enforced by trigger.</li>
+    </ul>
+
+    <h4>What to look at hardest when they first run</h4>
+    <ul>
+      <li><strong>Security-definer projections.</strong> Most read paths are these, and they bypass RLS entirely. The privacy of a private class depends on predicates <em>inside</em> those functions, not on table policies.</li>
+      <li><strong>Re-declared functions.</strong> Several carry scoring weights and positional ordinals; they have been re-transcribed to add predicates. <code>npm run verify:redeclarations</code> proves each copy differs only by the predicate it claims.</li>
+      <li><strong>Money columns are integer paise.</strong> One overflow has already been found where <code>amount_paise * 10000</code> exceeded <code>int4</code>.</li>
+    </ul>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="analyst">
+    <h3>Data analyst</h3>
+    <p class="whoami">You want to know how the product is doing. Start by knowing what does not exist.</p>
+
+    <div class="gate" style="margin-top:0">
+      <h2>There is no analytics pipeline</h2>
+      <p>
+        PostHog is <strong>unwired</strong>. There is no warehouse, no event stream and no dashboard.
+        Product questions today are answered by querying Postgres directly — once Postgres exists.
+      </p>
+    </div>
+
+    <h4>What you do have</h4>
+    <ul>
+      <li><code>audit_log</code> — every privileged mutation, append-only, with actor, action, entity and a metadata blob recording both ends of a change.</li>
+      <li><code>notification_log</code> — what was sent, to whom, on which channel, and its unique constraint doubles as the idempotency key.</li>
+      <li>Operational tables — orders, seats, attendance, ratings, campaigns and their members.</li>
+    </ul>
+
+    <div class="trap">
+      <b>Analytics payloads are stripped of personal data by design.</b> There is a guard that drops
+      keys whose names suggest personal data, and it logs when it fires. Do not defeat it to get a
+      join key — use the opaque ids.
+    </div>
+
+    <h4>Two counting traps specific to this schema</h4>
+    <ul>
+      <li><strong><code>scheduled</code> and <code>confirmed</code> are one open-state pair.</strong> Treating only <code>scheduled</code> as live has been a real bug three times. A confirmed class has met its floor and is going ahead.</li>
+      <li><strong>A rating average is withheld below five ratings</strong> — in Postgres, not in the UI. A null average means "too few", not "unrated".</li>
+    </ul>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <article id="po">
+    <h3>Product owner</h3>
+    <p class="whoami">You decide what ships and in what order. Here is the honest board.</p>
+
+    <h4>Where the detail lives</h4>
+    <div class="scroller">
+      <table>
+        <thead><tr><th>Question</th><th>Document</th></tr></thead>
+        <tbody>
+          <tr><td>What is actually built, measured</td><td><code>docs/STATUS.md</code> — canonical</td></tr>
+          <tr><td>Why a decision was made</td><td><code>docs/architecture.md</code></td></tr>
+          <tr><td>Epics and sequencing</td><td><code>docs/backlog.md</code></td></tr>
+          <tr><td>Acceptance criteria</td><td><code>docs/acceptance-criteria/</code></td></tr>
+          <tr><td>Legal and regulatory limits</td><td><code>docs/compliance.md</code></td></tr>
+          <tr><td>A story is not done until</td><td>its row exists in <code>tests/REGRESSION.md</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4>Your main instrument</h4>
+    <p style="color:var(--ink-soft);margin:0 0 10px">
+      Flags and verticals live in Postgres and toggle at runtime — no deploy, per audience or per
+      user, at <code>/admin/flags</code>. Dormant verticals are <strong>absent from the payload</strong>,
+      not hidden: they cannot be selected even by crafting a request, and the database enforces the
+      same rule.
+    </p>
+
+    <h4>Built but switched off</h4>
+    <p style="color:var(--ink-soft);margin:0">
+      Payments, escrow, refunds, payouts and invoices are built and gated behind flags that default
+      off. They are not proven — see the gate at the top of this page.
+    </p>
+
+    <h4>Open items worth a decision</h4>
+    <ul>
+      <li><strong>Phone verification</strong> — mentor registration is impossible on a real database until it lands.</li>
+      <li><strong>Observability</strong> — no error tracking, no analytics. This gates carrying a pager.</li>
+      <li><strong>The demo dataset has no technology mentor</strong> — every seeded partner is an exam qualifier, so the career-advisory feature cannot be demonstrated at all. That is very likely why it went unnoticed that it was being offered by people who could not deliver it.</li>
+      <li><strong>Institutions cannot set visibility</strong> on a mentor's class attached to their cohort. Defensible, but a decision rather than a limit.</li>
+      <li><strong>No seat-invite for an outside student</strong> into a single group-only class — the only route today is adding them to the whole cohort.</li>
+    </ul>
+
+    <div class="ok">
+      <b>The moat, in one line:</b> learners can form the group first and recruit the mentor second.
+      Everything about invitations, pools and cohorts serves that inversion — it is the thing to
+      protect when trading scope.
+    </div>
+    <a class="backtop" href="#top">↑ back to top</a>
+  </article>
+
+  <footer>
+    <p>
+      Figures measured from the tree and checked by <code>npm run docs:verify</code>. Where this page
+      and a summary document disagree, the code was read and the code wins.
+      Incident procedures live in <code>docs/RUNBOOK.md</code>; personas and what each can reach in
+      <code>docs/PERSONAS.md</code>; environment setup in <code>docs/ENVIRONMENTS.md</code>.
+    </p>
+  </footer>
+</div>
+</body>
+</html>

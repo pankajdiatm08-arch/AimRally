@@ -1,0 +1,16 @@
+import { fail, failFromError, failValidation, ok } from "@/lib/api/response";
+import { adminReviewLearnerCredentialSchema } from "@/lib/api/validation";
+import { requireScope } from "@/lib/auth/guards";
+import { store } from "@/lib/db";
+
+export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
+  const guard = await requireScope("verification");
+  if (!guard.ok) return fail(guard.code, guard.message, guard.status);
+  const parsed = adminReviewLearnerCredentialSchema.safeParse(await request.json().catch(() => ({})));
+  if (!parsed.success) return failValidation(parsed.error);
+  const { id } = await context.params;
+  try {
+    await store().learnerCredentials.adminReview({ credentialId: id, ...parsed.data });
+    return ok({ reviewed: true });
+  } catch (error) { return failFromError(error); }
+}

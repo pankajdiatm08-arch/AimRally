@@ -1,0 +1,127 @@
+{
+  "about": "The owner's pasted acceptance suites, registered as permanent, re-runnable checks. Per suite, `run` lists the commands that execute its cases; every command writes one row per case to reports/owner-suites/<suite>*.json as {suite, id, title, check, statusOff, statusOn, result, note}, using the suite name and case id from tests/owner-cases/cases.json. `{base}` is replaced by the server URL. `npm run test:owner-cases -- <baseUrl>` runs them all and merges the rows with the catalogue; a case with no row is NOT EXECUTED and fails the run.",
+  "suites": {
+    "S1-recommendation-acceptance-60": {
+      "area": "recommendations",
+      "run": [
+        [
+          "scripts/run-owner-s1.mjs",
+          "{base}"
+        ]
+      ]
+    },
+    "S2-personalization-gate-30": {
+      "area": "recommendations",
+      "run": [
+        [
+          "scripts/probe-personalization-gate.mjs",
+          "{base}"
+        ]
+      ]
+    },
+    "S3-campaign-acquisition-138": {
+      "area": "campaign demand signals",
+      "run": [
+        [
+          "scripts/probe-owner-s3-s10-existing.mjs",
+          "{base}"
+        ],
+        [
+          "scripts/probe-promote-insights.mjs",
+          "{base}"
+        ],
+        [
+          "scripts/probe-campaign-demand-signals.mjs",
+          "{base}"
+        ],
+        [
+          "scripts/run-owner-s3-rec.mjs",
+          "{base}"
+        ],
+        [
+          "scripts/owner-cases-ai.mjs",
+          "{base}"
+        ]
+      ]
+    },
+    "S4-promote-channels-36": {
+      "area": "promote",
+      "run": [
+        [
+          "scripts/probe-promote-channels.mjs",
+          "{base}"
+        ],
+        [
+          "scripts/probe-promote-connections.mjs",
+          "{base}"
+        ]
+      ]
+    },
+    "S5-masked-calling-122": {
+      "area": "in-app calls",
+      "run": [
+        [
+          "scripts/probe-owner-calls.mjs",
+          "{base}"
+        ]
+      ]
+    },
+    "S6-search-discover-intelligence-regression-89": {
+      "area": "search",
+      "run": [
+        [
+          "scripts/probe-owner-search-suites.mjs",
+          "{base}",
+          "--suites",
+          "S6"
+        ]
+      ]
+    },
+    "S7-search-must-not-break-33": {
+      "area": "search",
+      "run": [
+        [
+          "scripts/probe-owner-search-suites.mjs",
+          "{base}",
+          "--suites",
+          "S7"
+        ]
+      ]
+    },
+    "S8-search-discover-existing-38": {
+      "area": "search",
+      "run": [
+        [
+          "scripts/probe-owner-search-suites.mjs",
+          "{base}",
+          "--suites",
+          "S8"
+        ]
+      ]
+    },
+    "S9-result-links-5": {
+      "area": "search",
+      "run": [
+        [
+          "scripts/probe-owner-search-suites.mjs",
+          "{base}",
+          "--suites",
+          "S9"
+        ]
+      ]
+    },
+    "S10-external-provenance-15": {
+      "area": "campaign demand signals",
+      "run": [
+        [
+          "scripts/probe-owner-s3-s10-existing.mjs",
+          "{base}"
+        ],
+        [
+          "scripts/probe-campaign-demand-signals.mjs",
+          "{base}"
+        ]
+      ]
+    }
+  }
+}

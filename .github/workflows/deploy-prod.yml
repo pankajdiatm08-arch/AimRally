@@ -1,0 +1,81 @@
+name: Deploy Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      confirm_release:
+        description: "Type DEPLOY_PRODUCTION to run the protected production release"
+        required: true
+        type: string
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    # A manual run must use main and spell out its intent. The protected
+    # production Environment still requires its configured reviewer approval.
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_dispatch' || inputs.confirm_release == 'DEPLOY_PRODUCTION')
+    runs-on: ubuntu-latest
+    # GitHub environment protection: require a manual approval here.
+    # Settings → Environments → production → required reviewers.
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+
+      - name: Release gate
+        run: npm run release:check
+
+      - name: Apply migrations to PRODUCTION
+        env:
+          # Production refuses to run unless every local migration checksum
+          # already matches QA. Both database URLs are therefore required.
+          SUPABASE_DB_URL_QA: ${{ secrets.SUPABASE_DB_URL_QA }}
+          SUPABASE_DB_URL_PROD: ${{ secrets.SUPABASE_DB_URL_PROD }}
+        run: npm run migrate -- --env prod --confirm
+
+      - name: Trigger Render deploy (production)
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_PROD }}"
+
+      # ⚠️  THE SAME FALSE-SUCCESS AS QA HAD, AND WORSE HERE.
+      #
+      #     This polled for '"status":"up"', which the PREVIOUS release
+      #     answers. The deploy hook returns 200 when Render accepts the
+      #     trigger, not when the build succeeds.
+      #
+      #     So the failure mode on this workflow was: migrations APPLIED TO
+      #     PRODUCTION, Render build fails, old code keeps serving, health
+      #     check passes on its first attempt, pipeline reports success —
+      #     leaving production running the previous release against a schema
+      #     that has already moved. Nobody is told, because every step is
+      #     green. That is the worst shape a deploy failure can take.
+      #
+      #     Matching the commit is what makes the failure visible. A null
+      #     release fails rather than passes: unable to confirm is not
+      #     confirmed.
+      - name: Confirm production is serving THIS commit
+        env:
+          PROD_BASE_URL: ${{ secrets.PROD_BASE_URL }}
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 60); do
+            body=$(curl -fsS "$PROD_BASE_URL/api/health" || true)
+            release=$(printf '%s' "$body" | sed -n 's/.*"release":"\([^"]*\)".*/\1/p')
+            if [ -n "$release" ] && [ "$release" = "$EXPECTED_SHA" ]; then
+              echo "Production is serving $release"
+              exit 0
+            fi
+            echo "attempt $i: serving '${release:-<none>}', want '$EXPECTED_SHA'"
+            sleep 10
+          done
+          echo "Production never came up on $EXPECTED_SHA." >&2
+          echo "Migrations HAVE been applied. The previous release is still serving them." >&2
+          exit 1

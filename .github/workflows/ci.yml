@@ -1,0 +1,134 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+
+jobs:
+  # ── Secret scanning ───────────────────────────────────────────────────────
+  #
+  # Its own job, running FIRST and independently, for one reason: a leaked
+  # credential is the only failure here that cannot be fixed by a later
+  # commit. Rotation is the only remedy, so the sooner it is known the better.
+  #
+  # `fetch-depth: 0` is required — gitleaks scans HISTORY, and the default
+  # shallow checkout gives it one commit. A secret committed on Tuesday and
+  # deleted on Wednesday is still in the repository and still has to be
+  # rotated; a shallow scan reports clean on exactly that case.
+  #
+  # Configuration and its reasoning live in `.gitleaks.toml`, including why
+  # `[extend] useDefault = true` is not optional.
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan for committed secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # ESLint is what stops the Supabase SDK leaking outside
+      # src/lib/db, src/lib/auth and src/lib/storage. Without it the
+      # portability seams are a convention rather than a rule.
+      - name: Lint (enforces portability seams)
+        run: npm run lint
+
+      # One `Feature:` per file, every scenario tagged, no scenario
+      # without a `Then`, no wrapped step lines. Six Feature blocks in one
+      # file once took the entire e2e suite down silently; three wrapped
+      # steps later made three files unparseable while every other rule
+      # reported clean. Both were found by a person, late.
+      - name: Gherkin lint
+        run: npm run lint:gherkin
+
+      - name: Validate migrations
+        run: npm run verify:migrations
+
+      # `verify:migrations` is STRUCTURAL: a function that applies cleanly and
+      # does less than the one it replaces is structurally perfect. Migration
+      # 175 was exactly that — it repaired a missing `payer_user_id` by
+      # rebuilding the body from 019 instead of the in-force 134, and silently
+      # deleted the configurable commission rule (platform fee became ZERO on
+      # every single-seat order), the frozen milestone quote, `order_chapters`
+      # and paid late joining. Applying it proved nothing; the mock still had
+      # 134's logic, so the unit suite passed too.
+      - name: No function silently lost behaviour
+        run: npm run verify:redefinitions
+
+      # docs/STATUS.md is the last hand-maintained list in the project and
+      # has drifted every round. Its coverage headline once read
+      # "31 built, 13 partial, 9 not started" while the table beneath it
+      # said 20 / 4 / 21 / 8 — and those numbers are what somebody plans a
+      # sprint from. Counts from the tree, fails on drift, and also catches
+      # the duplicated paragraph that survived a revision.
+      - name: Verify docs against the tree
+        run: npm run docs:verify
+
+      # J3, the half that does not need a browser. It found a confirmation
+      # modal a keyboard user could open and not close — on the screen that
+      # turns payments on and off.
+      #
+      # NOT an axe run: contrast, focus order and the computed accessibility
+      # tree need Playwright and a running app. That pass is registered as
+      # owed in tests/REGRESSION.md rather than implied by this passing.
+      - name: Accessibility scan (static)
+        run: npm run a11y:scan
+
+      # Includes the source-scanning guards: unmapped error codes, mock
+      # seed drift, missing mock query-builder methods, hardcoded tax
+      # values, and the cross-driver RPC contract.
+      - name: Unit and contract tests
+        run: npm run test:unit
+
+      # Dependency-free release contracts are governance gates, not review
+      # notes. They cover the V9-V16 behavior/source contracts, feature-flag
+      # truth and public discovery/SEO invariants.
+      - name: Release contracts
+        run: npm run verify:contracts
+
+      # No secrets in CI, so every seam correctly reports MOCK. Running it
+      # against `development` proves the script itself still works — which
+      # is the part that regresses.
+      - name: Preflight (development)
+        run: npm run preflight
+
+      - name: Build
+        run: npm run build
+
+  # Separate job so the number is legible at a glance rather than buried
+  # in the gate log. Never fails the build.
+  pending-backlog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Specified but not yet automated
+        run: npm run test:pending
+        continue-on-error: true
+
+# Real-database E2E intentionally does not run in base CI because this job has
+# no QA secrets and should never substitute mocks for RLS/trigger/constraint proof.
+# `.github/workflows/deploy-qa.yml` is the connected integration gate: it migrates
+# the QA database, deploys the QA application, waits for health, then runs the
+# Playwright+Cucumber E2E/RLS suite against that deployed environment.

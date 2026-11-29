@@ -1,0 +1,84 @@
+name: Deploy QA
+
+on:
+  push:
+    branches: [develop]
+
+concurrency:
+  group: deploy-qa
+  cancel-in-progress: false
+
+jobs:
+  migrate-and-deploy:
+    runs-on: ubuntu-latest
+    environment: qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+
+      - name: Release gate
+        run: npm run release:check
+
+      - name: Apply migrations to QA
+        env:
+          SUPABASE_DB_URL_QA: ${{ secrets.SUPABASE_DB_URL_QA }}
+        run: npm run migrate -- --env qa
+
+      - name: Trigger Render deploy (QA)
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_QA }}"
+
+  e2e:
+    needs: migrate-and-deploy
+    runs-on: ubuntu-latest
+    environment: qa
+    env:
+      E2E_BASE_URL: ${{ secrets.QA_BASE_URL }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL_QA }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY_QA }}
+      SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY_QA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+
+      # ⚠️  THIS MUST MATCH THE COMMIT, NOT MERELY FIND SOMETHING ALIVE.
+      #
+      #     It used to poll for '"status":"up"' — which the PREVIOUS release
+      #     answers. The deploy hook returns 200 when Render ACCEPTS the
+      #     trigger, not when the build succeeds, so a failed build left the
+      #     old version serving, this check passed on its first attempt, and
+      #     the E2E job below ran green against code that was never deployed.
+      #     Every tick in the run was green and nothing had shipped.
+      #
+      #     `/api/health` now reports `release`. Requiring it to equal this
+      #     workflow's SHA is what turns a liveness probe into a deploy gate.
+      #     A null release (host does not expose the commit) fails rather
+      #     than passes — unable to confirm is not the same as confirmed.
+      - name: Wait for THIS commit to be serving QA
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 60); do
+            body=$(curl -fsS "$E2E_BASE_URL/api/health" || true)
+            release=$(printf '%s' "$body" | sed -n 's/.*"release":"\([^"]*\)".*/\1/p')
+            if [ -n "$release" ] && [ "$release" = "$EXPECTED_SHA" ]; then
+              echo "QA is serving $release"
+              exit 0
+            fi
+            echo "attempt $i: serving '${release:-<none>}', want '$EXPECTED_SHA'"
+            sleep 10
+          done
+          echo "QA never came up on $EXPECTED_SHA. The build likely failed and the previous release is still serving." >&2
+          exit 1
+
+      - name: Real-Postgres E2E and forged-role security suite
+        run: npm run test:e2e:ci
+
+      - name: P1 smoke in a non-IST timezone
+        env:
+          TZ: Europe/London
+        run: npm run test:e2e:smoke

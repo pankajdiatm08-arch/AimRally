@@ -1,0 +1,24 @@
+{
+  "//": "Pages the UI review loop photographs at 390 and 1280. persona = a local demo persona (scripts/lib/session.mjs; null = signed out). Ids are real seed rows from mock-data/: sessions 11111111-…-0002 (paid BPSC class; Ravi holds paid order 33333333-…-0001), -0012 (Bank PO, unpaid for rahul); campaign 22222222-…-0001 (gathering, organised by Ravi); invite token demoinvitegathering0000000000001; mentor 00000000-…-0002 (Anita).",
+  "pages": [
+    { "id": "home", "persona": null, "path": "/", "purpose": "First impression for a stranger: what this is, why trust it, how to start." },
+    { "id": "discover", "persona": "learner", "path": "/discover", "purpose": "A signed-in learner's feed: find a class or a pool worth joining." },
+    { "id": "search-results", "persona": "learner", "path": "/search?q=bpsc", "purpose": "Search with results: scan, compare and pick a class." },
+    { "id": "class", "persona": "rahul", "path": "/sessions/11111111-1111-4111-8111-000000000002", "purpose": "A paid class page seen by a learner deciding whether to join: who teaches, when, what it costs, what happens if it falls through." },
+    { "id": "pool", "persona": "learner", "path": "/campaigns/22222222-2222-4222-8222-000000000001", "purpose": "A learning pool still gathering learners, seen by its organiser: progress to the floor, who has joined, what happens next." },
+    { "id": "invite", "persona": "rahul", "path": "/invite/demoinvitegathering0000000000001", "purpose": "A friend's invitation to a pool: who invited me, what I am joining, what it costs, how to accept." },
+    { "id": "checkout", "persona": "rahul", "path": "/sessions/11111111-1111-4111-8111-000000000012/checkout", "purpose": "Checkout for an unpaid class: the figures, the payment step, the refund promise." },
+    { "id": "paid-receipt", "persona": "learner", "path": "/sessions/11111111-1111-4111-8111-000000000002/checkout", "purpose": "The screen after paying: amount, date, reference, and reassurance that nothing more is due." },
+    { "id": "progress", "persona": "learner", "path": "/progress", "purpose": "A learner's progress across classes they joined." },
+    { "id": "notifications", "persona": "learner", "path": "/notifications", "purpose": "Notifications: what happened, and the one action each one asks for." },
+    { "id": "partner-profile", "persona": null, "path": "/mentors/00000000-0000-0000-0000-000000000002", "purpose": "A partner's public profile: is this person credible and verified, and what do they teach." },
+    { "id": "partner-dashboard", "persona": "dual", "path": "/mentor", "purpose": "A verified partner's home: what needs attention today." },
+    { "id": "partner-demand", "persona": "dual", "path": "/mentor/demand", "purpose": "Demand a partner can respond to: pools waiting for someone to teach them." },
+    { "id": "campaign-create", "persona": "learner", "path": "/campaigns/new", "purpose": "An organiser starting a pool: the form, the price per learner, the floor." },
+    { "id": "campaign-promote", "persona": "learner", "path": "/campaigns/22222222-2222-4222-8222-000000000001#promote", "purpose": "An organiser promoting their pool: where to share it and what to say (the promote slot appears when its flag is on)." },
+    { "id": "settings", "persona": "learner", "path": "/settings/notifications", "purpose": "Notification settings: what is optional, what is transactional and locked, and why." },
+    { "id": "admin-flags", "persona": "admin", "path": "/admin/flags", "purpose": "Internal staff console for release controls. Look only; nothing is toggled." },
+    { "id": "not-found", "persona": "learner", "path": "/sessions/00000000-0000-4000-8000-00000000dead", "purpose": "A 404 for a class that does not exist: does it help the person recover?" },
+    { "id": "empty-progress", "persona": "newbie", "path": "/progress", "purpose": "The empty state a brand-new account sees: does it explain and point to a first step?" }
+  ]
+}

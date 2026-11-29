@@ -1,0 +1,46 @@
+AimRally — run it locally
+=======================================
+
+Requires Node 22 or newer. Nothing else: no Docker, no database to
+install, no cloud account. Works on Windows, macOS and Linux.
+
+  1.  npm ci
+  2.  copy .env.example to .env.local
+  3.  npx tsx scripts/set-lower-env-login.ts <user> <password>
+  4.  npm run dev:pglite
+  5.  open http://localhost:3000
+
+That runs the app on real Postgres 18.3 in-process (WebAssembly), applies
+all 305 migration files (latest numbered migration 308) and loads the demo dataset.
+RLS, triggers and CHECK constraints are genuinely enforced.
+
+SIGNING IN — there are no persona passwords, and never were.
+
+  Create an account   /signup  — name, username, mobile. The 6-digit code
+                      is PRINTED IN THE TERMINAL running dev:pglite,
+                      because OTP is in dry run. No SMS is sent.
+
+  Existing person     /login/phone with +919000000001 (Ravi) or
+                      +919000000014 (Gita). Code in the terminal again.
+
+  Jump in as anyone   /demo/personas, using TEST_LOGIN_USERNAME from
+                      the .env.local you created above.
+
+NOTHING COSTS MONEY AND NOTHING LEAVES YOUR MACHINE. Payments, OTP,
+notifications and video are all in dry run. Paying a class opens a local
+sandbox sheet that asks for no card or UPI details of any kind.
+
+THE DATABASE IS IN MEMORY. Anything you create disappears on restart and
+reseeds from mock-data/*.csv. Edit the CSV to make it permanent.
+
+Docs worth opening:
+  GETTING-STARTED.md                    setup, in full
+  docs/LOWER-ENVIRONMENT-TESTING.md     QA: what to test and how
+  docs/RUNBOOK.md                       DevOps: incident playbooks
+  docs/AI_HANDOVER.md                   engineering handover
+  CLAUDE.md                             the non-negotiable rules
+  tests/REGRESSION.md                   every defect found, and why
+
+NOTE ON .env.local: INCLUDED at the owner's explicit request. This ZIP contains live credentials; keep it private, do not upload it to Git, and do not share it.
+NOTE ON LeadOps data: INCLUDED at the owner's explicit request. It contains real CRM/contact records; keep this ZIP private, do not upload it to Git, and do not share it.
+NOTE ON screenshots: included only when modified on or after 2026-11-25T18:30:00.000Z.

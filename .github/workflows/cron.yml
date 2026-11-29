@@ -1,0 +1,108 @@
+name: Scheduled sweeps (opt-in)
+
+# ═══════════════════════════════════════════════════════════════════════════
+#  OFF UNTIL YOU TURN IT ON. Every job is skipped unless the REPOSITORY
+#  VARIABLE `CRON_VIA_GITHUB` is the string `true`
+#  (Settings → Secrets and variables → Actions → Variables).
+#
+#  Why opt-in: the host may already be the scheduler (a Render or Railway
+#  cron service, Vercel Cron, a VPS crontab). Pushing this file must not
+#  start a second one behind its back. Double-firing would be SAFE — every
+#  sweep claims its work with `for update skip locked` and notifications are
+#  deduped by a unique constraint — but it is twice the requests and two
+#  places to look when something is late. Exactly one scheduler per
+#  environment. See docs/HOSTING_SWITCH.md.
+#
+#  Optional repository variables:
+#    CRON_GITHUB_TARGETS  which environments to tick: "qa", "production" or
+#                         "qa,production" (the default when unset)
+#    CRON_ROUTES          comma list passed to scripts/cron-tick.mjs; unset
+#                         means its default
+#                         (campaign-sweep,sales-runs,demand-signals-retention)
+#
+#  Repository SECRETS (not environment secrets — see the note below):
+#    CRON_QA_BASE_URL    CRON_QA_SECRET
+#    CRON_PROD_BASE_URL  CRON_PROD_SECRET
+#
+#  ⚠️  NOT `environment: production`, DELIBERATELY. That environment has
+#      required reviewers (deploy-prod.yml), so a job naming it would wait for
+#      a human every fifteen minutes and the sweep would never run. The
+#      prod cron secret therefore lives at repository scope. Its blast radius
+#      is small — it can only trigger sweeps that are idempotent and safe to
+#      run at any time — but it is readable by any workflow on any branch of
+#      this repository, so keep the repository's collaborator list tight.
+#
+#  ⚠️  GITHUB'S SCHEDULER IS BEST-EFFORT. Runs only from the default branch,
+#      can start late under load, and is occasionally skipped. That is fine
+#      here because the cron is cleanup, not correctness (migration 190):
+#      seat availability, refund eligibility and the like are decided by
+#      predicates at read time, and a late sweep only delays the tidy-up.
+# ═══════════════════════════════════════════════════════════════════════════
+
+on:
+  schedule:
+    # Every 15 minutes, UTC. The 1h class reminder is the tightest
+    # time-based message the sweep sends; 15 minutes keeps it near the hour.
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: "Comma-separated cron routes (blank = the script's default)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    name: Tick QA
+    if: vars.CRON_VIA_GITHUB == 'true' && contains(vars.CRON_GITHUB_TARGETS || 'qa,production', 'qa')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: cron-qa
+      cancel-in-progress: false
+    steps:
+      # Only the one dependency-free script. No `npm ci`: nothing to install.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/cron-tick.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: POST the cron routes (QA)
+        env:
+          CRON_BASE_URL: ${{ secrets.CRON_QA_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_QA_SECRET }}
+          CRON_ROUTES: ${{ inputs.routes || vars.CRON_ROUTES }}
+        run: node scripts/cron-tick.mjs
+
+  production:
+    name: Tick production
+    if: vars.CRON_VIA_GITHUB == 'true' && contains(vars.CRON_GITHUB_TARGETS || 'qa,production', 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: cron-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/cron-tick.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # Separate secrets per job, never a `cond && a || b` expression: that
+      # idiom falls through to the OTHER environment's value when one secret
+      # is unset, which would send the prod secret to the QA URL.
+      - name: POST the cron routes (production)
+        env:
+          CRON_BASE_URL: ${{ secrets.CRON_PROD_BASE_URL }}
+          CRON_SECRET: ${{ secrets.CRON_PROD_SECRET }}
+          CRON_ROUTES: ${{ inputs.routes || vars.CRON_ROUTES }}
+        run: node scripts/cron-tick.mjs
