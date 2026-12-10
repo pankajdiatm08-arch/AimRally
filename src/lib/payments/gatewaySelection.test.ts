@@ -116,7 +116,7 @@ describe("live selection — which adapter is asked for", () => {
     expect(requested).toEqual([]);
   });
 
-  it("cashfree → the placeholder, which refuses to create an order", async () => {
+  it("cashfree → refuses to create an order when credentials are missing", async () => {
     const { provider: p, requested } = await selectLive("cashfree");
     expect(requested).toEqual(["cashfree"]);
     expect(p.gateway).toBe("cashfree");
@@ -132,11 +132,10 @@ describe("live selection — which adapter is asked for", () => {
     });
   });
 
-  it("cashfree → a webhook is never valid, even one signed with the configured secret", async () => {
+  it("cashfree → rejects a webhook without its timestamp", async () => {
     /*
-     * The tempting placeholder is "verify against CASHFREE_SECRET_KEY and
-     * see". There is no implemented scheme to verify against, so a body
-     * signed every way we can think of must still be refused.
+     * Cashfree signatures require the timestamp header. A body without it
+     * must remain invalid even when the secret exists.
      */
     process.env.CASHFREE_SECRET_KEY = "cf-secret";
     const { provider: p } = await selectLive("cashfree");
@@ -187,7 +186,7 @@ describe("payments() — an unrecognised gateway fails closed", () => {
   });
 });
 
-describe("the Cashfree placeholder refuses every money method", () => {
+describe("the Cashfree provider refuses unsupported operations safely", () => {
   it("refund, payout and settlementReport all reject with the not-configured error", async () => {
     const { cashfreeProvider } = await import("./cashfree");
 

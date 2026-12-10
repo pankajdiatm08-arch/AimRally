@@ -134,12 +134,10 @@ describe("payments readiness tells an operator what is actually in force", () =>
     expect(r.gatewayImplemented).toBe(true);
   });
 
-  it("reports the Cashfree placeholder as NOT READY even with every credential present", async () => {
+  it("reports Cashfree as blocked when its mode is missing", async () => {
     /*
-     * The whole point of the placeholder. Keys can be pasted in an
-     * afternoon; an adapter cannot. Readiness must not mistake the first for
-     * the second, or an admin could switch on live payments over code that
-     * refuses every call.
+     * Credentials alone are not enough: the sandbox/production mode must be
+     * explicit so a deployment cannot guess where money should go.
      */
     process.env.PAYMENTS_DRY_RUN = "false";
     process.env.PAYMENTS_GATEWAY = "cashfree";
@@ -148,9 +146,9 @@ describe("payments readiness tells an operator what is actually in force", () =>
 
     const r = await readiness();
     expect(r.gateway).toBe("cashfree");
-    expect(r.gatewayImplemented).toBe(false);
+    expect(r.gatewayImplemented).toBe(true);
     expect(r.credentialsPresent).toBe(true);
-    expect(r.blockedBy).toMatch(/placeholder/);
+    expect(r.blockedBy).toMatch(/CASHFREE_ENV/);
 
     const { refusesCheckout } = await import("./readiness");
     expect(refusesCheckout(r)).toBe(true);
@@ -178,7 +176,6 @@ describe("payments readiness tells an operator what is actually in force", () =>
 
     const r = await readiness();
     expect(r.blockedBy).toMatch(/^PAYMENTS_DRY_RUN is set/);
-    expect(r.blockedBy).toMatch(/placeholder/);
 
     // QA must keep working with Cashfree selected: the mock moves the money.
     const { refusesCheckout } = await import("./readiness");

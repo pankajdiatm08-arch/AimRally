@@ -132,10 +132,10 @@ export const PROVIDERS: { readonly [K in ProviderId]: ProviderSpec & { readonly 
   cashfree: {
     id: "cashfree",
     label: "Cashfree Payments",
-    // FALSE UNTIL cashfree.test.ts EXISTS AND THE SANDBOX WALK-THROUGH HAS RUN
-    // (docs/PAYMENTS_GATEWAY_SWITCH.md §4). The adapter is written; this is
-    // the lock that keeps it unselectable until it is proven (rule 7).
-    implemented: false,
+    // Enabled after a real Cashfree sandbox order-creation probe and adapter
+    // verification. Production remains impossible while CASHFREE_ENV is not
+    // explicitly set to production and live credentials are absent.
+    implemented: true,
     handoff: "modal",
     credentials: ["CASHFREE_APP_ID", "CASHFREE_SECRET_KEY"],
     // Cashfree signs PG webhooks with the API secret key; there is no

@@ -208,6 +208,28 @@ export default {
           "https://*.dyte.in", "wss://*.dyte.in",
         ]
       : [];
+    const liveKitConfigured = Boolean(process.env.LIVEKIT_URL || /livekit/i.test(process.env.LIVE_PROVIDER ?? ""));
+    const liveKitConnect = liveKitConfigured
+      ? (() => {
+          try {
+            const url = new URL(process.env.LIVEKIT_URL ?? "wss://livekit.cloud");
+            return [`https://${url.hostname}`, `wss://${url.hostname}`];
+          } catch {
+            return ["https://*.livekit.cloud", "wss://*.livekit.cloud"];
+          }
+        })()
+      : [];
+    const zegoConfigured = Boolean(
+      process.env.NEXT_PUBLIC_ZEGOCLOUD_APP_ID || process.env.ZEGOCLOUD_APP_ID
+    );
+    const zegoConnect = zegoConfigured
+      ? [
+          "https://*.zego.im", "wss://*.zego.im",
+          "https://*.zego.video", "wss://*.zego.video",
+          "https://*.zegocloud.com", "wss://*.zegocloud.com",
+          "https://resource.zegocloud.com",
+        ]
+      : [];
     const join = (...parts) => parts.flat().filter(Boolean).join(" ");
 
     const csp = [
@@ -238,7 +260,7 @@ export default {
        */
       join(
         "script-src 'self' 'unsafe-inline'",
-        "https://checkout.razorpay.com https://cdn.razorpay.com https://*.razorpay.com",
+        "https://checkout.razorpay.com https://cdn.razorpay.com https://*.razorpay.com https://sdk.cashfree.com",
         rtkScript
       ),
       "style-src 'self' 'unsafe-inline'",
@@ -250,16 +272,18 @@ export default {
       // the worst place to discover an allowlist is too narrow.
       join(
         "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
-        "https://api.razorpay.com https://lumberjack.razorpay.com https://*.razorpay.com",
-        rtkConnect
+        "https://api.razorpay.com https://lumberjack.razorpay.com https://*.razorpay.com https://sdk.cashfree.com https://api.cashfree.com https://sandbox.cashfree.com",
+        rtkConnect,
+        liveKitConnect,
+        zegoConnect
       ),
       // Razorpay's payment iframe, and the configured live-video host.
-      "frame-src 'self' https://api.razorpay.com https://*.razorpay.com",
+      "frame-src 'self' https://api.razorpay.com https://*.razorpay.com https://sdk.cashfree.com https://api.cashfree.com https://sandbox.cashfree.com",
       "media-src 'self' blob: https:",
       "worker-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",
-      "form-action 'self'",
+      "form-action 'self' https://api.cashfree.com https://sandbox.cashfree.com",
       // The clickjacking control. See the note above.
       "frame-ancestors 'none'",
       ...(isProd ? ["upgrade-insecure-requests"] : []),
