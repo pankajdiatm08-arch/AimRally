@@ -278,7 +278,7 @@ export default async function Home() {
           <section className="card p-8 sm:p-12">
             {brand.slogan && <p className="eyebrow">{brand.slogan}</p>}
             <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">Form a small group around the outcome you need.</h1>
-            <p className="mt-4 max-w-2xl text-muted-foreground">Learn with a verified {runtimeTerms.partner}, or request private guidance from an {runtimeTerms.advisorLower}.</p>
+            <p className="mt-4 max-w-2xl text-muted-foreground">Meet a Learning Partner whose experience and shared evidence you can review, or book a published class.</p>
             <Link href="/discover" className="btn-primary mt-6 inline-flex">Explore learning</Link>
           </section>
         )}

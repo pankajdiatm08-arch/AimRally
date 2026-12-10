@@ -139,7 +139,7 @@ export default function LearningNetworkBanner({
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-primary-foreground/80 sm:text-lg">
             {outcomeFirst
               ? "Search for what you want to achieve. If nothing fits, start a learning pool and bring the right people together."
-              : <>Build a small learning group, join a live class, or speak personally with a verified {terms.advisorLower}. Your money is held safely until the class has been taught.</>}
+              : <>Meet a Learning Partner whose experience and shared evidence you can review, or book a published class.</>}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             {/* Marigold on indigo — the brief's one bold accent on the landing

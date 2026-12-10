@@ -53,7 +53,7 @@ export default async function TrustPage() {
      Gone: "holds the active role", "the ordinary withdrawal tier", "signed
      access", "ranking reasons" — our vocabulary, not theirs. */
   const proofs: TrustPromise[] = [
-    { icon: BadgeCheck, tone: TONE.proof, title: `What we have checked`, body: `Each ${terms.partnerLower}'s profile shows exactly what our team has checked, such as identity or results. A checked title is never quietly rewritten afterwards.` },
+    { icon: BadgeCheck, tone: TONE.proof, title: `See what a ${terms.partnerLower} shares`, body: `A profile can show the person's experience and shared evidence, so you can review the context before booking. Labels make clear what has been reviewed and what remains external.` },
     { icon: FileCheck2, tone: TONE.proof, title: "Certificates require attendance", body: "A certificate comes from recorded attendance, never just from enrolling or paying." },
   ];
   const protections: TrustPromise[] = [
