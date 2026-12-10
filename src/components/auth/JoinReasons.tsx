@@ -15,7 +15,7 @@ import { HandCoins, ShieldCheck, UsersRound } from "lucide-react";
 const REASONS = [
   // 306: true in every joining mode. Not every partner is checked any more
   // (owner, 27 Nov); what IS checked is shown on their profile.
-  { icon: ShieldCheck, title: "See what's been checked", body: "Each partner's profile shows exactly what our team has checked, such as identity or results." },
+  { icon: ShieldCheck, title: "Review experience and shared evidence", body: "Meet a Learning Partner whose experience and shared evidence you can review, or book a published class." },
   { icon: UsersRound, title: "Learn in a small group", body: "Join a class, or start a pool with people who want the same thing." },
   { icon: HandCoins, title: "Your money is protected", body: "If the class does not go ahead, you get a full refund. Your partner is paid after the class." },
 ] as const;
