@@ -35,7 +35,7 @@ export default async function LearnerHome({userId}:{userId:string}){
   *     class whose time has passed is past learning, whatever the column says.
   */
  const over=(s:SessionSummary)=>classState({scheduledAt:s.scheduledAt,durationMinutes:s.durationMinutes,status:s.status,seatsLeft:s.seatsLeft})==="completed";
- const now=Date.now();const live=sessions.filter(s=>s.status==="live"&&!over(s));const upcoming=sessions.filter(s=>(s.status==="scheduled"||s.status==="confirmed")&&new Date(s.scheduledAt).getTime()>=now).sort((a,b)=>a.scheduledAt.localeCompare(b.scheduledAt));const past=sessions.filter(s=>s.status==="completed"||(s.status==="live"&&over(s))).sort((a,b)=>b.scheduledAt.localeCompare(a.scheduledAt)).slice(0,8);
+ const now=Date.now();const live=sessions.filter(s=>s.status==="live"&&new Date(s.scheduledAt).getTime()<=now&&!over(s));const upcoming=sessions.filter(s=>(s.status==="scheduled"||s.status==="confirmed"||s.status==="live")&&new Date(s.scheduledAt).getTime()>now).sort((a,b)=>a.scheduledAt.localeCompare(b.scheduledAt));const past=sessions.filter(s=>s.status==="completed"||(s.status==="live"&&over(s))).sort((a,b)=>b.scheduledAt.localeCompare(a.scheduledAt)).slice(0,8);
  const strictOn=cfg.flags.enableSmartRecommendations===true&&cfg.flags.enableHyperPersonalRecommendations===true&&cfg.flags.enableStrictDomainRecommendations===true;
  const rec= strictOn?await learningRecommendations({query:null,vertical:null,language:null,page:1,limit:10}).catch(()=>({items:[],page:1,limit:10,total:0,pages:0})): {items:[] as LearningRecommendation[],page:1,limit:10,total:0,pages:0};
  const rankedTrack=await buildLiveTrack({userId,verticals:cfg.verticals,limit:14}).catch(()=>[]);

@@ -114,7 +114,9 @@ function stateOf(session: SessionSummary): CardState {
 
   // A room that is open. Only meaningful while the class is not terminal,
   // which the two branches above have now established.
-  if (session.status === "live") {
+  // A stale live status must not advertise a future class as joinable. The
+  // schedule is the authority for whether "now" has actually arrived.
+  if (session.status === "live" && Date.parse(session.scheduledAt) <= Date.now()) {
     return {
       key: "live",
       label: "Live now",
