@@ -198,6 +198,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     ...(advisoryEnabled ? [{ href: "/advisory", label: "Advisory" }] : []),
     ...(offlineConsultingEnabled ? [{ href: "/offline-consulting", label: "Offline consulting" }] : []),
     ...(assessmentsEnabled ? [{ href: identity.activeRole === "mentor" ? "/mentor/assessments" : "/assessments", label: identity.activeRole === "mentor" ? "Assessment studio" : "Tests and results" }] : []),
+    ...(identity.activeRole === "mentor" ? [{ href: "/mentor", label: "Partner home" }] : []),
     ...(partnerLocalEnabled && identity.activeRole === "mentor" ? [{ href: "/mentor/local-opportunities", label: "Local demand radar" }] : []),
     ...(vocationalEnabled ? [{ href: "/vocational", label: "Practical skills" }] : []),
     ...(trustEnabled ? [{ href: "/trust", label: "Trust centre" }] : []),
@@ -323,9 +324,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           {/* Solid `urgent`, not a /10 tint — so `text-amber-950` here was
               the same 3.12:1 failure as the profile banner further down. */}
           {!IS_PRODUCTION && (
-            <div className="bg-urgent/100 px-4 py-1 text-center text-xs font-medium text-urgent-foreground print:hidden">
-              {env.toUpperCase()} ENVIRONMENT — not production data
-            </div>
+            // <div className="bg-urgent/100 px-4 py-1 text-center text-xs font-medium text-urgent-foreground print:hidden">
+            //   {env.toUpperCase()} ENVIRONMENT — not production data
+            // </div>
           )}
 
           {!DB_CONFIGURED && (
@@ -490,6 +491,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/search" className="rounded-lg px-2 py-1.5 font-semibold hover:bg-muted hover:text-primary">Search</Link>
                 {advisoryEnabled && <Link href="/advisory" className="rounded-lg px-2 py-1.5 font-semibold hover:bg-muted hover:text-primary">Advisory</Link>}
                 {identity && <Link href="/progress" className="rounded-lg px-2 py-1.5 font-semibold hover:bg-muted hover:text-primary">Your learning</Link>}
+                {identity?.activeRole === "mentor" && <Link href="/mentor" className="btn-ghost px-2 py-1.5">Partner home</Link>}
                 <DesktopExploreMenu links={exploreLinks} />
                 {identity ? (
                   <>
