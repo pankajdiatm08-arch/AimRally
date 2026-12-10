@@ -11,7 +11,6 @@ import { adminManagedTaxonomyEnabled } from "@/lib/admin/learningCatalog";
 import { IDLE_DEFAULTS, idleEnforceable } from "@/lib/auth/idle";
 import { needsProfileSetup, PROFILE_SETUP_PATH } from "@/lib/auth/profileSetup";
 import { getConfig } from "@/lib/config/flags";
-import { APP_ENV, IS_PRODUCTION } from "@/lib/config/env";
 import { IdentityProvider } from "@/contexts/IdentityContext";
 import { toClientUser } from "@/contexts/clientIdentity";
 import NotificationBell from "@/components/notifications/NotificationBell";
@@ -244,11 +243,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     canSwitch: identity?.canSwitch ?? false,
   };
 
-  // APP_ENV, not the raw variable. Comparing to the literal "production"
-  // means spelling it `prod` shows a "not production data" banner ON
-  // production — the same drift already fixed in four other files.
-  const env = APP_ENV;
-
   /**
    * Runtime brand and theme (177). Empty overrides resolve to the compiled
    * defaults, which is the normal case and costs nothing — `config` is already
@@ -321,14 +315,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <TerminologyProvider value={terms}>
         <BrandingProvider value={activeBrand}>
         <IdentityProvider initial={initial}>
-          {/* Solid `urgent`, not a /10 tint — so `text-amber-950` here was
-              the same 3.12:1 failure as the profile banner further down. */}
-          {!IS_PRODUCTION && (
-            // <div className="bg-urgent/100 px-4 py-1 text-center text-xs font-medium text-urgent-foreground print:hidden">
-            //   {env.toUpperCase()} ENVIRONMENT — not production data
-            // </div>
-          )}
-
+          {/*
+          <div className="bg-urgent/100 px-4 py-1 text-center text-xs font-medium text-urgent-foreground print:hidden">
+            {env.toUpperCase()} ENVIRONMENT — not production data
+          </div>
+          */}
           {!DB_CONFIGURED && (
             <div className="bg-destructive px-4 py-2 text-center text-sm font-semibold text-destructive-foreground print:hidden">
               Database not configured. Copy <code>.env.example</code> to{" "}
