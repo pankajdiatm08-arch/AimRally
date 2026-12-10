@@ -413,7 +413,7 @@ export default async function Home() {
           <span className="grid h-11 w-11 place-items-center rounded-xl bg-success text-success-foreground" aria-hidden>
             <BadgeCheck className="h-5 w-5" />
           </span>
-          <h3 className="mt-3 font-semibold">Every {runtimeTerms.partner} is verified</h3>
+          <h3 className="mt-3 font-semibold">Evidence is reviewed before teaching</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             {/*
               Was: "written once and never quietly changed". "Written once"
@@ -422,8 +422,8 @@ export default async function Home() {
               not wondering whether we secretly edit credentials until we
               raised it. State the guarantee, drop the mechanism.
             */}
-            {runtimeTerms.partners} submit evidence — a result, a role, a credential — and it is
-            reviewed before they teach anyone. A verified title is permanent.
+            {runtimeTerms.partners} share evidence — a result, a role, or a credential — that is
+            reviewed before they teach. Profiles show what was checked, so learners can decide with context.
           </p>
         </div>
         <div className="card border-l-4 border-l-primary bg-card p-5">

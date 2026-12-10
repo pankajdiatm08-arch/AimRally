@@ -42,6 +42,10 @@ describe("classState", () => {
     expect(classState({ ...base, scheduledAt: at(-0.5), seatsLeft: 0 }, now)).toBe("in_progress");
   });
 
+  it("does not treat a stale live status as started before the scheduled time", () => {
+    expect(classState({ ...base, status: "live", scheduledAt: at(1) }, now)).toBe("open");
+  });
+
   it("is completed once every part has run, whatever `status` says", () => {
     // The defect 186 exists for: a finished class still marked `scheduled`.
     expect(classState({ ...base, scheduledAt: at(-72) }, now)).toBe("completed");

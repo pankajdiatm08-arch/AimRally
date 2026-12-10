@@ -102,7 +102,11 @@ export function liveRoomExpiresAt(scheduledAt: string, durationMinutes: number):
  * unclosed on a completed or cancelled class advertises nothing.
  */
 export function isRunningLive(input: ClassStateInput & { roomOpen: boolean }, now: Date = new Date()): boolean {
-  return input.roomOpen && input.status === "live" && now.getTime() <= endsAt(input) + LIVE_OVERRUN_GRACE_MS;
+  const nowMs = now.getTime();
+  return input.roomOpen
+    && input.status === "live"
+    && Date.parse(input.scheduledAt) <= nowMs
+    && nowMs <= endsAt(input) + LIVE_OVERRUN_GRACE_MS;
 }
 
 export function classState(input: ClassStateInput, now: Date = new Date()): ClassState {
@@ -122,7 +126,7 @@ export function classState(input: ClassStateInput, now: Date = new Date()): Clas
    * it is still in progress — not declared finished by the clock while its
    * room is open — within LIVE_OVERRUN_GRACE_MS (final review F-03).
    */
-  if (input.status === "live" && t <= endsAt(input) + LIVE_OVERRUN_GRACE_MS) return "in_progress";
+  if (input.status === "live" && Date.parse(input.scheduledAt) <= t && t <= endsAt(input) + LIVE_OVERRUN_GRACE_MS) return "in_progress";
   if (endsAt(input) <= t) return "completed";
 
   const started = Date.parse(input.scheduledAt) <= t;
