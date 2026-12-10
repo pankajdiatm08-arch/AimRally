@@ -78,8 +78,8 @@ export const brand = {
   /** Short app/PWA name. */
   shortName,
 
-  /** Compact mark for logo tiles; override for a designed logo later. */
-  mark: env("NEXT_PUBLIC_BRAND_MARK", brandInitials(name)),
+  /** Compact mark for logo tiles; the full wordmark remains beside it. */
+  mark: env("NEXT_PUBLIC_BRAND_MARK", name === "AimRally" ? "A" : brandInitials(name)),
 
   /** Optional local-language rendering. */
   nameHi: env("NEXT_PUBLIC_BRAND_NAME_HI", ""),
@@ -107,7 +107,9 @@ export const brand = {
    *     explicitly before a production deploy, so this default only ever
    *     serves development — which is exactly why it went unnoticed.
    */
-  supportEmail: env("NEXT_PUBLIC_SUPPORT_EMAIL", "help@aimrally.in"),
+  // Keep support routing private. Public contact goes through /support; an
+  // email is shown only when an admin explicitly configures one.
+  supportEmail: env("NEXT_PUBLIC_SUPPORT_EMAIL", ""),
 
   /**
    * Consumer-protection disclaimer. Keep the promise generic so rebranding

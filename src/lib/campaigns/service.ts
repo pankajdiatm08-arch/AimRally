@@ -295,6 +295,46 @@ export async function acceptInvite(input: { token: string }): Promise<CampaignSu
   return opened;
 }
 
+/** Join directly from the shared public pool URL. */
+export async function joinCampaign(input: { campaignId: string; userId: string }): Promise<CampaignSummary> {
+  if (!(await isEnabled("enableConsumerPooling"))) {
+    throw new DataError("FEATURE_DISABLED");
+  }
+
+  const data = store();
+  const campaign = await data.campaigns.get(input.campaignId);
+  if (!campaign) throw new DataError("NOT_FOUND", "no such campaign");
+  if (campaign.status !== "gathering_learners" && campaign.status !== "open_to_mentors") {
+    throw new DataError("CAMPAIGN_CLOSED");
+  }
+
+  await data.campaigns.addMember({
+    campaignId: input.campaignId,
+    userId: input.userId,
+    invitedBy: null,
+    inviteDepth: 0,
+    joinedAt: new Date().toISOString(),
+  });
+
+  const summary = await data.campaigns.summary(input.campaignId);
+  if (!summary) throw new DataError("NOT_FOUND", "no such campaign");
+
+  const opened = await openToMentorsIfViable(summary);
+  if (opened.status === "open_to_mentors" && summary.status === "gathering_learners") {
+    await announce(
+      await data.campaigns.memberIds(summary.id),
+      "pool_reached_floor",
+      summary.id,
+      {
+        campaignTitle: summary.title,
+        learnerCount: summary.learnerCount,
+        pooledPaise: summary.pooledPaise,
+      }
+    );
+  }
+  return opened;
+}
+
 export async function declineInvite(token: string): Promise<void> {
   const data = store();
   const invite = await data.campaigns.inviteByToken(token);

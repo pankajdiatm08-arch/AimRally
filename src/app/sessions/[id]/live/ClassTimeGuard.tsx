@@ -20,6 +20,7 @@ function clock(ms: number): string {
  */
 export default function ClassTimeGuard({
   openedAt,
+  scheduledEndAt = null,
   timeLimitMinutes,
   visibleToThisViewer,
   currentPart: renderedPart = 1,
@@ -36,6 +37,8 @@ export default function ClassTimeGuard({
   nextPart?: number | null;
   nextPartAt?: string | null;
   openedAt: string;
+  /** Exact scheduled end plus five-minute grace; native providers receive it too. */
+  scheduledEndAt?: string | null;
   /** The earliest provider or lesson-plan cutoff chosen during setup. */
   timeLimitMinutes: number;
   /** Lead mentor or originating pool creator, if they are in this workspace. */
@@ -53,7 +56,10 @@ export default function ClassTimeGuard({
   const validStart = Number.isFinite(start);
   const nextAt = nextPartAt ? Date.parse(nextPartAt) : NaN;
   const currentPart = nextPart !== null && Number.isFinite(nextAt) && now >= nextAt ? nextPart : renderedPart;
-  const plannedMs = Math.max(1, timeLimitMinutes) * 60_000;
+  const scheduledEndMs = scheduledEndAt ? Date.parse(scheduledEndAt) : NaN;
+  const plannedMs = Number.isFinite(scheduledEndMs)
+    ? Math.max(1, scheduledEndMs - start)
+    : Math.max(1, timeLimitMinutes) * 60_000;
   const partStart = validStart
     ? continuationPartStartedAtMs(start, timeLimitMinutes, currentPart) ?? start
     : start;

@@ -12,7 +12,7 @@ import {
   FIELD_COOKIE, FIELD_SEEN_COOKIE, fieldOptions, filterByField, mixByField, popularOutcomesFor, resolveFieldPreference,
 } from "@/lib/landing/fieldChoice";
 import { getRuntimeTerms } from "@/lib/config/runtime-terminology";
-import LearningNetworkBanner, { FormingPoolPreview, LandingPoints } from "@/components/landing/LearningNetworkBanner";
+import LearningNetworkBanner, { FormingPoolPreview } from "@/components/landing/LearningNetworkBanner";
 import { DB_CONFIGURED, store } from "@/lib/db";
 import { getIdentity } from "@/lib/auth/guards";
 import { learningRecommendations } from "@/lib/recommendations/service";
@@ -21,7 +21,6 @@ import LiveTrackShelf from "@/components/discovery/LiveTrackShelf";
 import { buildLiveTrack } from "@/lib/discovery/liveTrack";
 import { cardPartsFor } from "@/lib/sessions/cardPartsFor";
 import type { CardParts } from "@/lib/sessions/cardParts";
-import { INSTRUCTION_LABEL, INSTRUCTION_LANGUAGES } from "@/config/instruction";
 import { brand } from "@/config/brand";
 import { sharedPaymentPromise } from "@/lib/legal/businessModelCopy";
 import { searchTopicForCategory } from "@/lib/discovery/searchExample";
@@ -33,7 +32,6 @@ export const dynamic = "force-dynamic";
 
 // The shared list (`@/config/instruction`) — this page's own copy had already
 // drifted from search's and the assessment builder's.
-const LANGUAGES = INSTRUCTION_LANGUAGES;
 
 
 /**
@@ -345,9 +343,21 @@ export default async function Home() {
       )}
       </div>
       {upcomingSection}
-      {/* On a phone, real inventory comes before the banner's explanatory
-          points. The same points remain available immediately afterwards. */}
-      {bannerEnabled && !fieldChoiceOn && <LandingPoints />}
+      {liveTrack.length > 0 && (
+        <LiveTrackShelf
+          items={liveTrack.map((i) => ({ ...i, parts: parts.get(i.id) ?? null }))}
+          signedIn={Boolean(identity)}
+          subtitle={fieldPref ? `${fieldPref.classesLabel} starting soonest. Change your field above to see others.` : undefined}
+        />
+      )}
+      {liveTrack.length === 0 && (
+        <section className="surface-section">
+          <p className="eyebrow">Live Track</p>
+          <h2 className="mt-1 text-xl font-bold">What is approaching next</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Nothing is scheduled yet. Search the network to find a class or learning pool.</p>
+          <Link href="/search" className="btn-ghost btn-sm mt-4 inline-flex">Search the network</Link>
+        </section>
+      )}
 
       {/* ── How it works ──────────────────────────────────────────────── */}
       <section>
@@ -355,7 +365,7 @@ export default async function Home() {
         <div className="mt-4 grid gap-4 sm:grid-cols-4">
           {[
             { step: "1", title: "Pool", body: "Join people who want the same thing, or invite your own group, and share the cost." },
-            { step: "2", title: "Get matched", body: `A verified ${runtimeTerms.partner} takes on the pool, or you book a published class.` },
+            { step: "2", title: "Find your fit", body: `Meet a ${runtimeTerms.partner} whose experience and shared evidence you can review, or book a published class.` },
             // Leads with what protects the learner. "Never by us" made them
             // ask who we are at the moment they are deciding to trust us.
             // 284: true under BOTH business models — it names no custodian.
@@ -578,21 +588,6 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ── Languages ─────────────────────────────────────────────────── */}
-      <section>
-        {/* "Available in" said nothing about what it was a list OF — it read
-            as availability (regions? times?) until you looked at the chips.
-            Naming the concept is the whole fix. */}
-        <p className="eyebrow">{INSTRUCTION_LABEL}</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {LANGUAGES.map((l) => (
-            <span key={l.code} className="rounded-full border border-border bg-card px-3 py-1 text-sm">
-              {l.label}
-            </span>
-          ))}
-        </div>
-      </section>
-
       {quickMatchEnabled && identity?.activeRole === "learner" && (
         <section className="surface-section">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -609,42 +604,6 @@ export default async function Home() {
       )}
 
       {/* ── Live Track: actual upcoming inventory, not decorative nouns ── */}
-      {liveTrack.length > 0 ? (
-        <LiveTrackShelf
-          items={liveTrack.map((i) => ({ ...i, parts: parts.get(i.id) ?? null }))}
-          signedIn={Boolean(identity)}
-          subtitle={fieldPref ? `${fieldPref.classesLabel} starting soonest. Change your field above to see others.` : undefined}
-        />
-      ) : fieldPref ? (
-        /* A chosen field with nothing approaching: say so, and stay in the
-           field — listing every other track here was the leak the field
-           choice exists to prevent (owner, 9 Oct). */
-        <section className="surface-section">
-          <p className="eyebrow">Live Track</p>
-          <h2 className="mt-1 text-xl font-bold">Nothing approaching in {fieldPref.label} yet</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Search it directly, or change your field above to see others.
-          </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {verticals
-              .filter((v) => fieldPref.trackKey ? v.key === fieldPref.trackKey : v.category === fieldPref.category && v.key !== "general")
-              .map((v) => (
-                <Link key={v.key} href={`/search?vertical=${encodeURIComponent(v.key)}`} className="btn-ghost btn-sm">Search {v.label}</Link>
-              ))}
-          </div>
-        </section>
-      ) : (
-        <section className="surface-section">
-          <p className="eyebrow">Live Track</p>
-          <h2 className="mt-1 text-xl font-bold">Browse a learning domain</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Nothing is coming up yet. Search a track instead.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {verticals.map((v) => (
-              <Link key={v.key} href={`/search?vertical=${encodeURIComponent(v.key)}`} className="btn-ghost btn-sm">{v.label}</Link>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

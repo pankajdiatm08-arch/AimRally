@@ -96,7 +96,7 @@ export default async function NewSessionPage() {
         .catch(() => new Set<string>());
   const publishableVerticals = config.verticals
     .filter((v) =>
-      verifiedKeys === null || verifiedKeys.has(v.key) || v.key === "general"
+      v.key === "general" || verifiedKeys === null || verifiedKeys.has(v.key)
       || (proofRequiredKeys !== null && !proofRequiredKeys.has(v.key)))
     .map((v) => ({ key: v.key, label: v.label }));
   const defaultVertical =

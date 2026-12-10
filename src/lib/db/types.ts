@@ -1585,6 +1585,17 @@ export type ChapterRequest = {
   chapterIds: string[];
 };
 
+export type LiveProviderUsageReservation = {
+  reserved: boolean;
+  provider: "cloudflare_realtimekit" | "daily" | "hundred_ms" | "livekit" | "zego";
+  periodKey: string;
+  reservedMinutes: number;
+  usedMinutes: number;
+  remainingMinutes: number;
+  actualMinutes: number;
+  reason?: string;
+};
+
 export type LiveRoom = {
   sessionId: string;
   provider: string;

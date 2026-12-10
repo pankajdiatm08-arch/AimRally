@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { createHmac } from "node:crypto";
 import { signTicket, verifyTicket, TICKET_TTL_SECONDS } from "./provider";
 import { joinLiveRoom } from "./index";
 
@@ -106,21 +107,113 @@ describe("provider security facts", () => {
     });
   });
 
-  it("does not infer expiry for a reusable 100ms role code", async () => {
-    vi.stubEnv("HUNDRED_MS_ACCESS_KEY", "access");
-    vi.stubEnv("HUNDRED_MS_APP_SECRET", "secret");
+  it("mints a Daily meeting token for the room and scheduled expiry", async () => {
+    vi.stubEnv("DAILY_API_KEY", "daily-secret");
+    vi.stubEnv("DAILY_DOMAIN", "mentorpool");
     vi.stubGlobal("fetch", vi.fn(async () => new Response(
-      JSON.stringify({ data: [{ code: "role-code" }] }),
+      JSON.stringify({ token: "daily-token" }),
       { status: 200, headers: { "Content-Type": "application/json" } }
     )));
 
-    const ticket = await joinLiveRoom("hundred_ms", {
-      sessionId: SESSION, roomRef: "room-123", userId: USER, displayName: "Ravi", role: "guest",
+    const expiresAt = new Date(Date.now() + 65 * 60_000).toISOString();
+    const ticket = await joinLiveRoom("daily", {
+      sessionId: SESSION,
+      roomRef: "mp-room",
+      userId: USER,
+      displayName: "Ravi",
+      role: "guest",
+      expiresAt,
     });
+
+    expect(ticket.url).toBe("https://mentorpool.daily.co/mp-room?t=daily-token");
+    expect(ticket.security).toMatchObject({
+      identityBound: false,
+      providerEnforcedExpiry: true,
+      bearerLink: true,
+    });
+  });
+
+  it("mints a LiveKit JWT restricted to the session room and scheduled expiry", async () => {
+    vi.stubEnv("LIVEKIT_URL", "wss://example.livekit.cloud");
+    vi.stubEnv("LIVEKIT_API_KEY", "test-key");
+    vi.stubEnv("LIVEKIT_API_SECRET", "test-secret");
+    const expiresAt = new Date(Date.now() + 55 * 60_000).toISOString();
+    const ticket = await joinLiveRoom("livekit", {
+      sessionId: SESSION,
+      roomRef: "mp-room",
+      userId: USER,
+      displayName: "Ravi",
+      role: "guest",
+      expiresAt,
+      screenShareEnabled: false,
+    });
+    const jwt = decodeURIComponent(ticket.url.split("#token=")[1]!);
+    const claims = JSON.parse(Buffer.from(jwt.split(".")[1]!, "base64url").toString("utf8")) as Record<string, unknown>;
+    expect(claims.sub).not.toBe(USER);
+    expect(claims.exp).toBe(Math.floor(Date.parse(expiresAt) / 1000));
+    expect(claims.video).toMatchObject({ room: "mp-room", roomJoin: true, roomCreate: false });
+    expect(claims.video).not.toHaveProperty("canPublish");
+    expect(ticket.security).toMatchObject({
+      identityBound: false,
+      providerEnforcedExpiry: true,
+      bearerLink: true,
+    });
+  });
+
+  it("mints a ZEGOCLOUD Token04 signed on the server and bound to room/person", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ZEGOCLOUD_APP_ID", "12345");
+    vi.stubEnv("ZEGO_SERVER_SECRET", "test-zego-secret");
+    const expiresAt = new Date(Date.now() + 55 * 60_000).toISOString();
+    const ticket = await joinLiveRoom("zego", {
+      sessionId: SESSION,
+      roomRef: "mp-room",
+      userId: USER,
+      displayName: "Ravi",
+      role: "guest",
+      expiresAt,
+    });
+    const kitToken = decodeURIComponent(ticket.url.split("#token=")[1]!);
+    const [token04, context] = kitToken.split("#");
+    expect(token04).toMatch(/^04/);
+    const [encodedPayload, signature] = token04!.slice(2).split(".");
+    const payload = Buffer.from(encodedPayload!, "base64").toString("utf8");
+    const claims = JSON.parse(payload) as Record<string, unknown>;
+    expect(claims).toMatchObject({ app_id: 12345, expire: Math.floor(Date.parse(expiresAt) / 1000) });
+    expect(claims.user_id).not.toBe(USER);
+    expect(createHmac("sha256", "test-zego-secret").update(payload).digest("hex")).toBe(signature);
+    expect(JSON.parse(Buffer.from(context!, "base64").toString("utf8"))).toMatchObject({ roomID: "mp-room", appID: 12345 });
+    expect(ticket.security).toMatchObject({ providerEnforcedExpiry: true, bearerLink: true });
+  });
+
+  it("mints a 100ms app token bound to room, person, role and scheduled expiry", async () => {
+    vi.stubEnv("HUNDRED_MS_ACCESS_KEY", "access");
+    vi.stubEnv("HUNDRED_MS_APP_SECRET", "secret");
+    const expiresAt = new Date(Date.now() + 65 * 60_000).toISOString();
+
+    const ticket = await joinLiveRoom("hundred_ms", {
+      sessionId: SESSION,
+      roomRef: "room-123",
+      userId: USER,
+      displayName: "Ravi",
+      role: "guest",
+      expiresAt,
+    });
+
+    expect(ticket.url).toContain(".100ms.live/meeting/");
+    const token = ticket.url.split("/").at(-1)!;
+    const payload = JSON.parse(Buffer.from(token.split(".")[1]!, "base64url").toString("utf8")) as Record<string, unknown>;
+    expect(payload).toMatchObject({
+      access_key: "access",
+      room_id: "room-123",
+      role: "guest",
+      type: "app",
+      exp: Math.floor(Date.parse(expiresAt) / 1000),
+    });
+    expect(payload.user_id).toBeTypeOf("string");
     expect(ticket.security).toEqual({
       identityBound: false,
-      providerEnforcedExpiry: false,
-      expiresInSeconds: null,
+      providerEnforcedExpiry: true,
+      expiresInSeconds: Math.floor(Date.parse(expiresAt) / 1000) - Math.floor(Date.now() / 1000),
       bearerLink: true,
     });
   });

@@ -2,9 +2,10 @@ import { ok, fail, failFromError, failDisabled } from "@/lib/api/response";
 import { getIdentity } from "@/lib/auth/guards";
 import { isEnabled } from "@/lib/config/flags";
 import { store } from "@/lib/db";
-import { discardLiveRoom, live, openLiveRoom } from "@/lib/live";
+import { closeLiveRoom, discardLiveRoom, live, openLiveRoom } from "@/lib/live";
 import { mintLiveJoin, resolveLiveFlags } from "@/lib/live/access";
 import { claimCurrentLiveDevice, persistLiveDeviceCookie } from "@/lib/live/deviceGate";
+import { liveRoomExpiresAt } from "@/lib/sessions/classState";
 
 export const dynamic = "force-dynamic";
 
@@ -100,6 +101,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
       displayName: profile?.fullName ?? "Participant",
       isMentor,
       experienceType: session.experienceType,
+      scheduledEndAt: liveRoomExpiresAt(session.scheduledAt, session.durationMinutes),
       cookieHeader: req.headers.get("cookie"),
     });
 
@@ -160,6 +162,14 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
 
     if (!liveSessionsEnabled) return failDisabled();
 
+    if (session.pricePaise === 0 && !external?.configured) {
+      return fail(
+        "FREE_CLASS_EXTERNAL_REQUIRED",
+        "Add your Google Meet or Zoom link before opening this free class.",
+        409,
+      );
+    }
+
     const reservation = await data.liveDelivery.reserveOpenRoom(id);
     if (reservation.state === "existing") return ok({ open: true, provider: reservation.provider });
     if (reservation.state === "opening") return ok({ open: false, opening: true }, 202);
@@ -168,7 +178,23 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
     let createdRoom: { driver: string; roomRef: string } | null = null;
     try {
       createdRoom = await openLiveRoom(id, session.title, {
+        liveKitEnabled: flags.liveKitEnabled,
+        zegoEnabled: flags.zegoEnabled,
         realtimeKitEnabled: flags.realtimeKitEnabled,
+        dailyEnabled: flags.dailyEnabled,
+        hundredMsEnabled: flags.hundredMsEnabled,
+        paidClass: session.pricePaise > 0,
+        maxParticipants: session.capacity,
+        scheduledEndAt: liveRoomExpiresAt(session.scheduledAt, session.durationMinutes),
+        reserveCapacity: session.pricePaise > 0
+          ? async (provider) => {
+              const sb = await data.liveDelivery.reserveProviderCapacity(id, provider);
+              return sb.reserved;
+            }
+          : undefined,
+        releaseCapacity: session.pricePaise > 0
+          ? (provider) => data.liveDelivery.releaseProviderCapacity(id, provider)
+          : undefined,
         providerFallbackEnabled: flags.providerFallbackEnabled,
         liveVideoEnabled: flags.liveVideoEnabled,
         liveAudioEnabled: flags.liveAudioEnabled,
@@ -190,9 +216,24 @@ export async function POST(_req: Request, { params }: { params: Promise<{ id: st
           await discardLiveRoom(createdRoom.driver, createdRoom.roomRef).catch((cleanupError) => {
             console.error(`[live] provider-room compensation failed for ${id}`, cleanupError);
           });
+          if (["livekit", "zego", "cloudflare_realtimekit", "daily", "hundred_ms"].includes(createdRoom.driver)) {
+            await data.liveDelivery.releaseProviderCapacity(
+              id,
+              createdRoom.driver as "livekit" | "zego" | "cloudflare_realtimekit" | "daily" | "hundred_ms",
+            ).catch((releaseError) => {
+              console.error(`[live] provider-capacity release failed for ${id}`, releaseError);
+            });
+          }
         }
       }
       await data.liveDelivery.releaseOpenRoom(id, reservation.token).catch(() => undefined);
+      if (e instanceof Error && e.message === "LIVE_PROVIDER_CAPACITY_FULL") {
+        return fail(
+          "LIVE_PROVIDER_CAPACITY_FULL",
+          "Live classroom capacity is temporarily unavailable. Please try again shortly or contact support.",
+          503,
+        );
+      }
       throw e;
     }
   } catch (e) {
@@ -218,7 +259,37 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
   try {
     const identity = await getIdentity();
     if (!identity) return fail("UNAUTHENTICATED", "Sign in required.", 401);
-    return ok(await store().liveDelivery.closeRoom(id));
+    const data = store();
+    const room = await data.liveDelivery.room(id);
+    if (!room) return fail("NOT_FOUND", "No such class.", 404);
+
+    // Only the mentor can close the room.
+    const session = await data.sessions.summary(id);
+    if (!session) return fail("NOT_FOUND", "No such class.", 404);
+    if (session.mentorId !== identity.userId) return fail("FORBIDDEN", "Only the mentor can close the room.", 403);
+
+    // A scheduled expiry, a second browser, or a lost response can close the
+    // database room before the mentor's final click arrives. Treat that state
+    // as an already-successful close so the following completion request can
+    // still finish the class instead of surfacing ROOM_NOT_OPEN forever.
+    const attendance = room.closedAt
+      ? {
+          attendanceMarked: 0,
+          requiredSeconds: Math.floor(session.durationMinutes * 60 * 0.5),
+          requiresManualAttendanceReview: room.provider === "external",
+          alreadyClosed: true,
+        }
+      : await data.liveDelivery.closeRoom(id);
+
+    // Provider shutdown is compensation only. Database closure and attendance
+    // must succeed even if an external API is unavailable.
+    if (room.provider !== "external") {
+      await closeLiveRoom(room.provider, room.roomRef).catch((error) => {
+        console.error(`[live] provider room close failed for ${id}`, error);
+      });
+    }
+
+    return ok(attendance);
   } catch (e) {
     return failFromError(e);
   }

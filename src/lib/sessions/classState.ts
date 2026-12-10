@@ -86,6 +86,16 @@ function endsAt(input: ClassStateInput): number {
 export const LIVE_OVERRUN_GRACE_MS = 4 * 60 * 60_000;
 
 /**
+ * The expiry used by provider rooms and join tickets. Keep this aligned with
+ * `isRunningLive`: an open class may legitimately overrun its scheduled slot.
+ */
+export function liveRoomExpiresAt(scheduledAt: string, durationMinutes: number): string {
+  return new Date(
+    Date.parse(scheduledAt) + Math.max(0, durationMinutes) * 60_000 + LIVE_OVERRUN_GRACE_MS,
+  ).toISOString();
+}
+
+/**
  * Is this class running live right now — the ONE test for "Join, it is live".
  * The room open AND the class `live` (084 sets it on opening; 047's room
  * functions use the same pair), within the overrun allowance. A room left

@@ -5,7 +5,6 @@ import SheetSelect from "@/components/ui/SheetSelect";
 import SpacedItems from "@/components/ui/SpacedItems";
 import { rupees } from "@/lib/format/money";
 import { getRuntimeTerms } from "@/lib/config/runtime-terminology";
-import { INSTRUCTION_LABEL, INSTRUCTION_LANGUAGES } from "@/config/instruction";
 import { freeTextQuery } from "@/lib/api/freeText";
 import { getIdentity } from "@/lib/auth/guards";
 import { getConfig, isEnabled } from "@/lib/config/flags";
@@ -29,7 +28,6 @@ export const metadata = { title: "Search learning opportunities", robots: { inde
 export const dynamic = "force-dynamic";
 // One shared list (`@/config/instruction`), plus this surface's own "any"
 // option — three hand-maintained copies had already drifted apart.
-const LANGUAGES = [{ code: "", label: "Any medium" }, ...INSTRUCTION_LANGUAGES];
 // Legacy labels are a fallback for historical/local data. Published catalogue
 // metadata now supplies the label and order for any category an admin adds.
 const VERTICAL_CATEGORY_LABELS: Record<string, string> = {
@@ -184,7 +182,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
         {/* Bottom sheets on a phone, native from 640px (9 Oct): same `id`,
             same `name`, same GET submission — see SheetSelect. */}
         <div><label className="label" htmlFor="vertical">Track</label><SheetSelect id="vertical" name="vertical" label="Track" defaultValue={vertical} groups={[{ options: [{ value: "", label: "Any track" }] }, ...verticalCategoryGroups.map(([cat, items]) => ({ label: items[0]?.categoryLabel ?? VERTICAL_CATEGORY_LABELS[cat] ?? cat, options: items.map((item) => ({ value: item.key, label: item.label })) }))]} /></div>
-        <div><label className="label" htmlFor="language">{INSTRUCTION_LABEL}</label><SheetSelect id="language" name="language" label={INSTRUCTION_LABEL} defaultValue={language} groups={[{ options: LANGUAGES.map((item) => ({ value: item.code, label: item.label })) }]} /></div>
         <label className="filter-check"><input type="checkbox" name="free" value="1" defaultChecked={freeOnly} /><span>Free classes only</span></label>
       </div>
       {/* The note that used to sit here — "URL-based filters remain shareable,
@@ -194,13 +191,6 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <SearchIntentActions query={query} vertical={vertical} language={language} signedIn={Boolean(identity)} peerSharingEnabled={peerSharingEnabled} poolRequestsEnabled={poolRequestsEnabled} defaultExpiryDays={poolSettings.defaultExpiryDays} allowExpiryOverride={poolSettings.allowLearnerOverride} />
       </div>
     </form>
-
-    {/* The explanation the mobile hero no longer carries. Same words. */}
-    <p className="text-sm leading-relaxed text-muted-foreground sm:hidden">Results use your words, track, language and anything you chose to share. Each one says why it appears.</p>
-
-    {config.flags.enableHyperPersonalRecommendations === true && <PersonalizationPrompt />}
-
-    {myPoolRequestsList.length > 0 && <MyPoolRequests initial={myPoolRequestsList} />}
 
     {unified && <section aria-live="polite">
       <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="eyebrow">Results</p><h2 className="mt-1 text-2xl font-bold">{unified.total === 0 ? "No close match yet" : `${unified.total} relevant option${unified.total === 1 ? "" : "s"}`}</h2></div>{unified.pages > 1 && <p className="text-sm text-muted-foreground">Page {unified.page} of {unified.pages}</p>}</div>
@@ -230,6 +220,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     </section>}
 
     {!unified && deepSearchEnabled && <section aria-live="polite"><div><p className="eyebrow">Class search</p><h2 className="mt-1 text-2xl font-bold">{classic.length ? `${classic.length} class${classic.length === 1 ? "" : "es"}` : "Nothing matched"}</h2></div>{classic.length ? <ol className="mt-4 space-y-3">{classic.map((item) => <li key={item.sessionId}><Link href={`/sessions/${item.sessionId}`} className="card-interactive group p-4 sm:p-5" aria-label={`${item.title}. Open class`}><div className="flex flex-wrap justify-between gap-3"><div><p className="font-bold group-hover:text-primary">{item.title}</p><p className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted-foreground"><span>{item.mentorName ?? `Verified ${runtimeTerms.partnerLower}`}</span>{item.mentorTitle && <span>{item.mentorTitle}</span>}</p><SessionTime utc={item.scheduledAt} canonicalTz={item.timezone} /></div><div className="text-right"><p className="font-bold">{item.pricePaise ? rupees(item.pricePaise) : "Free"}</p><p className="text-xs text-muted-foreground">{item.enrolled}/{item.capacity} joined</p></div></div>{item.rankReasons.length > 0 && <p className="mt-3 border-t border-border pt-3 text-xs text-muted-foreground"><strong>Shown because:</strong> <SpacedItems items={item.rankReasons.slice(0, 3)} /></p>}<p className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-primary">Open class <ArrowRight aria-hidden className="h-3.5 w-3.5" /></p></Link></li>)}</ol> : <EmptyState query={query} standingRequestsEnabled={poolRequestsEnabled} />}</section>}
+
+    {config.flags.enableHyperPersonalRecommendations === true && <PersonalizationPrompt />}
+    {myPoolRequestsList.length > 0 && <MyPoolRequests initial={myPoolRequestsList} />}
 
     {/* Not a 404: /search is a URL people type and a box in the header, so
         the page has to answer. It just points at browsing instead of

@@ -174,6 +174,21 @@ extend("mentor_profiles", [
     "private", "4.8", "4", "3", "7"),
 ], (r) => r.user_id);
 
+// A verified headline alone does not satisfy the per-track publishing gate.
+// Keep the credential rows beside the personas they prove so each verified
+// partner can publish in the track their profile advertises.
+const credential = (id, userId, domain, verifiedTitle) => ({
+  id, user_id: userId, domain, verified_title: verifiedTitle,
+  evidence_class: "document", submission_id: "", approved_by: ADMIN,
+  approved_at: T, created_at: T, revoked_at: "", revoked_by: "", revoked_reason: "",
+});
+
+extend("mentor_credentials", [
+  credential("0c0c0c0c-0c0c-4c0c-8c0c-0000000000e1", P.gita, "cuet", "CTET 2025 Paper II Qualifier"),
+  credential("0c0c0c0c-0c0c-4c0c-8c0c-0000000000f1", P.raj, "ssc", "SSC CGL 2024 Tier II Qualifier"),
+  credential("0c0c0c0c-0c0c-4c0c-8c0c-000000000a11", P.alex, "fde", "Senior Full-Stack Engineer, 9 years"),
+], (r) => `${r.user_id}|${r.domain}`);
+
 extend("institutions", [{
   id: KOLKATA, name: "Kolkata Coaching Centre", kind: "coaching_centre",
   city: "Kolkata", state: "West Bengal", contact_email: "office@kolkatacoaching.test",

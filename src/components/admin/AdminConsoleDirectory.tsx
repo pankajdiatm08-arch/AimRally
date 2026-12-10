@@ -256,13 +256,15 @@ export default function AdminConsoleDirectory({ groups, enabled, userId }: Props
           {matchCount === 0 ? "No staff tools match that search." : matchCount + (matchCount === 1 ? " matching staff tool." : " matching staff tools.")}
         </p>
       )}
-      <ConsoleGroups
-        groups={visibleGroups}
-        className="mt-6 space-y-6"
-        favourites={state.favourites}
-        onToggleFavourite={toggleFavourite}
-        onVisit={recordVisit}
-      />
+      <div className="mt-6 max-h-[calc(100vh-18rem)] min-h-0 overflow-y-auto overscroll-contain pr-1">
+        <ConsoleGroups
+          groups={visibleGroups}
+          className="space-y-6"
+          favourites={state.favourites}
+          onToggleFavourite={toggleFavourite}
+          onVisit={recordVisit}
+        />
+      </div>
     </>
   );
 }

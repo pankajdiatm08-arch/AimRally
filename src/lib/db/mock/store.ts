@@ -173,6 +173,7 @@ const TABLES = [
   "live_provider_participants",
   "media_budget_settings",
   "media_usage_reservations",
+  "live_provider_usage_reservations",
   "live_attendance",
   "chat_settings",
   "chat_messages",
@@ -1010,6 +1011,11 @@ export const TABLE_SCHEMAS: Record<TableName, ColumnSchema[]> = {
     col("provider"), col("media_mode"), col("reserved_minutes", "number"),
     col("reserved_microusd", "number"), col("created_at"),
   ],
+  live_provider_usage_reservations: [
+    col("id"), col("session_id"), col("provider"), col("period_key"),
+    col("reserved_minutes", "number"), col("actual_minutes", "number"),
+    col("created_at"), col("reconciled_at"),
+  ],
   live_attendance: [
     col("session_id"), col("user_id"), col("first_joined_at"),
     col("last_seen_at"), col("seconds_present", "number"),
@@ -1749,6 +1755,15 @@ export {
 
 const SEED_TIME = "2026-01-01T00:00:00.000Z";
 
+// Mock seed flags for provider-specific enable switches.
+export const MOCK_SEED_FLAGS = [
+    { key: "enableCloudflareRealtimeKit", enabled: false, rollout: "none", description: "Use Cloudflare RealtimeKit for embedded small-group audio/video while MentorPool owns attendance, chat and permissions.", parent_key: null },
+    { key: "enableDailyLiveVideo", enabled: false, rollout: "none", description: "Permit Daily.co in the paid-class live video fallback chain.", parent_key: "enableLiveSessions" },
+    { key: "enable100msLiveVideo", enabled: false, rollout: "none", description: "Permit 100ms in the paid-class live video fallback chain.", parent_key: "enableLiveSessions" },
+    { key: "enableLiveKitVideo", enabled: true, rollout: "none", description: "Permit LiveKit as the first paid-class live video option.", parent_key: "enableLiveSessions" },
+    { key: "enableZegoLiveVideo", enabled: true, rollout: "none", description: "Permit ZEGOCLOUD as a paid-class live video fallback option.", parent_key: "enableLiveSessions" },
+];
+
 const SEED_DATA: Record<TableName, Row[]> = {
   /*
    * ── 197: the wider-network index ──
@@ -2082,6 +2097,8 @@ const SEED_DATA: Record<TableName, Row[]> = {
     { key: "enableWhatsAppNotifications", enabled: false, rollout: "none", description: "Permit WhatsApp Business delivery for opted-in reachable recipients when configured.", updated_by: null, updated_at: SEED_TIME, label: "WhatsApp notifications", category: "support", risk_level: "high", lifecycle: "beta", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true },
     { key: "enableFormSubmitContactFallback", enabled: false, rollout: "none", description: "Allow a minimal anonymous contact fallback through FormSubmit when native support is unavailable; never for OTP, payments or account-specific replies.", updated_by: null, updated_at: SEED_TIME, label: "FormSubmit contact fallback", category: "support", risk_level: "medium", lifecycle: "beta", learner_enabled: null, mentor_enabled: null, anonymous_enabled: true, is_guardrail: true, is_connected: true },
     { key: "enableCloudflareRealtimeKit", enabled: false, rollout: "none", description: "Use Cloudflare RealtimeKit for embedded small-group audio/video while MentorPool owns attendance, chat and permissions.", updated_by: null, updated_at: SEED_TIME, label: "Cloudflare RealtimeKit", category: "delivery", risk_level: "high", lifecycle: "beta", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true },
+    { key: "enableLiveKitVideo", enabled: true, rollout: "all", description: "Permit LiveKit as the first paid-class live video option.", updated_by: null, updated_at: SEED_TIME, label: "LiveKit live classroom", category: "delivery", risk_level: "high", lifecycle: "beta", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true, parent_key: "enableLiveSessions" },
+    { key: "enableZegoLiveVideo", enabled: true, rollout: "all", description: "Permit ZEGOCLOUD as a paid-class live video fallback option.", updated_by: null, updated_at: SEED_TIME, label: "ZEGOCLOUD live classroom", category: "delivery", risk_level: "high", lifecycle: "beta", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true, parent_key: "enableLiveSessions" },
     { key: "enableLiveVideo", enabled: true, rollout: "all", description: "Permit camera-based live delivery for the current audience or user override.", updated_by: null, updated_at: SEED_TIME, label: "Live video", category: "delivery", risk_level: "medium", lifecycle: "active", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true, parent_key: "enableLiveSessions" },
     { key: "enableLiveAudio", enabled: true, rollout: "all", description: "Permit microphone and audio-only live delivery for the current audience or user override.", updated_by: null, updated_at: SEED_TIME, label: "Live audio", category: "delivery", risk_level: "medium", lifecycle: "active", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true, parent_key: "enableLiveSessions" },
     { key: "enableLiveScreenShare", enabled: false, description: "Allow interactive learners and Learning Partners to publish a screen when a provider screen-share preset is configured. Webinar audience members remain receive-only.", updated_by: null, updated_at: SEED_TIME, label: "Live screen sharing", category: "delivery", risk_level: "medium", lifecycle: "beta", learner_enabled: null, mentor_enabled: null, anonymous_enabled: false, is_guardrail: true, is_connected: true, rollout: "none", parent_key: "enableLiveSessions" },
@@ -2604,6 +2621,7 @@ const SEED_DATA: Record<TableName, Row[]> = {
     updated_by: null, updated_at: SEED_TIME,
   }],
   media_usage_reservations: [],
+  live_provider_usage_reservations: [],
   live_attendance: [],
   chat_settings: [],
   chat_messages: [],

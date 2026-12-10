@@ -280,6 +280,24 @@ describe("the rules that protect trust", () => {
     expect(store.rows("live_rooms")).toHaveLength(1);
   });
 
+  it.each(["livekit", "zego"])("accepts %s as a selected room provider", async (provider) => {
+    const reserved = await callRpc(store, "reserve_live_room_open", { p_session_id: SESSION }, MENTOR);
+    const token = String((reserved.data as { token: string }).token);
+
+    const finalized = await callRpc(store, "finalize_live_room_open", {
+      p_session_id: SESSION,
+      p_token: token,
+      p_provider: provider,
+      p_room_ref: `${provider}:${SESSION}`,
+    }, MENTOR);
+
+    expect(finalized.error).toBeNull();
+    expect(store.rows("live_rooms")[0]).toMatchObject({
+      provider,
+      room_ref: `${provider}:${SESSION}`,
+    });
+  });
+
   it("an outsider cannot heartbeat, chat or pulse", async () => {
     for (const rpc of ["live_heartbeat", "post_chat_message", "send_pulse"]) {
       const result = await callRpc(store, rpc, {

@@ -93,6 +93,8 @@ const { mintLiveJoin, resolveLiveFlags } = await import("./access");
 
 /** Everything on, so each test can switch off exactly one thing. */
 const allOn: LiveFlags = {
+  liveKitEnabled: true,
+  zegoEnabled: true,
   realtimeKitEnabled: true,
   liveVideoEnabled: true,
   liveAudioEnabled: true,
@@ -100,6 +102,8 @@ const allOn: LiveFlags = {
   providerFallbackEnabled: true,
   lowBandwidthEnabled: true,
   screenShareEnabled: true,
+  dailyEnabled: true,
+  hundredMsEnabled: true,
 };
 
 const join = (flags: Partial<LiveFlags>, over: Record<string, unknown> = {}) =>
@@ -251,12 +255,12 @@ describe("enableLiveScreenShare — granted narrowly", () => {
 });
 
 describe("resolveLiveFlags", () => {
-  it("returns a boolean for all seven switches", async () => {
+  it("returns a boolean for all provider and live switches", async () => {
     const flags = await resolveLiveFlags();
     const keys: (keyof LiveFlags)[] = [
       "realtimeKitEnabled", "liveVideoEnabled", "liveAudioEnabled",
       "textFallbackEnabled", "providerFallbackEnabled", "lowBandwidthEnabled",
-      "screenShareEnabled",
+      "screenShareEnabled", "liveKitEnabled", "zegoEnabled", "dailyEnabled", "hundredMsEnabled",
     ];
     for (const key of keys) {
       expect(typeof flags[key], key).toBe("boolean");

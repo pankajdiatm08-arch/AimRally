@@ -27,9 +27,9 @@ export function liveMediaMode(input: LiveMediaPolicyInput): LiveMediaMode {
 }
 
 export function canUseStoredMediaProvider(provider: string, mode: LiveMediaMode, receiveOnly: boolean): boolean {
-  // RealtimeKit is currently the only adapter with enforceable audio-only
-  // and webinar receive-only presets. Other providers are safe only for the
-  // unrestricted interactive mode they already implement.
+  // RealtimeKit is the only adapter with explicit audio-only and receive-only
+  // presets. Other providers are limited to interactive video/audio sessions.
   if (provider === "cloudflare_realtimekit") return true;
+  if (provider === "livekit" || provider === "zego") return mode === "video_audio" && !receiveOnly;
   return mode === "video_audio" && !receiveOnly;
 }

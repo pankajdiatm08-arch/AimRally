@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
 import type { LiveTrackItem } from "@/lib/discovery/liveTrack";
 import SessionTime from "@/components/common/SessionTime";
 import DomainArtwork from "@/components/discovery/DomainArtwork";
@@ -84,7 +85,7 @@ export default function LiveTrackShelf({
           <label className="min-w-[15rem] max-w-sm flex-1 sm:flex-none" htmlFor="live-track-filter">
             <span className="sr-only">Filter Live Track</span>
             <div className="relative">
-              <span aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground">⌕</span>
+              <Search aria-hidden className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <input
                 id="live-track-filter"
                 value={query}

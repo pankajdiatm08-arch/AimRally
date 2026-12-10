@@ -782,6 +782,14 @@ export async function callRpc(
       return releaseLiveRoomOpen(store, params, uid);
     case "reserve_realtimekit_budget":
       return reserveRealtimeKitBudget(store, params, uid);
+    case "reserve_live_provider_capacity":
+      return reserveLiveProviderCapacity(store, params, uid);
+    case "release_live_provider_capacity":
+      return releaseLiveProviderCapacity(store, params, uid);
+    case "reconcile_live_provider_usage":
+      return reconcileLiveProviderUsage(store, params, uid);
+    case "expire_live_rooms":
+      return expireLiveRoomsMock(store, isService);
     case "admin_media_budget_snapshot":
       return adminMediaBudgetSnapshot(store, uid);
     case "admin_set_media_budget":
@@ -10717,6 +10725,7 @@ function upsertSessionExternalDelivery(
   const session = store.rows("sessions").find((row) => row.id === sessionId);
   if (!session) return fail("NOT_FOUND");
   if (!canManageExternalDelivery(store, sessionId, uid)) return fail("FORBIDDEN");
+  if (Number(session.price_paise ?? 0) !== 0) return fail("PAID_CLASS_EXTERNAL_NOT_ALLOWED");
   if (!["scheduled", "confirmed"].includes(String(session.status))) return fail("SESSION_CLOSED");
 
   const activeRoom = store.rows("live_rooms").find(
@@ -10857,6 +10866,7 @@ function openSessionExternalDelivery(
   const session = store.rows("sessions").find((row) => row.id === sessionId);
   if (!session) return fail("NOT_FOUND");
   if (!canManageExternalDelivery(store, sessionId, uid)) return fail("FORBIDDEN");
+  if (Number(session.price_paise ?? 0) !== 0) return fail("PAID_CLASS_EXTERNAL_NOT_ALLOWED");
   if (!["scheduled", "confirmed", "live"].includes(String(session.status))) return fail("SESSION_CLOSED");
   if (!externalDeliveryRow(store, sessionId)) return fail("NOT_FOUND");
   const startsAt = Date.parse(String(session.scheduled_at ?? ""));
@@ -11046,7 +11056,7 @@ function openLiveRoom(store: MockStore, params: Record<string, unknown>, uid: st
   }
 
   const provider = String(params.p_provider ?? "mock");
-  if (!["mock", "jitsi", "hundred_ms", "daily", "cloudflare_realtimekit"].includes(provider)) {
+  if (!["mock", "jitsi", "livekit", "zego", "hundred_ms", "daily", "cloudflare_realtimekit"].includes(provider)) {
     return fail("VALIDATION_FAILED");
   }
   const roomRef = String(params.p_room_ref ?? "").trim();
@@ -11252,33 +11262,43 @@ function reserveLiveRoomOpen(
 
   const existing = store.rows("live_rooms").find((r) => r.session_id === sessionId);
   if (existing) {
-    existing.opened_at = existing.opened_at ?? nowIso();
-    existing.closed_at = null;
-    store.persist("live_rooms");
-    if (session.status === "scheduled" || session.status === "confirmed") {
-      session.status = "live";
-      session.updated_at = nowIso();
-      session.mentor_joined_at = session.mentor_joined_at ?? nowIso();
-      store.persist("sessions");
+    // A closed mock room is a recoverable legacy delivery record. It was
+    // created before a real provider was configured, so reopening it must
+    // take the normal provider-selection path instead of silently restoring
+    // another chat-only room. Real provider rooms remain pinned.
+    if (existing.closed_at && existing.provider === "mock") {
+      const index = store.rows("live_rooms").findIndex((r) => r.session_id === sessionId);
+      if (index >= 0) store.rows("live_rooms").splice(index, 1);
+      store.persist("live_rooms");
+    } else {
+      existing.opened_at = existing.opened_at ?? nowIso();
+      existing.closed_at = null;
+      store.persist("live_rooms");
+      if (session.status === "scheduled" || session.status === "confirmed") {
+        session.status = "live";
+        session.updated_at = nowIso();
+        session.mentor_joined_at = session.mentor_joined_at ?? nowIso();
+        store.persist("sessions");
+      }
+      const attendance = store.rows("live_attendance");
+      const row = attendance.find((a) => a.session_id === sessionId && a.user_id === uid);
+      if (row) row.last_seen_at = nowIso();
+      else attendance.push({
+        session_id: sessionId,
+        user_id: uid,
+        first_joined_at: nowIso(),
+        last_seen_at: nowIso(),
+        seconds_present: 0,
+      });
+      store.persist("live_attendance");
+      const leases = store.rows("live_room_open_leases");
+      const index = leases.findIndex((l) => l.session_id === sessionId);
+      if (index >= 0) {
+        leases.splice(index, 1);
+        store.persist("live_room_open_leases");
+      }
+      return ok({ state: "existing", provider: existing.provider, room_ref: existing.room_ref });
     }
-    const attendance = store.rows("live_attendance");
-    const row = attendance.find((a) => a.session_id === sessionId && a.user_id === uid);
-    if (row) row.last_seen_at = nowIso();
-    else attendance.push({
-      session_id: sessionId,
-      user_id: uid,
-      first_joined_at: nowIso(),
-      last_seen_at: nowIso(),
-      seconds_present: 0,
-    });
-    store.persist("live_attendance");
-    const leases = store.rows("live_room_open_leases");
-    const index = leases.findIndex((l) => l.session_id === sessionId);
-    if (index >= 0) {
-      leases.splice(index, 1);
-      store.persist("live_room_open_leases");
-    }
-    return ok({ state: "existing", provider: existing.provider, room_ref: existing.room_ref });
   }
 
   const leases = store.rows("live_room_open_leases");
@@ -11319,7 +11339,7 @@ function finalizeLiveRoomOpen(
   if (!["scheduled", "confirmed", "live"].includes(String(session.status))) {
     return fail("SESSION_CLOSED");
   }
-  if (!["mock", "jitsi", "hundred_ms", "daily", "cloudflare_realtimekit"].includes(provider) || !roomRef) {
+  if (!["mock", "jitsi", "livekit", "zego", "hundred_ms", "daily", "cloudflare_realtimekit"].includes(provider) || !roomRef) {
     return fail("VALIDATION_FAILED");
   }
   const leases = store.rows("live_room_open_leases");
@@ -11415,6 +11435,155 @@ function mediaBudgetUsage(store: MockStore, month: string): {
       .reduce((sum, row) => sum + Number(row.reserved_minutes ?? 0), 0),
     participants: rows.length,
   };
+}
+
+function expireLiveRoomsMock(store: MockStore, isService: boolean): RpcResult {
+  if (!isService) return fail("FORBIDDEN");
+  const now = Date.now();
+  const closed: { session_id: string; provider: string; room_ref: string }[] = [];
+  for (const room of store.rows("live_rooms")) {
+    if (!room.opened_at || room.closed_at || room.provider === "external") continue;
+    const session = store.rows("sessions").find((row) => row.id === room.session_id);
+    if (!session) continue;
+    const cutoff = Date.parse(String(session.scheduled_at ?? ""))
+      + Number(session.duration_minutes ?? 0) * 60_000 + 5 * 60_000;
+    if (!Number.isFinite(cutoff) || now < cutoff) continue;
+
+    room.closed_at = nowIso();
+    const requiredSeconds = Math.floor(Number(session.duration_minutes ?? 60) * 60 * 0.5);
+    for (const participant of store.rows("session_participants")) {
+      if (participant.session_id !== room.session_id || participant.attended === true) continue;
+      const attendance = store.rows("live_attendance").find((row) =>
+        row.session_id === room.session_id && row.user_id === participant.user_id
+      );
+      if (attendance && Number(attendance.seconds_present ?? 0) >= requiredSeconds) {
+        participant.attended = true;
+        participant.joined_at = participant.joined_at ?? attendance.first_joined_at;
+      }
+    }
+    closed.push({ session_id: String(room.session_id), provider: String(room.provider), room_ref: String(room.room_ref) });
+    writeAudit(store, {
+      actor_id: null,
+      actor_role: "system",
+      action: "session.live_room_auto_closed",
+      entity_type: "live_room",
+      entity_id: String(room.session_id),
+      metadata: { provider: String(room.provider), reason: "scheduled_end_plus_grace" },
+    });
+  }
+  if (closed.length) {
+    store.persist("live_rooms");
+    store.persist("session_participants");
+  }
+  for (const room of closed) {
+    const seconds = store.rows("live_attendance")
+      .filter((row) => row.session_id === room.session_id)
+      .reduce((sum, row) => sum + Number(row.seconds_present ?? 0), 0);
+    const row = store.rows("live_provider_usage_reservations")
+      .find((reservation) => reservation.session_id === room.session_id);
+    if (row) {
+      const actual = Math.min(Number(row.reserved_minutes ?? 0), Math.ceil(seconds / 60));
+      row.actual_minutes = actual;
+      row.reserved_minutes = actual;
+      row.reconciled_at = nowIso();
+    }
+  }
+  if (closed.length) store.persist("live_provider_usage_reservations");
+  return ok(closed);
+}
+
+function reserveLiveProviderCapacity(
+  store: MockStore,
+  params: Record<string, unknown>,
+  uid: string | null,
+): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  const sessionId = String(params.p_session_id ?? "");
+  const provider = String(params.p_provider ?? "");
+  if (!["livekit", "zego", "cloudflare_realtimekit", "daily", "hundred_ms"].includes(provider)) {
+    return fail("VALIDATION_FAILED");
+  }
+  const session = store.rows("sessions").find((row) => row.id === sessionId);
+  if (!session) return fail("NOT_FOUND");
+  if (session.mentor_id !== uid) return fail("FORBIDDEN");
+  if (Number(session.price_paise ?? 0) <= 0) return fail("VALIDATION_FAILED");
+
+  const periodKey = provider === "hundred_ms" ? "lifetime" : billingMonthUtc().slice(0, 7);
+  const reserved = Number(session.capacity ?? 0) * Number(session.duration_minutes ?? 0);
+  const reservations = store.rows("live_provider_usage_reservations");
+  const existing = reservations.find((row) => row.session_id === sessionId && row.provider === provider);
+  if (existing) {
+    return ok({
+      reserved: true,
+      provider,
+      period_key: String(existing.period_key ?? periodKey),
+      reserved_minutes: Number(existing.reserved_minutes ?? 0),
+      actual_minutes: Number(existing.actual_minutes ?? 0),
+    });
+  }
+  const used = reservations
+    .filter((row) => row.provider === provider && row.period_key === periodKey)
+    .reduce((sum, row) => sum + Number(row.reserved_minutes ?? 0), 0);
+  if (used + reserved > 9000) {
+    return ok({
+      reserved: false,
+      provider,
+      period_key: periodKey,
+      reserved_minutes: reserved,
+      used_minutes: used,
+      remaining_minutes: Math.max(9000 - used, 0),
+      reason: "provider_capacity_full",
+    });
+  }
+  reservations.push({
+    id: randomUUID(), session_id: sessionId, provider, period_key: periodKey,
+    reserved_minutes: reserved, actual_minutes: 0, created_at: nowIso(), reconciled_at: null,
+  });
+  store.persist("live_provider_usage_reservations");
+  return ok({
+    reserved: true, provider, period_key: periodKey, reserved_minutes: reserved,
+    used_minutes: used + reserved, remaining_minutes: 9000 - used - reserved, actual_minutes: 0,
+  });
+}
+
+function releaseLiveProviderCapacity(
+  store: MockStore,
+  params: Record<string, unknown>,
+  uid: string | null,
+): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  const sessionId = String(params.p_session_id ?? "");
+  const provider = String(params.p_provider ?? "");
+  if (!isMentorOf(store, sessionId, uid)) return fail("FORBIDDEN");
+  const reservations = store.rows("live_provider_usage_reservations");
+  const index = reservations.findIndex((row) => row.session_id === sessionId && row.provider === provider);
+  if (index < 0) return ok({ released: false });
+  reservations.splice(index, 1);
+  store.persist("live_provider_usage_reservations");
+  return ok({ released: true });
+}
+
+function reconcileLiveProviderUsage(
+  store: MockStore,
+  params: Record<string, unknown>,
+  uid: string | null,
+): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  const sessionId = String(params.p_session_id ?? "");
+  if (!isMentorOf(store, sessionId, uid)) return fail("FORBIDDEN");
+  const seconds = store.rows("live_attendance")
+    .filter((row) => row.session_id === sessionId)
+    .reduce((sum, row) => sum + Number(row.seconds_present ?? 0), 0);
+  const actual = Math.ceil(seconds / 60);
+  const row = store.rows("live_provider_usage_reservations")
+    .find((candidate) => candidate.session_id === sessionId);
+  if (!row) return ok({ reconciled: false, actual_minutes: actual, reserved_minutes: 0 });
+  const settledMinutes = Math.min(Number(row.reserved_minutes ?? 0), actual);
+  row.actual_minutes = settledMinutes;
+  row.reserved_minutes = settledMinutes;
+  row.reconciled_at = nowIso();
+  store.persist("live_provider_usage_reservations");
+  return ok({ reconciled: true, actual_minutes: actual, reserved_minutes: settledMinutes });
 }
 
 function reserveRealtimeKitBudget(

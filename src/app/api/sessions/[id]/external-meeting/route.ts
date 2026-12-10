@@ -40,6 +40,13 @@ export async function PUT(req: Request, { params }: { params: Promise<{ id: stri
     const identity = await getIdentity();
     if (!identity) return fail("UNAUTHENTICATED", "Sign in required.", 401);
 
+    const data = store();
+    const session = await data.sessions.summary(id);
+    if (!session) return fail("NOT_FOUND", "No such class.", 404);
+    if (session.pricePaise !== 0) {
+      return fail("PAID_CLASS_EXTERNAL_NOT_ALLOWED", "Paid classes use the live classroom.", 409);
+    }
+
     const parsed = externalMeetingDeliverySchema.safeParse(await req.json());
     if (!parsed.success) {
       return fail("VALIDATION_FAILED", "Paste a complete HTTPS Zoom or Google Meet link.", 422);

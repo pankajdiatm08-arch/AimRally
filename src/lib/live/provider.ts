@@ -10,6 +10,7 @@
  *    LIVE_PROVIDER=jitsi       Jitsi Meet — free, self-hostable, no per-seat cost
  *    LIVE_PROVIDER=hundred_ms  100ms — managed media provider
  *    LIVE_PROVIDER=cloudflare_realtimekit — Cloudflare WebRTC SFU with budget guard
+ *    LIVE_PROVIDER=livekit  LiveKit Cloud — server-minted participant tokens
  *
  *  ⚠️  `mock` IS A WORKING ROOM, NOT A STUB. It is the reason a session can
  *      be run end to end with no vendor account: the room page, the chat,
@@ -35,7 +36,9 @@ export type LiveDriver =
   | "jitsi"
   | "hundred_ms"
   | "daily"
-  | "cloudflare_realtimekit";
+  | "cloudflare_realtimekit"
+  | "livekit"
+  | "zego";
 
 export type RoomRole = "host" | "guest";
 
@@ -71,13 +74,15 @@ export interface LiveProvider {
   /** Human label for preflight and the mentor console. */
   readonly label: string;
   /** Opaque room reference, stored against the session. Never a URL. */
-  createRoom(input: { sessionId: string; title: string }): Promise<string>;
+  createRoom(input: { sessionId: string; title: string; scheduledEndAt?: string; maxParticipants?: number }): Promise<string>;
   /**
    * Best-effort compensation when provider creation succeeded but the
    * database could not bind that room to the session. Providers without a
    * persistent room resource may omit this.
    */
   discardRoom?(roomRef: string): Promise<void>;
+  /** Best-effort provider room shutdown when the platform closes a class. */
+  closeRoom?(roomRef: string): Promise<void>;
   /** A join URL plus provider-specific security facts. */
   joinTicket(input: {
     sessionId: string;
@@ -93,6 +98,8 @@ export interface LiveProvider {
     audienceMode?: "interactive" | "receive_only";
     /** Select a provider preset that permits/denies screen publishing. */
     screenShareEnabled?: boolean;
+    /** Hard provider expiry: scheduled class end plus the configured grace period. */
+    expiresAt?: string;
   }): Promise<JoinTicket>;
   /** Whether this provider can record server-side. Drives the UI copy. */
   readonly canRecord: boolean;

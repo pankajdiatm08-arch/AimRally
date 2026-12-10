@@ -53,8 +53,8 @@
 // `demand-signals-retention` deliberately stays a separate route. It is a
 // privacy-retention backstop, so a failure must be reported independently
 // instead of being swallowed by the best-effort housekeeping in a wider sweep.
-const KNOWN_ROUTES = ["campaign-sweep", "sales-runs", "demand-signals-retention", "integration-dispatch"];
-const DEFAULT_ROUTES = ["campaign-sweep", "sales-runs", "demand-signals-retention"];
+const KNOWN_ROUTES = ["campaign-sweep", "sales-runs", "demand-signals-retention", "integration-dispatch", "live-room-expiry"];
+const DEFAULT_ROUTES = ["campaign-sweep", "sales-runs", "demand-signals-retention", "live-room-expiry"];
 const DEFAULT_TIMEOUT_MS = 120_000;
 const RETRY_STATUSES = new Set([502, 503, 504]);
 const RETRY_DELAY_MS = 5_000;

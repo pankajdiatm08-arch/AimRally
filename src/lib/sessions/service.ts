@@ -24,6 +24,7 @@ import { describeFindings, scanForOffPlatformContact } from "./contentScan";
 
 /** F29 scenario 5: a mentor may run at most 3 free sessions at once. */
 export const MAX_ACTIVE_FREE_SESSIONS = 3;
+const SESSION_DUPLICATE_WINDOW_MS = 2 * 60_000;
 /** Ratings are only meaningful with volume — mirrored in get_public_mentor. */
 export const MIN_RATINGS_FOR_AVERAGE = 5;
 
@@ -106,6 +107,18 @@ export async function createSession(input: {
   }
 
   const data = store();
+  const duplicate = (await data.sessions.listForMentor(input.mentorId)).find((session) =>
+    ["scheduled", "confirmed", "live"].includes(session.status)
+    && session.title.trim().toLowerCase() === input.title.trim().toLowerCase()
+    && session.verticalKey === input.verticalKey
+    && Date.parse(session.scheduledAt) === Date.parse(input.scheduledAt)
+    && session.pricePaise === input.pricePaise
+    && session.durationMinutes === input.durationMinutes
+    && Math.abs(Date.now() - Date.parse(session.createdAt)) <= SESSION_DUPLICATE_WINDOW_MS
+  );
+  // A retry after a successful publish returns that class instead of creating
+  // a second card. The form's synchronous lock covers the double-click gap.
+  if (duplicate) return duplicate;
 
   if (free && (await data.sessions.activeFreeCount(input.mentorId)) >= MAX_ACTIVE_FREE_SESSIONS) {
     throw new DataError("FREE_SESSION_LIMIT_REACHED");
@@ -357,6 +370,9 @@ export async function completeSession(sessionId: string, actorId: string): Promi
   const data = store();
   const session = await data.sessions.get(sessionId);
   if (!session) throw new DataError("NOT_FOUND", "no such session");
+  if (session.mentorId !== actorId) {
+    throw new DataError("FORBIDDEN", "Only the mentor can complete this class.");
+  }
 
   const { attended } = await data.sessions.complete(sessionId);
   await data.sessions.recomputeStats(session.mentorId);

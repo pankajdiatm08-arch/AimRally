@@ -137,6 +137,18 @@ export default function VideoRoomLauncher({
       && expiryAt.current !== null
       && expiryAt.current <= Date.now() + 30_000;
 
+    const target = new URL(targetUrl, window.location.origin);
+    const embeddedRoom = target.pathname.endsWith("/live/livekit") || target.pathname.endsWith("/live/zego");
+    if (embeddedRoom) {
+      if (needsRefresh) {
+        const fresh = await refreshTicket(false);
+        if (!fresh) return;
+        targetUrl = fresh;
+      }
+      window.location.assign(targetUrl);
+      return;
+    }
+
     // Reserve the named window synchronously while this is still a user
     // gesture; otherwise a browser may block it after the ticket fetch.
     let child: Window | null = null;

@@ -293,7 +293,7 @@ export default async function ManageSessionPage({
   // Metadata only — the repository has no page-level method that can return
   // the actual provider URL. A transient failure hides this optional panel
   // rather than breaking the mentor's existing management controls.
-  const externalDelivery = externalMeetingHandoffEnabled && manageable
+  const externalDelivery = externalMeetingHandoffEnabled && manageable && session.pricePaise === 0
     ? await data.externalDelivery.status(id).catch(() => null)
     : null;
 

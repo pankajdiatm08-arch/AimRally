@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { RefundTier } from "@/lib/db";
 import RefundTierCards, { type TierOption } from "@/components/payments/RefundTierCards";
 import FormError from "@/components/common/FormError";
@@ -49,7 +49,8 @@ export default function NewSessionForm({
   const [title, setTitle] = useState("");
   const [verticalKey, setVerticalKey] = useState(defaultVertical || verticals[0]?.key || "");
   const [description, setDescription] = useState("");
-  const [free, setFree] = useState(true);
+  const [pricingChoice, setPricingChoice] = useState<"free" | "paid" | null>(null);
+  const free = pricingChoice === "free";
   const [priceRupees, setPriceRupees] = useState("499");
   const [scheduledLocal, setScheduledLocal] = useState("");
   const [durationMinutes, setDurationMinutes] = useState(60);
@@ -75,6 +76,7 @@ export default function NewSessionForm({
   const [presenterLimit, setPresenterLimit] = useState(3);
   const [refundTier, setRefundTier] = useState<RefundTier>(defaultTier);
   const [busy, setBusy] = useState(false);
+  const submitLock = useRef(false);
   const [error, setError] = useState<string | null>(null);
   /** Set only when the session published but the chosen tier did not save. */
   const [tierWarning, setTierWarning] = useState<{ sessionId: string; message: string } | null>(null);
@@ -110,6 +112,10 @@ export default function NewSessionForm({
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    // React state does not disable the button until the next render. This
+    // synchronous lock closes the double-click/Enter-key gap immediately.
+    if (submitLock.current) return;
+    submitLock.current = true;
     setBusy(true); setError(null);
     try {
       const res = await fetch("/api/sessions", {
@@ -173,7 +179,10 @@ export default function NewSessionForm({
       // No message on a network failure before (9 Oct 2026). Neutral words:
       // the class may already exist if only a later step failed.
       setError("Could not reach the server. Check your classes before trying again.");
-    } finally { setBusy(false); }
+    } finally {
+      submitLock.current = false;
+      setBusy(false);
+    }
   }
 
   if (tierWarning) {
@@ -333,18 +342,31 @@ export default function NewSessionForm({
           Keep it free, or set what each {terms.learnerLower} pays.
         </StepHeading>
 
-        <div className="mt-3">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-foreground">
-            <input type="checkbox" checked={free} onChange={(e) => setFree(e.target.checked)}
-              className="h-5 w-5 accent-[hsl(var(--primary))]" />
-            Free class
-          </label>
-          {free ? (
+        <fieldset className="mt-3">
+          <legend className="sr-only">Choose whether this class is free or paid</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border p-3 text-sm font-semibold text-foreground">
+              <input type="radio" name="pricing" value="free" checked={pricingChoice === "free"}
+                onChange={() => setPricingChoice("free")}
+                className="h-5 w-5 accent-[hsl(var(--primary))]" />
+              Free class
+            </label>
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border p-3 text-sm font-semibold text-foreground">
+              <input type="radio" name="pricing" value="paid" checked={pricingChoice === "paid"}
+                onChange={() => setPricingChoice("paid")}
+                className="h-5 w-5 accent-[hsl(var(--primary))]" />
+              Paid class
+            </label>
+          </div>
+          {pricingChoice === null && (
+            <p className="mt-2 text-sm text-muted-foreground">Choose one before publishing.</p>
+          )}
+          {pricingChoice === "free" ? (
             <p className="mt-2 text-sm text-muted-foreground">
               No payment step for anyone. {activeFreeCount} of {MAX_ACTIVE_FREE} free
               classes currently running.
             </p>
-          ) : (
+          ) : pricingChoice === "paid" ? (
             <div className="mt-3">
               <label className="label" htmlFor="price">Price per learner (₹)</label>
               <input id="price" className="input" type="number" min={1} step={1}
@@ -382,8 +404,8 @@ export default function NewSessionForm({
                 </div>
               )}
             </div>
-          )}
-        </div>
+          ) : null}
+        </fieldset>
       </section>
 
       <section className="card p-5">
@@ -473,7 +495,7 @@ export default function NewSessionForm({
       {error && <FormError>{error}</FormError>}
 
       <button type="submit" className="btn-primary w-full"
-        disabled={busy || atFreeLimit || title.length < 3 || !scheduledLocal}>
+        disabled={busy || pricingChoice === null || atFreeLimit || title.length < 3 || !scheduledLocal}>
         {busy ? "Publishing…" : "Publish class"}
       </button>
     </form>

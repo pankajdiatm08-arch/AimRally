@@ -8,19 +8,19 @@ import { isEnabled } from "@/lib/config/flags";
 import { store, type Milestone, type PublicMentorProfile } from "@/lib/db";
 import Avatar from "@/components/media/Avatar";
 import { avatarUrlsFor } from "@/lib/media/service";
-import { live } from "@/lib/live";
 import { mintLiveJoin } from "@/lib/live/access";
 import DeviceCheck from "./DeviceCheck";
 import LiveRoom from "./LiveRoom";
 import RecordingControl from "./RecordingControl";
 import OpenRoomButton from "./OpenRoomButton";
+import FinishStaleClassButton from "./FinishStaleClassButton";
 import WaitingForRoom from "./WaitingForRoom";
 import LowBandwidthControl from "./LowBandwidthControl";
 import OpenExternalMeetingButton from "./OpenExternalMeetingButton";
 import ClassTimeGuard from "./ClassTimeGuard";
 import ExternalJoinControls from "./ExternalJoinControls";
 import { terms } from "@/config/terminology";
-import { classState, isRunningLive } from "@/lib/sessions/classState";
+import { classState, isRunningLive, liveRoomExpiresAt } from "@/lib/sessions/classState";
 import { materialState } from "@/lib/sessions/materialState";
 
 export const metadata = { title: "Live class" };
@@ -212,9 +212,18 @@ export default async function LiveSessionPage({
             ) : (
               <>
                 <p className="mt-2 text-xs text-muted-foreground">
-                  Running on: {live().label}
+                  Live classroom
                 </p>
-                <OpenRoomButton sessionId={id} />
+              {room?.closedAt && session.status === "live" ? (
+                <div className="mt-4 space-y-3">
+                  <p className="text-sm text-muted-foreground">
+                    This room was closed before the class was marked delivered.
+                    Finish it, or reopen it with the currently configured video provider.
+                  </p>
+                  <FinishStaleClassButton sessionId={id} />
+                  <OpenRoomButton sessionId={id} />
+                </div>
+              ) : <OpenRoomButton sessionId={id} />}
               </>
             )}
             <DeviceCheck />
@@ -249,6 +258,7 @@ export default async function LiveSessionPage({
     displayName: profile?.fullName ?? "Participant",
     isMentor,
     experienceType: session.experienceType,
+    scheduledEndAt: liveRoomExpiresAt(session.scheduledAt, session.durationMinutes),
     cookieHeader: requestHeaders?.get("cookie"),
   });
 
@@ -361,6 +371,7 @@ export default async function LiveSessionPage({
         {externalRoom && classTimeGuardEnabled && (
           <ClassTimeGuard
             openedAt={room.openedAt!}
+            scheduledEndAt={liveRoomExpiresAt(session.scheduledAt, session.durationMinutes)}
             timeLimitMinutes={externalDelivery?.timeLimitMinutes ?? session.durationMinutes}
             visibleToThisViewer={isMentor || isPoolCreator}
             currentPart={externalDelivery?.currentPart ?? 1}

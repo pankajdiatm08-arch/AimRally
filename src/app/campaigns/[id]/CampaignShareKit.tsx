@@ -23,6 +23,9 @@ import InviteLinkMint from "./InviteLinkMint";
 export default function CampaignShareKit({
   campaignId,
   canInvite,
+  shareText,
+  shareTitle,
+  destinationUrl,
 }: {
   campaignId: string;
   /**
@@ -32,22 +35,25 @@ export default function CampaignShareKit({
    * rendering it to a stranger would be a form that can only fail.
    */
   canInvite: boolean;
+  shareText: string;
+  shareTitle: string;
+  destinationUrl: string;
 }) {
   const [copied, setCopied] = useState<"idle" | "copied" | "failed">("idle");
 
   async function copyLink() {
-    const url = `${window.location.origin}/campaigns/${campaignId}`;
+    const url = `${window.location.origin}${destinationUrl}`;
     // Never throws, and reports honestly — see `copyText`.
     setCopied((await copyText(url)) ? "copied" : "failed");
     window.setTimeout(() => setCopied("idle"), 2400);
   }
 
   async function nativeShare() {
-    const url = `${window.location.origin}/campaigns/${campaignId}`;
+    const url = `${window.location.origin}${destinationUrl}`;
     // Swallowing the rejection did nothing at all when the sheet failed for
     // a real reason; `shareOrCopy` falls back to the clipboard but still
     // treats a dismissal as a decision rather than a failure.
-    const outcome = await shareOrCopy(url, { title: document.title });
+    const outcome = await shareOrCopy(url, { title: shareTitle, text: shareText });
     if (outcome === "shared" || outcome === "cancelled") return;
     setCopied(outcome === "copied" ? "copied" : "failed");
     window.setTimeout(() => setCopied("idle"), 2400);
@@ -55,6 +61,20 @@ export default function CampaignShareKit({
 
   const asset = (format: "instagram"|"whatsapp"|"linkedin"|"qr") =>
     `/api/campaigns/${campaignId}/social-card?format=${format}&download=1`;
+
+  function shareUrl(channel: "whatsapp" | "linkedin") {
+    const url = `${window.location.origin}${destinationUrl}`;
+    if (channel === "whatsapp") {
+      return `https://wa.me/?text=${encodeURIComponent(`${shareText} ${url}`)}`;
+    }
+    return `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+  }
+
+  async function copyMessage() {
+    const url = `${window.location.origin}${destinationUrl}`;
+    setCopied((await copyText(`${shareText} ${url}`)) ? "copied" : "failed");
+    window.setTimeout(() => setCopied("idle"), 2400);
+  }
 
   return (
     /* Marigold tint: this is the part of the page that makes the pool FORM
@@ -67,7 +87,7 @@ export default function CampaignShareKit({
           {/* "campaign" is the table name; the eyebrow above already says pool. */}
           <h2 className="mt-1 text-lg font-bold">Invite someone</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            The share images show the real count and how many more are needed — no invented scarcity.
+            {shareText}
           </p>
         </div>
         <button type="button" className="btn-accent btn-sm" onClick={() => void nativeShare()}>
@@ -75,6 +95,16 @@ export default function CampaignShareKit({
         </button>
       </div>
       <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+        <a className="btn-accent justify-start" href={shareUrl("whatsapp")} target="_blank" rel="noreferrer">
+          Share on WhatsApp
+        </a>
+        <a className="btn-accent justify-start" href={shareUrl("linkedin")} target="_blank" rel="noreferrer">
+          Share on LinkedIn
+        </a>
+        <button type="button" className="btn-ghost justify-start" onClick={() => void copyMessage()}>
+          <Copy className="h-4 w-4" aria-hidden />
+          {copied === "copied" ? "Message copied" : "Copy share message"}
+        </button>
         <a className="btn-ghost justify-start" href={asset("whatsapp")} download><Download className="h-4 w-4" aria-hidden /> WhatsApp status</a>
         <a className="btn-ghost justify-start" href={asset("instagram")} download><Download className="h-4 w-4" aria-hidden /> Instagram square</a>
         <a className="btn-ghost justify-start" href={asset("linkedin")} download><Download className="h-4 w-4" aria-hidden /> LinkedIn / X</a>

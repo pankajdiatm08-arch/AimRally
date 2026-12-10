@@ -9,7 +9,6 @@ import BackLink from "@/components/common/BackLink";
 import { backTarget } from "@/lib/nav/backTarget";
 import SessionTime from "@/components/common/SessionTime";
 import MilestoneProgress from "@/components/sessions/MilestoneProgress";
-import { languageLabel } from "@/config/instruction";
 import Questions from "@/components/sessions/Questions";
 import PoolFaq from "@/components/faq/PoolFaq";
 import { rupees } from "@/components/sessions/SessionCard";
@@ -632,7 +631,6 @@ export default async function SessionPage({
         <p className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-sm text-muted-foreground">
           <span>{session.durationMinutes} minutes</span>
           <span>{{ video: "Video", audio: "Audio", text: "Text" }[session.mode] ?? session.mode}</span>
-          <span>{languageLabel(session.language)}</span>
         </p>
       </div>
 
@@ -751,7 +749,7 @@ export default async function SessionPage({
           {/* F1/F2/F3 all live behind one link, because a mentor weighing
               "move it or cancel it" needs both in front of them. */}
           <Link href={`/sessions/${id}/manage`} className="btn-ghost">
-            Manage — move, cancel, files
+            Edit class details and manage
           </Link>
         </div>
       )}

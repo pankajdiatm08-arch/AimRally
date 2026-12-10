@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { terms } from "@/config/terminology";
 /**
  * Generating an invite link is the single most important action on this
@@ -17,7 +18,27 @@ export default function CampaignActions({
   signedIn: boolean;
   hasSession: boolean;
 }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const closed = status !== "gathering_learners" && status !== "open_to_mentors";
+
+  async function join() {
+    setBusy(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/campaigns/${campaignId}/join`, { method: "POST" });
+      const json = await res.json();
+      if (!json.ok) {
+        setError(json.error?.message ?? "Could not reserve your seat.");
+        return;
+      }
+      window.location.reload();
+    } catch {
+      setError("Could not reach the server. Try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   if (!signedIn) {
     return (
@@ -71,9 +92,16 @@ export default function CampaignActions({
               You are in this learning pool. You will be told when a {terms.partnerLower} takes it on.
             </p>
           ) : (
-            <p className="text-sm text-muted-foreground">
-              Open an invite link from whoever shared this learning pool to join it.
-            </p>
+            <div className="card p-5">
+              <p className="font-bold">Reserve your seat</p>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Join this pool directly from the shared link. Payment is requested only after a partner confirms the class.
+              </p>
+              <button type="button" className="btn-accent mt-3" disabled={busy} onClick={() => void join()}>
+                {busy ? "Reserving…" : "Join this pool"}
+              </button>
+              {error && <p role="alert" className="mt-2 text-sm font-semibold text-destructive">{error}</p>}
+            </div>
           )}
 
           {canInvite && (

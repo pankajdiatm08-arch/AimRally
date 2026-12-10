@@ -85,6 +85,7 @@ export default function LiveRoom({
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [myPulse, setMyPulse] = useState<PulseSignal | null>(null);
   const [err, setErr] = useState("");
+  const [ending, setEnding] = useState(false);
   const [presentSeconds, setPresentSeconds] = useState<number | null>(null);
   const feedRef = useRef<HTMLOListElement>(null);
 
@@ -239,24 +240,38 @@ export default function LiveRoom({
   }
 
   async function endSession() {
-    if (!window.confirm("End the class and close the room for everyone?")) return;
+    if (ending || !window.confirm("End the class, close the room for everyone, and mark it delivered?")) return;
+    setEnding(true);
+    setErr("");
 
     try {
       const res = await fetch(`/api/sessions/${sessionId}/live`, { method: "DELETE" });
       const json = await res.json();
-      if (json.ok) {
-        const manualAttendanceReview = json.data?.requiresManualAttendanceReview === true;
-        window.alert(manualAttendanceReview
-          ? "Class room closed. Because video ran in an external provider, review and save attendance from the class details before completing the class."
-          : `Room closed. ${json.data.attendanceMarked} learner(s) marked present — those who were in the room for at least ${Math.round(json.data.requiredSeconds / 60)} minutes.`
-        );
-        router.push(manualAttendanceReview
-          ? `/sessions/${sessionId}#attendance`
-          : `/sessions/${sessionId}`
-        );
+      if (!json.ok) {
+        setErr(json.error?.message ?? "Could not close the room. Please try again.");
+        return;
       }
+
+      if (json.data?.requiresManualAttendanceReview === true) {
+        router.push(`/sessions/${sessionId}#attendance`);
+        return;
+      }
+
+      // Closing a native room and finishing the class are one action in this
+      // UI. Leaving status=live here made the dashboard advertise Live now
+      // after the mentor had already closed the room.
+      const completed = await fetch(`/api/sessions/${sessionId}/complete`, { method: "POST" });
+      const completion = await completed.json();
+      if (!completion.ok) {
+        setErr(`The room is closed, but the class is not finished yet: ${completion.error?.message ?? "try Mark class complete on the class details page."}`);
+        return;
+      }
+      router.push(`/sessions/${sessionId}`);
+      router.refresh();
     } catch {
-      setErr("Could not reach the server.");
+      setErr("Could not reach the server. Check the class before trying again.");
+    } finally {
+      setEnding(false);
     }
   }
 
@@ -420,9 +435,10 @@ export default function LiveRoom({
               </div>
             )}
 
-            <button className="btn-danger mt-5" onClick={() => void endSession()}>
-              End class and close the room
+            <button className="btn-danger mt-5" disabled={ending} onClick={() => void endSession()}>
+              {ending ? "Ending class…" : externalVideoProvider ? "Close room and review attendance" : "End class and mark delivered"}
             </button>
+            {err && <p role="alert" className="notice-error mt-3">{err}</p>}
             <p className="mt-1 text-sm text-muted-foreground">
               {externalVideoProvider
                 ? "External video attendance is reviewed manually after class; save that review before completing the class."

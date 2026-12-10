@@ -37,7 +37,8 @@ export default function NewSeriesForm({
   const [verticalKey, setVerticalKey] = useState(defaultVertical || verticals[0]?.key || "");
   const [cadence, setCadence] = useState<Cadence>("weekly");
   const [occurrences, setOccurrences] = useState(6);
-  const [free, setFree] = useState(false);
+  const [pricingChoice, setPricingChoice] = useState<"free" | "paid" | null>(null);
+  const free = pricingChoice === "free";
   const [priceRupees, setPriceRupees] = useState("499");
   const [firstLocal, setFirstLocal] = useState("");
   const [durationMinutes, setDurationMinutes] = useState(60);
@@ -191,17 +192,30 @@ export default function NewSeriesForm({
           Keep it free, or set a price for each class.
         </StepHeading>
 
-        <div className="mt-3">
-          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm font-semibold text-foreground">
-            <input type="checkbox" checked={free} onChange={(e) => setFree(e.target.checked)}
-              className="h-5 w-5 accent-[hsl(var(--primary))]" />
-            Free series
-          </label>
-          {free ? (
+        <fieldset className="mt-3">
+          <legend className="sr-only">Choose whether this series is free or paid</legend>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border p-3 text-sm font-semibold text-foreground">
+              <input type="radio" name="pricing" value="free" checked={pricingChoice === "free"}
+                onChange={() => setPricingChoice("free")}
+                className="h-5 w-5 accent-[hsl(var(--primary))]" />
+              Free series
+            </label>
+            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-border p-3 text-sm font-semibold text-foreground">
+              <input type="radio" name="pricing" value="paid" checked={pricingChoice === "paid"}
+                onChange={() => setPricingChoice("paid")}
+                className="h-5 w-5 accent-[hsl(var(--primary))]" />
+              Paid series
+            </label>
+          </div>
+          {pricingChoice === null && (
+            <p className="mt-2 text-sm text-muted-foreground">Choose one before publishing.</p>
+          )}
+          {pricingChoice === "free" ? (
             <p className="mt-2 text-sm text-muted-foreground">
               No payment step for any class in the series.
             </p>
-          ) : (
+          ) : pricingChoice === "paid" ? (
             <div className="mt-3">
               <label className="label" htmlFor="price">Price per class (₹)</label>
               <input id="price" className="input" type="number" min={1} step={1}
@@ -210,8 +224,8 @@ export default function NewSeriesForm({
                 Charged per class. Learners can buy one class or all the rest at once.
               </p>
             </div>
-          )}
-        </div>
+          ) : null}
+        </fieldset>
       </section>
 
       <section className="card p-5">
@@ -243,7 +257,7 @@ export default function NewSeriesForm({
       {error && <FormError>{error}</FormError>}
 
       <button type="submit" className="btn-primary w-full"
-        disabled={busy || title.length < 3 || titleTooLong || !firstLocal}>
+        disabled={busy || pricingChoice === null || title.length < 3 || titleTooLong || !firstLocal}>
         {busy ? "Publishing…" : `Publish ${occurrences} classes`}
       </button>
     </form>

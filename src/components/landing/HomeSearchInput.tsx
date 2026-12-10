@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Search } from "lucide-react";
 
 /**
  * The landing page's search box. Same rule as `/search` (14 Oct, measured by
@@ -20,5 +21,10 @@ export default function HomeSearchInput({ topic }: { topic: string | null }) {
   const placeholder = topic
     ? (wide ? `Try “${topic}”, a partner’s name, or a credential` : `e.g. ${topic}`)
     : (wide ? "Search a topic, a partner’s name or a credential" : "A topic or a partner’s name");
-  return <input id="home-outcome-search" name="q" className="input h-12 scroll-mt-24" placeholder={placeholder} />;
+  return (
+    <div className="relative">
+      <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" aria-hidden />
+      <input id="home-outcome-search" name="q" className="input h-12 scroll-mt-24 pl-10" placeholder={placeholder} />
+    </div>
+  );
 }

@@ -131,6 +131,13 @@ export default async function CampaignPage({
   const session = sessions.find((s) => s.campaignId === campaign.id) ?? null;
 
   const free = campaign.perLearnerPaise === 0;
+  const shareRemaining = Math.max(0, campaign.floorLearners - campaign.learnerCount);
+  const sharePerson = campaign.mentorName ?? "a Learning Partner";
+  const shareText = session
+    ? `Book ${campaign.title} with ${sharePerson} on AimRally — your seat is ready.`
+    : shareRemaining > 0
+    ? `${shareRemaining} ${shareRemaining === 1 ? "seat" : "seats"} left to learn ${campaign.title} with ${sharePerson} — join my pool.`
+    : `${campaign.learnerCount} of ${campaign.floorLearners} seats filled for ${campaign.title} — join my pool.`;
 
   /**
    * ⚠️  THE MENTOR SIDE OF THIS PAGE. Both `accept` and `confirm` had a
@@ -511,8 +518,14 @@ export default async function CampaignPage({
         />
       )}
 
-      {socialCardsEnabled && (
-        <CampaignShareKit campaignId={campaign.id} canInvite={joined || isOriginator} />
+      {socialCardsEnabled && (joined || isOriginator) && (
+        <CampaignShareKit
+          campaignId={campaign.id}
+          canInvite={joined || isOriginator}
+          shareText={shareText}
+          shareTitle={`${campaign.title} · AimRally`}
+          destinationUrl={session ? `/sessions/${session.id}` : `/campaigns/${campaign.id}`}
+        />
       )}
 
       {config.flags.enablePromoteChannels === true && <PromoteSlot campaign={campaign} />}

@@ -60,7 +60,7 @@ export default function AdminNav({ consoleFlags = {} }: { consoleFlags?: Console
         <span className="hidden sm:inline">Admin</span>
         <ChevronDown aria-hidden className="h-3.5 w-3.5 text-muted-foreground" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-72">
+      <DropdownMenuContent className="w-72 max-h-[calc(100vh-5rem)] overflow-y-auto">
         {/* Everything, in one place, for an admin who knows what they want. */}
         <DropdownMenuItem asChild>
           <Link href="/admin">

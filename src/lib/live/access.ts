@@ -5,6 +5,8 @@ import { canUseStoredMediaProvider, liveMediaMode } from "@/lib/live/mediaPolicy
 import { liveMediaPreferenceFromCookieHeader } from "@/lib/live/preferences";
 
 export type LiveFlags = {
+  liveKitEnabled: boolean;
+  zegoEnabled: boolean;
   realtimeKitEnabled: boolean;
   liveVideoEnabled: boolean;
   liveAudioEnabled: boolean;
@@ -12,10 +14,14 @@ export type LiveFlags = {
   providerFallbackEnabled: boolean;
   lowBandwidthEnabled: boolean;
   screenShareEnabled: boolean;
+  dailyEnabled: boolean;
+  hundredMsEnabled: boolean;
 };
 
 export async function resolveLiveFlags(): Promise<LiveFlags> {
   const [
+    liveKitEnabled,
+    zegoEnabled,
     realtimeKitEnabled,
     liveVideoEnabled,
     liveAudioEnabled,
@@ -23,7 +29,11 @@ export async function resolveLiveFlags(): Promise<LiveFlags> {
     providerFallbackEnabled,
     lowBandwidthEnabled,
     screenShareEnabled,
+    dailyEnabled,
+    hundredMsEnabled,
   ] = await Promise.all([
+    isEnabled("enableLiveKitVideo"),
+    isEnabled("enableZegoLiveVideo"),
     isEnabled("enableCloudflareRealtimeKit"),
     isEnabled("enableLiveVideo"),
     isEnabled("enableLiveAudio"),
@@ -31,8 +41,22 @@ export async function resolveLiveFlags(): Promise<LiveFlags> {
     isEnabled("enableLiveProviderFallback"),
     isEnabled("enableLowBandwidthMode"),
     isEnabled("enableLiveScreenShare"),
+    isEnabled("enableDailyLiveVideo"),
+    isEnabled("enable100msLiveVideo"),
   ]);
-  return { realtimeKitEnabled, liveVideoEnabled, liveAudioEnabled, textFallbackEnabled, providerFallbackEnabled, lowBandwidthEnabled, screenShareEnabled };
+  return {
+    liveKitEnabled,
+    zegoEnabled,
+    realtimeKitEnabled,
+    liveVideoEnabled,
+    liveAudioEnabled,
+    textFallbackEnabled,
+    providerFallbackEnabled,
+    lowBandwidthEnabled,
+    screenShareEnabled,
+    dailyEnabled,
+    hundredMsEnabled,
+  };
 }
 
 export type LiveJoinResult = {
@@ -58,10 +82,14 @@ export async function mintLiveJoin(input: {
   displayName: string;
   isMentor: boolean;
   experienceType: string | null | undefined;
+  scheduledEndAt?: string;
   cookieHeader?: string | null;
   flags?: LiveFlags;
 }): Promise<LiveJoinResult> {
   const flags = input.flags ?? await resolveLiveFlags();
+  if (input.scheduledEndAt && Date.parse(input.scheduledEndAt) <= Date.now()) {
+    throw new Error("SESSION_CLOSED");
+  }
   const preference = liveMediaPreferenceFromCookieHeader(input.cookieHeader);
   let mediaMode = liveMediaMode({
     videoEnabled: flags.liveVideoEnabled,
@@ -90,6 +118,7 @@ export async function mintLiveJoin(input: {
     mediaMode: "text_only",
     audienceMode: receiveOnly ? "receive_only" : "interactive",
     screenShareEnabled: false,
+    expiresAt: input.scheduledEndAt,
   });
 
   // RealtimeKit is the only connected adapter that can currently enforce
@@ -110,8 +139,9 @@ export async function mintLiveJoin(input: {
     };
   }
 
-  if (input.room.provider === "cloudflare_realtimekit" && !flags.realtimeKitEnabled) {
-    if (!flags.textFallbackEnabled) throw new Error("FEATURE_DISABLED: RealtimeKit is disabled");
+  const providerEnabled = input.room.provider !== "cloudflare_realtimekit" || flags.realtimeKitEnabled;
+  if (!providerEnabled) {
+    if (!flags.textFallbackEnabled) throw new Error("FEATURE_DISABLED: live classroom is disabled");
     mediaMode = "text_only";
   }
 
@@ -147,6 +177,7 @@ export async function mintLiveJoin(input: {
       mediaMode,
       audienceMode: receiveOnly ? "receive_only" : "interactive",
       screenShareEnabled: screenShareRequested,
+      expiresAt: input.scheduledEndAt,
     });
   } catch (error) {
     if (!flags.providerFallbackEnabled || !flags.textFallbackEnabled) throw error;
@@ -155,7 +186,6 @@ export async function mintLiveJoin(input: {
     provider = "mock";
     ticket = await textTicket();
   }
-
   if (input.room.provider === "cloudflare_realtimekit" && ticket.providerParticipantId) {
     await providerData.liveDelivery.rememberProviderParticipant({
       sessionId: input.sessionId,

@@ -1040,5 +1040,61 @@ export function liveDeliveryRepo(client: ClientGetter) {
         completed: row.completed === true,
       };
     },
+
+    async reserveProviderCapacity(
+      sessionId: string,
+      provider: "livekit" | "zego" | "cloudflare_realtimekit" | "daily" | "hundred_ms"
+    ): Promise<import("@/lib/db/types").LiveProviderUsageReservation> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("reserve_live_provider_capacity", {
+        p_session_id: sessionId,
+        p_provider: provider,
+      });
+      assertOk(error);
+      const row = (data ?? {}) as Record<string, unknown>;
+      return {
+        reserved: row.reserved === true,
+        provider,
+        periodKey: String(row.period_key ?? ""),
+        reservedMinutes: num(row.reserved_minutes),
+        usedMinutes: num(row.used_minutes),
+        remainingMinutes: num(row.remaining_minutes),
+        actualMinutes: num(row.actual_minutes),
+        reason: row.reason == null ? undefined : String(row.reason),
+      };
+    },
+
+    async releaseProviderCapacity(
+      sessionId: string,
+      provider: "livekit" | "zego" | "cloudflare_realtimekit" | "daily" | "hundred_ms"
+    ): Promise<void> {
+      const sb = await client();
+      const { error } = await sb.rpc("release_live_provider_capacity", {
+        p_session_id: sessionId,
+        p_provider: provider,
+      });
+      assertOk(error);
+    },
+
+    async reconcileProviderUsage(sessionId: string): Promise<void> {
+      const sb = await client();
+      const { error } = await sb.rpc("reconcile_live_provider_usage", {
+        p_session_id: sessionId,
+      });
+      assertOk(error);
+    },
+
+    async expireLiveRooms(): Promise<LiveRoom[]> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("expire_live_rooms", {});
+      assertOk(error);
+      return asRows<{ session_id: string; provider: string; room_ref: string }>(data).map((row) => ({
+        sessionId: row.session_id,
+        provider: row.provider,
+        roomRef: row.room_ref,
+        openedAt: null,
+        closedAt: null,
+      }));
+    },
   };
 }

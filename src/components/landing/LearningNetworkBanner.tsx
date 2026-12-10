@@ -170,7 +170,7 @@ export default function LearningNetworkBanner({
           </div>
         ) : (
         /* Phones: these four come AFTER the search box (`LandingPoints`, review 13 Oct). */
-        <div className="hidden gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
           {FEATURES(terms.partners).map(({ icon: Icon, title, body }) => (
             <div key={title} className="rounded-2xl border border-primary-foreground/20 bg-primary-foreground/10 p-4 backdrop-blur-md">
               <Icon className="h-5 w-5 text-primary-foreground/80" aria-hidden />
@@ -183,19 +183,6 @@ export default function LearningNetworkBanner({
       </div>
       {/* With a pool in the hero, the four points stay — as a light row of
           words under it, not four more boxes competing with the pool. */}
-      {formingPool && (
-        <ul className="relative mt-8 hidden gap-x-6 gap-y-4 border-t border-primary-foreground/15 pt-6 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-          {FEATURES(terms.partners).map(({ icon: Icon, title, body }) => (
-            <li key={title} className="flex gap-3">
-              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-primary-foreground/80" aria-hidden />
-              <span>
-                <span className="block text-sm font-bold">{title}</span>
-                <span className="mt-0.5 block text-xs leading-relaxed text-primary-foreground/80">{body}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      )}
     </section>
   );
 }

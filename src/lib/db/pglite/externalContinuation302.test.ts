@@ -208,6 +208,31 @@ describe("305 — only real provider destinations may be saved", () => {
   });
 });
 
+describe("309 — Meet/Zoom destinations are free-class only", () => {
+  it("refuses an external destination on a paid class", async () => {
+    const mentor = await person("mentor", true);
+    const session = String((await owner(
+      `insert into public.sessions (mentor_id, title, vertical_key, price_paise, mode, language, scheduled_at,
+                                    duration_minutes, timezone, floor_learners, capacity, status)
+       values ($1::uuid, 'Paid external refusal', $2, 49900, 'video', 'en', now() + interval '10 minutes',
+               60, 'Asia/Kolkata', 1, 10, 'scheduled') returning id`, [mentor, TRACK]))[0]!.id);
+    const result = await run(as(mentor),
+      "select public.upsert_session_external_delivery($1::uuid, 'google_meet', $2, 60) as r",
+      [session, MEET1]);
+    expect(result.error).toMatch(/PAID_CLASS_EXTERNAL_NOT_ALLOWED/);
+    expect(await owner("select 1 from public.session_external_deliveries where session_id = $1::uuid", [session])).toHaveLength(0);
+  });
+
+  it("refuses repricing after a free class has an external destination", async () => {
+    const f = await externalClass();
+    const result = await run(service,
+      "update public.sessions set price_paise = 49900 where id = $1::uuid",
+      [f.session]);
+    expect(result.error).toMatch(/PAID_CLASS_EXTERNAL_NOT_ALLOWED/);
+    expect((await owner("select price_paise from public.sessions where id = $1::uuid", [f.session]))[0]!.price_paise).toBe(0);
+  });
+});
+
 describe("302 — the part clock and the one release path", () => {
   it("40-minute limit: part 2 from minute 35, part 3 from minute 70, for everyone", async () => {
     const f = await externalClass();

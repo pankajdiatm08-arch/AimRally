@@ -34,7 +34,8 @@
  *     would mint a join ticket against the wrong vendor's API using another
  *     vendor's room reference.
  */
-import { createHmac } from "crypto";
+import { createHmac, randomInt } from "crypto";
+import { AccessToken, RoomServiceClient, TrackSource } from "livekit-server-sdk";
 import { IS_PRODUCTION } from "@/lib/config/env";
 import {
   signTicket,
@@ -197,6 +198,20 @@ function cloudflareRealtimeKitProvider(): LiveProvider {
       return meeting.id;
     },
 
+    async discardRoom(roomRef) {
+      await realtimeKitRequest(`/meetings/${encodeURIComponent(roomRef)}`, {
+        method: "DELETE",
+        body: "{}",
+      });
+    },
+
+    async closeRoom(roomRef) {
+      await realtimeKitRequest(`/meetings/${encodeURIComponent(roomRef)}`, {
+        method: "DELETE",
+        body: "{}",
+      });
+    },
+
     async joinTicket({
       sessionId,
       roomRef,
@@ -357,6 +372,167 @@ function jitsiProvider(): LiveProvider {
   };
 }
 
+/** LiveKit Cloud — room creation and participant JWTs stay server-side. */
+function liveKitProvider(): LiveProvider {
+  const url = (process.env.LIVEKIT_URL ?? "").trim();
+  const apiKey = (process.env.LIVEKIT_API_KEY ?? "").trim();
+  const apiSecret = (process.env.LIVEKIT_API_SECRET ?? "").trim();
+
+  function config() {
+    if (!url || !apiKey || !apiSecret) {
+      throw new Error("LiveKit is not fully configured.");
+    }
+    return { url, apiKey, apiSecret };
+  }
+
+  function roomService() {
+    const c = config();
+    const apiUrl = c.url.replace(/^wss:/i, "https:").replace(/^ws:/i, "http:");
+    return new RoomServiceClient(apiUrl, c.apiKey, c.apiSecret);
+  }
+
+  return {
+    driver: "livekit",
+    label: "LiveKit",
+    canRecord: false,
+
+    async createRoom({ sessionId, title, scheduledEndAt, maxParticipants }) {
+      const c = config();
+      const roomName = `mp-${sessionId.replace(/-/g, "").slice(0, 24)}`;
+      const service = roomService();
+      await service.createRoom({
+        name: roomName,
+        ...(maxParticipants ? { maxParticipants } : {}),
+        emptyTimeout: 10 * 60,
+        departureTimeout: 5 * 60,
+        metadata: JSON.stringify({ title, scheduledEndAt: scheduledEndAt ?? null }),
+      });
+      return roomName;
+    },
+
+    async discardRoom(roomRef) {
+      await roomService().deleteRoom(roomRef);
+    },
+
+    closeRoom: async function (roomRef: string) {
+      await roomService().deleteRoom(roomRef);
+    },
+
+    async joinTicket({ sessionId, roomRef, userId, displayName, role, expiresAt: expiresAtIso, screenShareEnabled }): Promise<JoinTicket> {
+      const c = config();
+      const expiresAt = expiresAtIso
+        ? Math.floor(Date.parse(expiresAtIso) / 1000)
+        : Math.floor(Date.now() / 1000) + TICKET_TTL_SECONDS;
+      const identity = createHmac("sha256", c.apiSecret)
+        .update(`${sessionId}:${userId}:${role}`)
+        .digest("hex")
+        .slice(0, 48);
+
+      const token = new AccessToken(c.apiKey, c.apiSecret, {
+        identity,
+        name: displayName,
+        ttl: Math.max(60, expiresAt - Math.floor(Date.now() / 1000)),
+      });
+      token.addGrant({
+        room: roomRef,
+        roomJoin: true,
+        roomCreate: false,
+        canPublishSources: [
+          TrackSource.CAMERA,
+          TrackSource.MICROPHONE,
+          ...(screenShareEnabled ? [TrackSource.SCREEN_SHARE, TrackSource.SCREEN_SHARE_AUDIO] : []),
+        ],
+        canPublishData: true,
+        canSubscribe: true,
+        canUpdateOwnMetadata: true,
+      });
+
+      const jwt = await token.toJwt();
+      return {
+        url: `/sessions/${sessionId}/live/livekit#token=${encodeURIComponent(jwt)}`,
+        inProduct: false,
+        embedded: true,
+        providerParticipantId: identity,
+        security: {
+          identityBound: false,
+          providerEnforcedExpiry: true,
+          expiresInSeconds: Math.max(1, expiresAt - Math.floor(Date.now() / 1000)),
+          bearerLink: true,
+        },
+        capabilities: { screenShare: screenShareEnabled === true },
+      };
+    },
+  };
+}
+
+/** Server-side ZEGOCLOUD Token04 signing. The browser only gets the short-lived Kit token. */
+function zegoProvider(): LiveProvider {
+  const rawAppId = process.env.NEXT_PUBLIC_ZEGOCLOUD_APP_ID ?? process.env.ZEGOCLOUD_APP_ID ?? "";
+  const serverSecret = process.env.ZEGO_SERVER_SECRET ?? "";
+  const appId = Number(rawAppId);
+
+  function config() {
+    if (!Number.isSafeInteger(appId) || appId <= 0 || !serverSecret) {
+      throw new Error("ZEGOCLOUD is not fully configured.");
+    }
+    return { appId, serverSecret };
+  }
+
+  return {
+    driver: "zego",
+    label: "ZEGOCLOUD",
+    canRecord: false,
+
+    async createRoom({ sessionId }) {
+      config();
+      return `mp-${sessionId.replace(/-/g, "").slice(0, 24)}`;
+    },
+
+    async joinTicket({ sessionId, roomRef, userId, displayName, expiresAt: expiresAtIso }): Promise<JoinTicket> {
+      const { appId: configuredAppId, serverSecret: secret } = config();
+      const now = Math.floor(Date.now() / 1000);
+      const expiresAt = expiresAtIso
+        ? Math.floor(Date.parse(expiresAtIso) / 1000)
+        : now + TICKET_TTL_SECONDS;
+      const identity = createHmac("sha256", secret)
+        .update(`${sessionId}:${userId}`)
+        .digest("hex")
+        .slice(0, 48);
+      const tokenInfo = {
+        app_id: configuredAppId,
+        user_id: identity,
+        nonce: randomInt(1, 2_147_483_647),
+        ctime: now,
+        expire: expiresAt,
+        payload: JSON.stringify({ room_id: roomRef, privilege: { 1: 1, 2: 1 }, stream_id_list: [] }),
+      };
+      const serialized = JSON.stringify(tokenInfo);
+      const signature = createHmac("sha256", secret).update(serialized).digest("hex");
+      const token04 = `04${Buffer.from(serialized).toString("base64")}.${signature}`;
+      const kitToken = `${token04}#${Buffer.from(JSON.stringify({
+        userID: identity,
+        roomID: roomRef,
+        userName: encodeURIComponent(displayName.slice(0, 100)),
+        appID: configuredAppId,
+      })).toString("base64")}`;
+
+      return {
+        url: `/sessions/${sessionId}/live/zego#token=${encodeURIComponent(kitToken)}`,
+        inProduct: false,
+        embedded: true,
+        providerParticipantId: identity,
+        security: {
+          identityBound: false,
+          providerEnforcedExpiry: true,
+          expiresInSeconds: Math.max(1, expiresAt - now),
+          bearerLink: true,
+        },
+        capabilities: { screenShare: true },
+      };
+    },
+  };
+}
+
 /**
  * Daily.co. Free tier: one concurrent room and a monthly participant-minute
  * cap on the account as a whole — real numbers, set by Daily, not by us.
@@ -375,9 +551,9 @@ function dailyProvider(): LiveProvider {
   return {
     driver: "daily",
     label: `Daily.co${domain ? ` (${domain})` : ""}`,
-    canRecord: true,
+    canRecord: false,
 
-    async createRoom({ sessionId }) {
+    async createRoom({ sessionId, scheduledEndAt }) {
       if (!apiKey) throw new Error("DAILY_API_KEY is not set.");
 
       const name = `mp-${sessionId.replace(/-/g, "").slice(0, 24)}`;
@@ -387,7 +563,11 @@ function dailyProvider(): LiveProvider {
         body: JSON.stringify({
           name,
           privacy: "private", // Only holders of a meeting token may enter.
-          properties: { enable_chat: false, enable_recording: "cloud" },
+          properties: {
+            enable_chat: false,
+            enable_recording: "off",
+            ...(scheduledEndAt ? { eject_at: scheduledEndAt } : {}),
+          },
         }),
       });
       if (!res.ok) {
@@ -412,10 +592,23 @@ function dailyProvider(): LiveProvider {
       }
     },
 
-    async joinTicket({ roomRef, userId, displayName, role }): Promise<JoinTicket> {
+    closeRoom: async function (roomRef: string) {
+      if (!apiKey) return;
+      const res = await fetch(`https://api.daily.co/v1/rooms/${encodeURIComponent(roomRef)}`, {
+        method: "DELETE",
+        headers: { Authorization: `Bearer ${apiKey}` },
+      });
+      if (!res.ok && res.status !== 404) {
+        throw new Error(`Daily room close failed: ${res.status}`);
+      }
+    },
+
+    async joinTicket({ sessionId, roomRef, userId, displayName, role, expiresAt: expiresAtIso }): Promise<JoinTicket> {
       if (!apiKey) throw new Error("DAILY_API_KEY is not set.");
 
-      const expiresAt = Math.floor(Date.now() / 1000) + TICKET_TTL_SECONDS;
+      const expiresAt = expiresAtIso
+        ? Math.floor(Date.parse(expiresAtIso) / 1000)
+        : Math.floor(Date.now() / 1000) + TICKET_TTL_SECONDS;
       const res = await fetch("https://api.daily.co/v1/meeting-tokens", {
         method: "POST",
         headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
@@ -423,9 +616,10 @@ function dailyProvider(): LiveProvider {
           properties: {
             room_name: roomRef,
             user_name: displayName,
-            // The user id is NOT sent as Daily's `user_id` field on purpose —
-            // same reasoning as Jitsi: an internal identifier in a third
-            // party's logs is a leak this seam exists to avoid.
+            user_id: createHmac("sha256", process.env.LIVE_ROOM_SECRET ?? "mentorpool-dev-live-room-secret")
+              .update(`${sessionId}:${userId}:${role}`)
+              .digest("hex")
+              .slice(0, 48),
             is_owner: role === "host",
             exp: expiresAt,
           },
@@ -445,7 +639,7 @@ function dailyProvider(): LiveProvider {
         security: {
           identityBound: false,
           providerEnforcedExpiry: true,
-          expiresInSeconds: TICKET_TTL_SECONDS,
+          expiresInSeconds: Math.max(1, expiresAt - Math.floor(Date.now() / 1000)),
           bearerLink: true,
         },
       };
@@ -524,30 +718,53 @@ function hundredMsProvider(): LiveProvider {
       }
     },
 
-    async joinTicket({ roomRef, role }): Promise<JoinTicket> {
-      if (!accessKey || !appSecret) throw new Error("100ms is not fully configured.");
-
-      // A room code is per ROLE, not per person, and requesting it freshly
-      // does not make an older code expire. Report that honestly; the UI
-      // must never call this a personal or time-limited link.
-      const res = await fetch(`https://api.100ms.live/v2/room-codes/room/${roomRef}`, {
+    closeRoom: async function (roomRef: string) {
+      if (!accessKey || !appSecret) return;
+      const res = await fetch(`https://api.100ms.live/v2/rooms/${encodeURIComponent(roomRef)}`, {
         method: "POST",
         headers: { Authorization: `Bearer ${managementToken()}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ role: role === "host" ? "host" : "guest" }),
+        body: JSON.stringify({ enabled: false }),
       });
-      if (!res.ok) throw new Error(`100ms room-code mint failed: ${res.status}`);
+      if (!res.ok && res.status !== 404) {
+        throw new Error(`100ms room close failed: ${res.status}`);
+      }
+    },
 
-      const json = (await res.json()) as { data?: Array<{ code?: string }> };
-      const code = json.data?.[0]?.code;
-      if (!code) throw new Error("100ms returned no room code.");
+    async joinTicket({ sessionId, roomRef, role, userId, expiresAt: expiresAtIso }): Promise<JoinTicket> {
+      if (!accessKey || !appSecret) throw new Error("100ms is not fully configured.");
+
+      const now = Math.floor(Date.now() / 1000);
+      const expiresAt = expiresAtIso
+        ? Math.floor(Date.parse(expiresAtIso) / 1000)
+        : now + TICKET_TTL_SECONDS;
+      const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url");
+      const payload = Buffer.from(JSON.stringify({
+        access_key: accessKey,
+        room_id: roomRef,
+        user_id: createHmac("sha256", appSecret)
+          .update(`${sessionId}:${userId}:${role}`)
+          .digest("hex")
+          .slice(0, 48),
+        role: role === "host" ? "host" : "guest",
+        type: "app",
+        version: 2,
+        iat: now,
+        exp: expiresAt,
+      })).toString("base64url");
+      const signature = createHmac("sha256", appSecret).update(`${header}.${payload}`).digest("base64url");
+      const token = `${header}.${payload}.${signature}`;
+
+      // 100ms management room-code APIs are intentionally not used here:
+      // role codes can be shared indefinitely. This app token is person,
+      // room and expiry bound; it is never persisted.
 
       return {
-        url: `https://mentorpool.app.100ms.live/meeting/${code}`,
+        url: `https://mentorpool.app.100ms.live/meeting/${token}`,
         inProduct: false,
         security: {
           identityBound: false,
-          providerEnforcedExpiry: false,
-          expiresInSeconds: null,
+          providerEnforcedExpiry: true,
+          expiresInSeconds: Math.max(1, expiresAt - now),
           bearerLink: true,
         },
       };
@@ -556,16 +773,20 @@ function hundredMsProvider(): LiveProvider {
 }
 
 /** Every real, network-backed provider, in fallback priority order. */
-function candidateProviders(includeRealtimeKit: boolean): LiveProvider[] {
+function candidateProviders(options: LiveOpenOptions): LiveProvider[] {
   return [
-    ...(includeRealtimeKit ? [cloudflareRealtimeKitProvider()] : []),
-    dailyProvider(),
-    hundredMsProvider(),
+    ...(options.liveKitEnabled === true ? [liveKitProvider()] : []),
+    ...(options.zegoEnabled === true ? [zegoProvider()] : []),
+    ...(options.realtimeKitEnabled === true ? [cloudflareRealtimeKitProvider()] : []),
+    ...(options.dailyEnabled === true ? [dailyProvider()] : []),
+    ...(options.hundredMsEnabled === true ? [hundredMsProvider()] : []),
   ];
 }
 
 function providerFor(driver: LiveDriver): LiveProvider {
   switch (driver) {
+    case "livekit": return liveKitProvider();
+    case "zego": return zegoProvider();
     case "jitsi": return jitsiProvider();
     case "daily": return dailyProvider();
     case "hundred_ms": return hundredMsProvider();
@@ -580,6 +801,8 @@ function resolveConfiguredDriver(): LiveDriver | "auto" {
   const raw = (process.env.LIVE_PROVIDER ?? "").trim().toLowerCase();
 
   switch (raw) {
+    case "livekit": return "livekit";
+    case "zego": return "zego";
     case "jitsi": return "jitsi";
     case "daily": return "daily";
     case "hundred_ms":
@@ -601,13 +824,22 @@ function resolveConfiguredDriver(): LiveDriver | "auto" {
     default:
       throw new Error(
         `Refusing to start: LIVE_PROVIDER="${raw}" is not recognised. ` +
-        "Use auto, mock, jitsi, daily, hundred_ms or cloudflare_realtimekit."
+        "Use auto, mock, livekit, zego, jitsi, daily, hundred_ms or cloudflare_realtimekit."
       );
   }
 }
 
 export type LiveOpenOptions = {
+  liveKitEnabled?: boolean;
+  zegoEnabled?: boolean;
   realtimeKitEnabled?: boolean;
+  dailyEnabled?: boolean;
+  hundredMsEnabled?: boolean;
+  paidClass?: boolean;
+  maxParticipants?: number;
+  scheduledEndAt?: string;
+  reserveCapacity?: (provider: "livekit" | "zego" | "cloudflare_realtimekit" | "daily" | "hundred_ms") => Promise<boolean>;
+  releaseCapacity?: (provider: "livekit" | "zego" | "cloudflare_realtimekit" | "daily" | "hundred_ms") => Promise<void>;
   providerFallbackEnabled?: boolean;
   liveVideoEnabled?: boolean;
   liveAudioEnabled?: boolean;
@@ -637,7 +869,18 @@ export async function openLiveRoom(
     return { driver: mockProvider.driver, roomRef: await mockProvider.createRoom({ sessionId, title }) };
   }
 
-  if (configured !== "auto") {
+  // Free classes use the configured Jitsi host by default. Paid classes use
+  // the managed-provider waterfall below, which starts with LiveKit and then
+  // falls back to ZEGOCLOUD when capacity or availability requires it.
+  if (options.paidClass !== true && configured === "auto" && (process.env.JITSI_HOST ?? "").trim()) {
+    const jitsi = jitsiProvider();
+    return { driver: jitsi.driver, roomRef: await jitsi.createRoom({ sessionId, title }) };
+  }
+
+  // An explicitly selected Jitsi host is an operator decision, including for
+  // a paid class. Automatic paid-class fallback remains on managed/private
+  // providers; selecting Jitsi must not silently create a chat-only mock room.
+  if (configured !== "auto" && (options.paidClass !== true || configured === "jitsi")) {
     if (configured === "cloudflare_realtimekit" && options.realtimeKitEnabled === false) {
       if (options.textFallbackEnabled === false) {
         throw new Error("FEATURE_DISABLED: Cloudflare RealtimeKit is switched off");
@@ -654,22 +897,48 @@ export async function openLiveRoom(
   //     "cannot use this one right now", and the same, single reaction to
   //     both is what makes this "always running" rather than something that
   //     needs a human to notice and switch a flag.
-  const candidates = candidateProviders(options.realtimeKitEnabled === true);
+  const candidates = candidateProviders(options);
   const attempted = options.providerFallbackEnabled === false ? candidates.slice(0, 1) : candidates;
+  let capacityRejected = false;
+  let providerHadCapacity = false;
   for (const provider of attempted) {
+    const billableProvider = provider.driver as "livekit" | "zego" | "cloudflare_realtimekit" | "daily" | "hundred_ms";
+    let reserved = false;
     try {
-      const roomRef = await provider.createRoom({ sessionId, title });
+      if (options.paidClass === true && options.reserveCapacity) {
+        reserved = await options.reserveCapacity(billableProvider);
+        if (!reserved) {
+          capacityRejected = true;
+          continue;
+        }
+        providerHadCapacity = true;
+      }
+      const roomRef = await provider.createRoom({
+        sessionId,
+        title,
+        scheduledEndAt: options.scheduledEndAt,
+        maxParticipants: options.maxParticipants,
+      });
       return { driver: provider.driver, roomRef };
     } catch (e) {
+      if (reserved && options.releaseCapacity) {
+        await options.releaseCapacity(billableProvider).catch((releaseError) => {
+          console.error(`[live] provider capacity release failed for ${sessionId}`, releaseError);
+        });
+      }
       console.warn(`[live] ${provider.driver} unavailable, trying the next provider: ${e}`);
     }
+  }
+
+  if (options.paidClass === true && capacityRejected && !providerHadCapacity) {
+    throw new Error("LIVE_PROVIDER_CAPACITY_FULL");
   }
 
   // Never silently move a private class onto the public meet.jit.si service.
   // Jitsi is an automatic media fallback only when an operator supplied a
   // host they have deliberately accepted/configured. Otherwise preserve the
   // class in MentorPool's private text/attendance room.
-  if (options.providerFallbackEnabled !== false && (process.env.JITSI_HOST ?? "").trim()) {
+  if (options.paidClass !== true && options.providerFallbackEnabled !== false && (process.env.JITSI_HOST ?? "").trim()) {
     const jitsi = jitsiProvider();
     return { driver: jitsi.driver, roomRef: await jitsi.createRoom({ sessionId, title }) };
   }
@@ -680,7 +949,7 @@ export async function openLiveRoom(
 }
 
 const KNOWN_DRIVERS: readonly LiveDriver[] = [
-  "mock", "jitsi", "hundred_ms", "daily", "cloudflare_realtimekit",
+  "mock", "jitsi", "hundred_ms", "daily", "cloudflare_realtimekit", "livekit", "zego",
 ];
 
 /**
@@ -698,6 +967,14 @@ export async function discardLiveRoom(driver: string, roomRef: string): Promise<
   return true;
 }
 
+export async function closeLiveRoom(driver: string, roomRef: string): Promise<boolean> {
+  if (!KNOWN_DRIVERS.includes(driver as LiveDriver)) return false;
+  const provider = providerFor(driver as LiveDriver);
+  if (!provider.closeRoom) return false;
+  await provider.closeRoom(roomRef);
+  return true;
+}
+
 export async function joinLiveRoom(
   driver: string,
   input: {
@@ -710,6 +987,7 @@ export async function joinLiveRoom(
     mediaMode?: "video_audio" | "audio_only" | "text_only";
     audienceMode?: "interactive" | "receive_only";
     screenShareEnabled?: boolean;
+    expiresAt?: string;
   }
 ): Promise<JoinTicket> {
   if (!KNOWN_DRIVERS.includes(driver as LiveDriver)) {
