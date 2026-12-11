@@ -41,7 +41,7 @@ export async function notifySupportInbox(input: SupportInboxNotification): Promi
   if (!endpoint) return false;
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8_000);
+  const timeout = setTimeout(() => controller.abort(), 20_000);
   const appUrl = (process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://www.aimrally.com").replace(/\/$/, "");
 
   try {
