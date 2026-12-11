@@ -87,6 +87,7 @@ function readOnly(): boolean {
 }
 
 export function saveTable(table: string, schema: ColumnSchema[], rows: Row[]): void {
+  if (process.env.VERCEL || process.env.DB_DRIVER === "supabase") return;
   const protectedTable = isLeadopsTable(table);
   /**
    * ⚠️  THE READ-ONLY LOCK DOES NOT APPLY TO THE PROTECTED STORE.
