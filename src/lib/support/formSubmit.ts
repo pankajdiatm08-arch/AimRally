@@ -58,18 +58,31 @@ export async function notifySupportInbox(input: SupportInboxNotification): Promi
 
     const response = await fetch(endpoint, {
       method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-Requested-With": "XMLHttpRequest",
+      },
       body,
       redirect: "error",
       cache: "no-store",
       signal: controller.signal,
     });
 
-    if (!response.ok) {
+    const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
+    const responseText = await response.text();
+    if (!response.ok || !contentType.includes("application/json")) {
       console.error(`[support] inbox notification failed with HTTP ${response.status}`);
       return false;
     }
-    return true;
+
+    try {
+      const payload = JSON.parse(responseText) as { success?: unknown };
+      return payload.success === true || typeof payload.success === "string";
+    } catch {
+      console.error("[support] inbox notification returned invalid JSON");
+      return false;
+    }
   } catch (error) {
     console.error("[support] inbox notification failed", error);
     return false;
