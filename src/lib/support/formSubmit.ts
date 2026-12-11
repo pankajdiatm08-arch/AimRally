@@ -42,6 +42,7 @@ export async function notifySupportInbox(input: SupportInboxNotification): Promi
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 8_000);
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://www.aimrally.com").replace(/\/$/, "");
 
   try {
     const body = new URLSearchParams({
@@ -62,6 +63,8 @@ export async function notifySupportInbox(input: SupportInboxNotification): Promi
         Accept: "application/json",
         "Content-Type": "application/x-www-form-urlencoded",
         "X-Requested-With": "XMLHttpRequest",
+        Origin: appUrl,
+        Referer: `${appUrl}/support`,
       },
       body,
       redirect: "error",
