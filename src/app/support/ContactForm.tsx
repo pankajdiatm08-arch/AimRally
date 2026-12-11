@@ -7,6 +7,31 @@ import SheetSelect from "@/components/ui/SheetSelect";
 import { useTerms } from "@/components/terminology/TerminologyProvider";
 
 /**
+ * Browser-side inbox notification (inlined helper).
+ * Wraps the existing /api/support/fallback endpoint.
+ * Swap the body if you use a third-party service (EmailJS, Formspree, etc.).
+ */
+async function notifyInboxFromBrowser(p: {
+  category: string;
+  subject: string;
+  message: string;
+  name?: string;
+  email?: string;
+}): Promise<boolean> {
+  try {
+    const res = await fetch("/api/support/fallback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...p, containsNoSensitiveData: true }),
+    });
+    const json = await res.json().catch(() => ({}));
+    return res.ok && !!json.ok;
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Contact support, with the FAQ in the way on purpose.
  *
  * ⚠️  MATCHING ANSWERS ARE SHOWN AS YOU TYPE, ABOVE THE SEND BUTTON. Not to
@@ -30,7 +55,7 @@ export default function ContactForm({
   /** 259: a change request arrives pre-filled, with the entity in `context`. */
   initial?: { category: SupportCategory; subject: string; message: string; context?: Record<string, unknown> } | null;
 }) {
-  const terms=useTerms();
+  const terms = useTerms();
   const categories: { value: SupportCategory; label: string }[] = [
     { value: "general", label: "Something else" },
     { value: "account", label: "My account or signing in" },
@@ -102,6 +127,15 @@ export default function ContactForm({
       });
       const json = await res.json();
       if (json.ok) {
+        if (fallbackEnabled) {
+          void notifyInboxFromBrowser({
+            name: name.trim() || undefined,
+            email: signedIn ? undefined : email.trim(),
+            category,
+            subject: subject.trim(),
+            message: message.trim(),
+          });
+        }
         setSent(true);
         router.refresh();
       } else {
@@ -116,29 +150,22 @@ export default function ContactForm({
     }
   }
 
-
   async function sendFallback() {
     if (!fallbackEnabled || signedIn || !ready) return;
     setFallbackBusy(true);
     setErr("");
     try {
-      const res = await fetch("/api/support/fallback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          category,
-          subject: subject.trim(),
-          message: message.trim(),
-          name: name.trim() || undefined,
-          email: email.trim(),
-          containsNoSensitiveData: true,
-        }),
+      const accepted = await notifyInboxFromBrowser({
+        category,
+        subject: subject.trim(),
+        message: message.trim(),
+        name: name.trim() || undefined,
+        email: email.trim(),
       });
-      const json = await res.json().catch(() => ({}));
-      if (res.ok && json.ok) {
+      if (accepted) {
         setSent(true);
       } else {
-        setErr(json.error?.message ?? "The email could not be sent. Try again in a few minutes.");
+        setErr("The email could not be sent. Try again in a few minutes.");
       }
     } catch {
       setErr("Email is unavailable right now. Try again in a few minutes.");
