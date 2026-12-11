@@ -5,6 +5,7 @@ import { createSupportSchema } from "@/lib/api/validation";
 import { getIdentity } from "@/lib/auth/guards";
 import { isEnabled } from "@/lib/config/flags";
 import { store } from "@/lib/db";
+import { hasSensitiveSupportData, notifySupportInbox } from "@/lib/support/formSubmit";
 
 export const dynamic = "force-dynamic";
 
@@ -97,6 +98,23 @@ export async function POST(req: Request) {
       message: parsed.data.message,
       context: parsed.data.context ?? {},
     });
+
+    // Keep the in-app ticket authoritative, then notify the private support
+    // inbox for guests. A notification outage must not discard the ticket.
+    if (
+      !identity &&
+      parsed.data.email &&
+      !hasSensitiveSupportData(parsed.data) &&
+      (await isEnabled("enableFormSubmitContactFallback"))
+    ) {
+      void notifySupportInbox({
+        name: parsed.data.name,
+        email: parsed.data.email,
+        category: parsed.data.category,
+        subject: parsed.data.subject,
+        message: parsed.data.message,
+      });
+    }
     return ok(result, 201);
   } catch (e) {
     return failFromError(e);
