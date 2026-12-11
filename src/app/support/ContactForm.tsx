@@ -6,10 +6,13 @@ import SheetSelect from "@/components/ui/SheetSelect";
 
 import { useTerms } from "@/components/terminology/TerminologyProvider";
 
+const SENSITIVE_PATTERN =
+  /(?:\botp\b|one[- ]?time code|password|passcode|cvv|card\s*(?:number|no)|upi\s*pin|access[_ -]?token|api[_ -]?key|secret[_ -]?key|private[_ -]?key|bearer\s+[a-z0-9._~-]+)/i;
+
 /**
- * Browser-side inbox notification (inlined helper).
- * Wraps the existing /api/support/fallback endpoint.
- * Swap the body if you use a third-party service (EmailJS, Formspree, etc.).
+ * Browser-side inbox notification via FormSubmit (called directly from the
+ * browser, not through our server, because FormSubmit rejects server IPs).
+ * Requires `https://formsubmit.co` in the CSP connect-src.
  */
 async function notifyInboxFromBrowser(p: {
   category: string;
@@ -18,14 +21,37 @@ async function notifyInboxFromBrowser(p: {
   name?: string;
   email?: string;
 }): Promise<boolean> {
+  if (SENSITIVE_PATTERN.test(`${p.subject}\n${p.message}`)) {
+    return false;
+  }
+
   try {
-    const res = await fetch("/api/support/fallback", {
+    const endpoint = new URL("https://formsubmit.co");
+    endpoint.pathname = "/ajax/8a5b9dd245babcde7df16aa20cda7cd9";
+
+    const replyEmail = p.email?.trim() || "noreply@aimrally.com";
+    const res = await fetch(endpoint.toString(), {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...p, containsNoSensitiveData: true }),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({
+        name: p.name?.trim() || "AimRally user",
+        email: replyEmail,
+        category: p.category,
+        subject: p.subject,
+        message: p.message,
+        _subject: `[AimRally support] ${p.subject}`,
+        _template: "table",
+        _captcha: "false",
+        ...(p.email?.trim() ? { _replyto: p.email.trim() } : {}),
+      }),
     });
-    const json = await res.json().catch(() => ({}));
-    return res.ok && !!json.ok;
+
+    if (!res.ok) return false;
+    const json = (await res.json().catch(() => ({}))) as { success?: unknown };
+    return json.success === true || json.success === "true";
   } catch {
     return false;
   }
@@ -155,6 +181,12 @@ export default function ContactForm({
     setFallbackBusy(true);
     setErr("");
     try {
+      if (SENSITIVE_PATTERN.test(`${subject}\n${message}`)) {
+        setErr(
+          "Your message mentions something sensitive (like a password, OTP or card detail). Please describe the problem without it and try again."
+        );
+        return;
+      }
       const accepted = await notifyInboxFromBrowser({
         category,
         subject: subject.trim(),
