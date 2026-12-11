@@ -271,7 +271,7 @@ export default {
       // than the two we first listed, and a blocked XHR during payment is
       // the worst place to discover an allowlist is too narrow.
       join(
-        "connect-src 'self' https://*.supabase.co wss://*.supabase.co",
+        "connect-src 'self' https://formsubmit.co https://*.supabase.co wss://*.supabase.co",
         "https://api.razorpay.com https://lumberjack.razorpay.com https://*.razorpay.com https://sdk.cashfree.com https://api.cashfree.com https://sandbox.cashfree.com",
         rtkConnect,
         liveKitConnect,
