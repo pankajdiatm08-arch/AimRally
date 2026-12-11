@@ -1,5 +1,6 @@
 import "./globals.css";
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import Link from "next/link";
 // `brand` is no longer imported here: every reference now goes through
 // `resolveBrand(config.branding)`, which falls back to these same compiled
@@ -712,6 +713,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               more={memberMenuLinks.filter((l) => !["/", "/discover", "/search", "/progress"].includes(l.href))}
             />
           )}
+          <Analytics />
         </IdentityProvider>
         </BrandingProvider>
         </TerminologyProvider>
