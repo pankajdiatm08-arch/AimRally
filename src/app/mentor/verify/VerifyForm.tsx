@@ -69,6 +69,15 @@ export default function VerifyForm({
   const strict = mode === "documents";
   const docsRefusal = verificationDocumentsRefusal(mode, docs.map((d) => d.kind));
   const ready = claimedTitle.length >= 3 && exam && stage && verticalKey && docsRefusal === null;
+  const trackLabel = verticals.find((vertical) => vertical.key === verticalKey)?.label ?? "";
+  const examTrack = /bpsc|ssc|bank|upsc|gate|jee|neet|cuet|bhu|civil|exam/i.test(`${verticalKey} ${trackLabel}`);
+  const titlePlaceholder = examTrack
+    ? "BPSC 2024 Mains Qualifier"
+    : trackLabel ? `${trackLabel} result or role evidence` : "Your result, role or relevant experience";
+  const evidenceLabel = examTrack ? "Exam" : trackLabel ? "Area or skill" : "Exam or area";
+  const stageLabel = examTrack ? "Stage cleared" : trackLabel ? "Level or role" : "Stage or level";
+  const evidencePlaceholder = examTrack ? "BPSC" : trackLabel ? `${trackLabel} or relevant skill` : "Your field or skill";
+  const stagePlaceholder = examTrack ? "Mains" : trackLabel ? "Senior QA, 3 years" : "Level or role";
 
   async function upload(kind: DocKind, file: File) {
     setBusy(true);
@@ -157,7 +166,7 @@ export default function VerifyForm({
           className="input"
           value={claimedTitle}
           onChange={(e) => setClaimedTitle(e.target.value)}
-          placeholder="BPSC 2024 Mains Qualifier"
+          placeholder={titlePlaceholder}
           maxLength={120}
           required
         />
@@ -169,14 +178,14 @@ export default function VerifyForm({
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="label" htmlFor="exam">Exam</label>
+          <label className="label" htmlFor="exam">{evidenceLabel}</label>
           <input id="exam" className="input" value={exam}
-            onChange={(e) => setExam(e.target.value)} placeholder="BPSC" required />
+            onChange={(e) => setExam(e.target.value)} placeholder={evidencePlaceholder} required />
         </div>
         <div>
-          <label className="label" htmlFor="stage">Stage cleared</label>
+          <label className="label" htmlFor="stage">{stageLabel}</label>
           <input id="stage" className="input" value={stage}
-            onChange={(e) => setStage(e.target.value)} placeholder="Mains" required />
+            onChange={(e) => setStage(e.target.value)} placeholder={stagePlaceholder} required />
         </div>
       </div>
 

@@ -82,6 +82,12 @@ export default function NewSessionForm({
   const [tierWarning, setTierWarning] = useState<{ sessionId: string; message: string } | null>(null);
 
   const atFreeLimit = free && activeFreeCount >= MAX_ACTIVE_FREE;
+  const trackLabel = verticals.find((vertical) => vertical.key === verticalKey)?.label ?? "";
+  const titlePlaceholder = verticalKey.toLowerCase().includes("sdet")
+    ? "SDET — Selenium waits and flaky-test triage"
+    : /bpsc|ssc|bank|upsc|gate|jee|neet|cuet|bhu|exam/i.test(verticalKey)
+      ? `${trackLabel || "Exam"} answer structure — live walkthrough`
+      : trackLabel ? `${trackLabel} — practical live session` : "Describe the outcome learners will achieve";
 
   /**
    * ⚠️  RESOLVED AFTER MOUNT, NOT DURING RENDER — AND IT ONLY BROKE ON iOS.
@@ -236,7 +242,7 @@ export default function NewSessionForm({
               <label className="label" htmlFor="title">Title</label>
               <input id="title" className="input" value={title} maxLength={160} required
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="BPSC Mains answer structure — live walkthrough" />
+                placeholder={titlePlaceholder} />
             </div>
 
             {(workshopsEnabled || webinarsEnabled) && <div>

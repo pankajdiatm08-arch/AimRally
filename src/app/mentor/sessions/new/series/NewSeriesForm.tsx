@@ -46,6 +46,12 @@ export default function NewSeriesForm({
   const [capacity, setCapacity] = useState(20);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const trackLabel = verticals.find((vertical) => vertical.key === verticalKey)?.label ?? "";
+  const titlePlaceholder = verticalKey.toLowerCase().includes("sdet")
+    ? "SDET — weekly test automation practice"
+    : /bpsc|ssc|bank|upsc|gate|jee|neet|cuet|bhu|exam/i.test(verticalKey)
+      ? `${trackLabel || "Exam"} — weekly practice series`
+      : trackLabel ? `${trackLabel} — weekly practice series` : "Describe the outcome this series will build";
 
   /**
    * ⚠️  SAME BUG AS NewSessionForm, SAME FIX — see the long note there.
@@ -120,7 +126,7 @@ export default function NewSeriesForm({
               <label className="label" htmlFor="title">Title</label>
               <input id="title" className="input" value={title} maxLength={149} required
                 onChange={(e) => setTitle(e.target.value)}
-                placeholder="BPSC Mains — weekly answer-writing practice" />
+                placeholder={titlePlaceholder} />
               <p className="mt-1 text-sm text-muted-foreground">
                 Each class is numbered automatically: &ldquo;{title || "Your title"} — 1 of {occurrences}&rdquo;, and so on.
               </p>
