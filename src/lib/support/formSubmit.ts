@@ -78,7 +78,7 @@ export async function notifySupportInbox(input: SupportInboxNotification): Promi
 
     try {
       const payload = JSON.parse(responseText) as { success?: unknown };
-      return payload.success === true || typeof payload.success === "string";
+      return payload.success === true || payload.success === "true";
     } catch {
       console.error("[support] inbox notification returned invalid JSON");
       return false;
