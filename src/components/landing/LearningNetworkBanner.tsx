@@ -30,8 +30,11 @@ const FEATURES = (partners: string) => [
 export type FormingPool = { id: string; title: string; trackLabel: string; joined: number; required: number; shortfall: number };
 
 /** One real pool is stronger proof than a generic feature claim. */
-export function FormingPoolPreview({ pool, className = "" }: { pool: FormingPool; className?: string }) {
+export function FormingPoolPreview({ pool, className = "", viewerRole = "anonymous" }: { pool: FormingPool; className?: string; viewerRole?: "anonymous" | "learner" | "mentor" }) {
   const terms = useTerms();
+  const actionLabel = viewerRole === "mentor"
+    ? pool.shortfall === 0 ? "Teach" : "View pool"
+    : "Join pool";
   return (
     <Link
       href={`/campaigns/${pool.id}`}
@@ -57,6 +60,9 @@ export function FormingPoolPreview({ pool, className = "" }: { pool: FormingPool
             ? `One more person and it opens to ${terms.partnersLower}.`
             : `${pool.shortfall} more people and it opens to ${terms.partnersLower}.`}
       </p>
+      <span className="mt-4 inline-flex rounded-lg bg-primary px-3 py-2 text-sm font-bold text-primary-foreground">
+        {actionLabel}
+      </span>
     </Link>
   );
 }
@@ -73,11 +79,13 @@ export default function LearningNetworkBanner({
   advisoryEnabled,
   formingPool = null,
   outcomeFirst = false,
+  viewerRole = "anonymous",
 }: {
   advisoryEnabled: boolean;
   formingPool?: FormingPool | null;
   /** The existing anonymous acquisition experiment, never the default page. */
   outcomeFirst?: boolean;
+  viewerRole?: "anonymous" | "learner" | "mentor";
 }) {
   const terms=useTerms();
   /*
@@ -166,7 +174,7 @@ export default function LearningNetworkBanner({
                 who is in a pool is never shown, here or on its card.
           */
           <div className={outcomeFirst ? "hidden sm:block" : undefined}>
-            <FormingPoolPreview pool={formingPool} />
+            <FormingPoolPreview pool={formingPool} viewerRole={viewerRole} />
           </div>
         ) : (
         /* Phones: these four come AFTER the search box (`LandingPoints`, review 13 Oct). */

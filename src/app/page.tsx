@@ -274,7 +274,7 @@ export default async function Home() {
        *     1rem gap so the search plainly belongs to the hero above it.
        */}
       <div>
-        {bannerEnabled ? <LearningNetworkBanner advisoryEnabled={advisoryEnabled} formingPool={formingPool} outcomeFirst={fieldChoiceOn} /> : (
+        {bannerEnabled ? <LearningNetworkBanner advisoryEnabled={advisoryEnabled} formingPool={formingPool} outcomeFirst={fieldChoiceOn} viewerRole={identity?.activeRole === "mentor" ? "mentor" : identity ? "learner" : "anonymous"} /> : (
           <section className="card p-8 sm:p-12">
             {brand.slogan && <p className="eyebrow">{brand.slogan}</p>}
             <h1 className="mt-3 max-w-3xl text-3xl font-bold leading-tight sm:text-5xl">Form a small group around the outcome you need.</h1>
