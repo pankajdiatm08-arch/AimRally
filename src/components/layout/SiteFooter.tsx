@@ -258,7 +258,7 @@ export default function SiteFooter(props: Props) {
             assumes the reader knows what "learning proof" is. Nobody
             arriving at the footer does. Say the thing it was gesturing at.
           */}
-          <span>Every verified title shows the evidence behind it.</span>
+          {/* <span>Every verified title shows the evidence behind it.</span> */}
         </div>
       </div>
     </footer>
