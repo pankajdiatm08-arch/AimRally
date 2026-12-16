@@ -298,7 +298,7 @@ export default function LoginForm({
           </div>
           <Link
             href={signupHref}
-            className="btn-inverse-ghost shrink-0"
+            className="btn-inverse shrink-0"
           >
             Create an account
           </Link>
