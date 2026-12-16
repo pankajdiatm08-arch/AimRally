@@ -5,6 +5,7 @@ import { rupees } from "./SessionCard";
 import { poolGate } from "@/lib/campaigns/viability";
 import { poolStage } from "@/lib/campaigns/poolStage";
 import SeatFill from "./SeatFill";
+import PartnerLine from "./PartnerLine";
 import { inferDomainFamily } from "@/components/discovery/DomainArtwork";
 import { useTerms } from "@/components/terminology/TerminologyProvider";
 
@@ -138,21 +139,20 @@ export default function CampaignCard({ campaign, verticalLabel }: { campaign: Ca
             not something anyone can plan around.
       */}
       {campaign.mentorName && (
-        /* The named verified qualifier is the trust asset and the whole
-           premise — content, not a caption. */
-        <p className="mt-1 flex flex-wrap gap-x-3 text-content">
-          <span>with <strong>{campaign.mentorName}</strong></span>
-          {campaign.mentorVerifiedTitle && (
-            <span className="text-muted-foreground">{campaign.mentorVerifiedTitle}</span>
-          )}
+        <div className="mt-2">
+          <PartnerLine partner={{
+            name: campaign.mentorName,
+            verifiedTitle: campaign.mentorVerifiedTitle,
+            userId: campaign.mentorId,
+          }} />
           {campaign.scheduledAt && (
-            <span className="text-muted-foreground">
+            <span className="mt-1 block text-content text-muted-foreground">
               {new Date(campaign.scheduledAt).toLocaleDateString("en-IN", {
                 day: "numeric", month: "short",
               })}
             </span>
           )}
-        </p>
+        </div>
       )}
 
       {/*

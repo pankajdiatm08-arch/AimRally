@@ -1,3 +1,7 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+
 /**
  * Who teaches a class, as a card needs it. Read both from the public mentor
  * projection (as Live Track's `liveTrackSignals` does), never from
@@ -44,19 +48,48 @@ export default function PartnerLine({
   id?: string;
   className?: string;
 }) {
+  const router = useRouter();
   if (!partner.name && !partner.verifiedTitle) return null;
+  const profileHref = partner.userId ? `/mentors/${partner.userId}` : null;
+  const openProfile = (event: React.MouseEvent | React.KeyboardEvent) => {
+    if (!profileHref) return;
+    event.preventDefault();
+    event.stopPropagation();
+    router.push(profileHref);
+  };
   return (
     <div id={id} className={`flex items-start gap-2.5 text-sm leading-snug ${className}`}>
       {/* Hidden from assistive tech: the name and title beside it already
           say everything the picture does, and would otherwise be read twice. */}
       {partner.name && (
-        <span aria-hidden="true" className="shrink-0">
+        <span
+          className={profileHref ? "shrink-0 cursor-pointer rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" : "shrink-0"}
+          role={profileHref ? "link" : undefined}
+          tabIndex={profileHref ? 0 : undefined}
+          aria-label={profileHref ? `Open ${partner.name}'s profile` : undefined}
+          onClick={profileHref ? openProfile : undefined}
+          onKeyDown={profileHref ? (event) => {
+            if (event.key === "Enter" || event.key === " ") openProfile(event);
+          } : undefined}
+        >
           <Avatar name={partner.name} userId={partner.userId ?? partner.name} size="sm"
             verified={partner.sealed ?? Boolean(partner.verifiedTitle)} verifiedTitle={(partner.sealed ?? true) ? partner.verifiedTitle : null} />
         </span>
       )}
       <p className="min-w-0">
-        {partner.name && <span className="block break-words font-semibold text-foreground">{partner.name}</span>}
+        {partner.name && profileHref ? (
+          <span
+            className="block cursor-pointer break-words font-semibold text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+            role="link"
+            tabIndex={0}
+            onClick={openProfile}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") openProfile(event);
+            }}
+          >
+            {partner.name}
+          </span>
+        ) : partner.name ? <span className="block break-words font-semibold text-foreground">{partner.name}</span> : null}
         {partner.verifiedTitle && (
           <span className="block break-words text-muted-foreground">{partner.verifiedTitle}</span>
         )}
