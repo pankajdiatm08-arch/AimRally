@@ -341,6 +341,10 @@ export default function ProfileFocusEditor({
    if(await saveIdentity()){
     if(continueToCampaignRequest())return;
     setIdentityMsg("Saved. Others can now find you by that username.");
+    // The username banner is rendered by the server layout. Refresh that
+    // layout after the profile mutation so it disappears immediately instead
+    // of waiting for a full browser reload.
+    router.refresh();
    }
   }catch(e){setIdentityErr(e instanceof Error?e.message:"Could not save your name or username.");document.getElementById("identity-username")?.focus();}
   finally{setBusy(false);}
