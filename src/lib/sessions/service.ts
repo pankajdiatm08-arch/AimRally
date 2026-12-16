@@ -290,13 +290,15 @@ export async function confirmCampaign(input: {
 /**
  * Join a published session. Idempotent; refuses a full or past session.
  *
- * Paid seats may only be attached by the payment service after a verified
- * capture. The internal option is deliberately not exposed by the HTTP route.
+ * Paid seats may be reserved only by the payment workflow. A reservation is
+ * not access: live-room access requires the seat to become confirmed after a
+ * verified capture. The internal option is deliberately not exposed by the
+ * HTTP route.
  */
 export async function enrol(
   sessionId: string,
   userId: string,
-  options: { afterVerifiedPayment?: boolean } = {},
+  options: { allowPaidReservation?: boolean } = {},
 ): Promise<SessionSummary> {
   const data = store();
   const summary = await data.sessions.summary(sessionId);
@@ -331,7 +333,7 @@ export async function enrol(
   if (summary.mentorId === userId) {
     throw new DataError("FORBIDDEN", "You are the mentor for this session.");
   }
-  if (!summary.free && !options.afterVerifiedPayment) {
+  if (!summary.free && !options.allowPaidReservation) {
     throw new DataError("PAYMENT_REQUIRED", "Complete payment before joining this paid class.");
   }
   if (new Date(summary.scheduledAt).getTime() <= Date.now()) {

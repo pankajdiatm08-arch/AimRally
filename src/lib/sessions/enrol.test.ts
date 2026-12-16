@@ -147,7 +147,7 @@ describe("taking a seat", () => {
 
   it("allows the payment service to attach a paid seat after verified capture", async () => {
     seed("confirmed", { price: 99900 });
-    await enrol(SESSION, LEARNER, { afterVerifiedPayment: true });
+    await enrol(SESSION, LEARNER, { allowPaidReservation: true });
     const seat = store.rows("session_participants").find((p) => p.user_id === LEARNER);
     expect(seat?.seat_status).toBe("reserved");
   });
