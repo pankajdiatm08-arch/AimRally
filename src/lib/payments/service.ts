@@ -477,7 +477,7 @@ export async function startSeriesCheckout(input: {
     // already exists, and a `reserved` row from an abandoned attempt must
     // not send this down the INSERT path into a unique violation.
     if (!(await data.sessions.hasSeatRow(occurrence.id, input.learnerId))) {
-      await enrol(occurrence.id, input.learnerId);
+      await enrol(occurrence.id, input.learnerId, { afterVerifiedPayment: true });
     }
 
     const order = await data.payments.createOrder(occurrence.id);

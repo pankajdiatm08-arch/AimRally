@@ -139,11 +139,16 @@ describe("taking a seat", () => {
     expect(await codeOf(enrol(SESSION, MENTOR))).toBe("FORBIDDEN");
   });
 
-  it("reserves rather than confirms a seat on a PAID class", async () => {
+  it("refuses a paid class before payment", async () => {
     seed("confirmed", { price: 99900 });
-    await enrol(SESSION, LEARNER);
-    const seat = store.rows("session_participants")
-      .find((p) => p.user_id === LEARNER);
-    expect(seat?.seat_status, "payment attaches to a reserved seat").toBe("reserved");
+    expect(await codeOf(enrol(SESSION, LEARNER))).toBe("PAYMENT_REQUIRED");
+    expect(store.rows("session_participants").some((p) => p.user_id === LEARNER)).toBe(false);
+  });
+
+  it("allows the payment service to attach a paid seat after verified capture", async () => {
+    seed("confirmed", { price: 99900 });
+    await enrol(SESSION, LEARNER, { afterVerifiedPayment: true });
+    const seat = store.rows("session_participants").find((p) => p.user_id === LEARNER);
+    expect(seat?.seat_status).toBe("reserved");
   });
 });
