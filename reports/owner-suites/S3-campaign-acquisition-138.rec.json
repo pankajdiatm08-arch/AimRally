@@ -1,0 +1,62 @@
+[
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "title": "'Too basic' dismissal suppresses only the level",
+    "id": "55",
+    "check": "eval:recommendation#66 — dismiss \"SQL Basics\" as 'I already know this' (the product's wording for 'too basic'), re-search \"sql\"",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 evaluation (2026-12-17T04:48:06.842Z): #66 PASS — SQL_HI_BEG #5→absent; SQL_INT #1 (reason shown); 4/5 SQL in the top 5. 245: classes at the level the learner already knows leave the results (unless a level is typed); the next level up rises with \"next step after <class>, which you already know\"; the subject stays."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "title": "'Too expensive' feedback → cheaper alternatives",
+    "id": "56",
+    "check": "eval:recommendation#7 (dismiss the ₹2,499 class as 'Too expensive', re-search \"python interview\") and #64 (an off-focus 'too expensive' dismissal does not push the field down)",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 evaluation (2026-12-17T04:48:06.842Z): #7 PASS, #64 PASS. Cheaper same-subject classes rise (\"cheaper than a class you marked too expensive\"); the subject is not dropped; nothing at or above the dismissed price stays in the top 5."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "title": "Wrong-time feedback adjusts schedule preference",
+    "id": "57",
+    "check": "eval:recommendation#67 — dismiss a class as 'Wrong time', re-search \"python interview\"; the slot it ran in is learned and steps down",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 evaluation (2026-12-17T04:48:06.842Z): #67 PASS — slot learned from Wed 30 Dec 19:00 IST = weekday evening; PY_DSA_HI #8→#9; \"not on weekday evenings, which you marked as the wrong time\" on PY_ADV_HI_PRICY, PY_BOOT_1. 245: a 'wrong_time' dismissal records the class's day kind and part of day in the learner's own zone (learner_schedule_preferences); classes in that slot step down unless a time is typed, with the reason on the top two only. A typed schedule still wins (eval #11: PASS)."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "title": "Mentor language fit boost",
+    "id": "66",
+    "check": "eval:recommendation#68 (a Hindi-teaching partner, a Hindi pool: +10 and the reason) and #69 (the control: a partner who does not teach in Hindi gets neither)",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 evaluation (2026-12-17T04:48:06.842Z): #68 PASS — POOL_PY_HI score 95; language reason shown; #69 PASS — POOL_PY_HI score 85; language reason absent. 245: hyper_partner_language_fit reads the pool's language from 235's vocabulary (exactly one language named in its own words) and the partner's own classes; mentor_opportunity_feed_hyper adds the points and says why."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "title": "Mentor availability fit (weekend)",
+    "id": "67",
+    "check": "Weekend partner vs weekday-only partner for a weekend pool",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "not-applicable",
+    "note": "Not applicable today: the product stores no partner availability (days or hours) and pools have no schedule, so there is nothing to fit. Adding it means a partner availability model and a pool's intended time (docs/STATUS.md 'next')."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "title": "Online campaign does not exclude a remote mentor",
+    "id": "68",
+    "check": "An online pool must not exclude a partner because of location",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "not-applicable",
+    "note": "Not applicable: every class and pool is online (sessions.mode allows only video/audio/text; eval #13 executes that CHECK: PASS) and the partner opportunity feed has no location input, so a remote partner cannot be excluded by location."
+  }
+]

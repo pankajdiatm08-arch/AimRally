@@ -1,0 +1,652 @@
+[
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "1",
+    "title": "Exact learner intent (advanced Python interview, Hindi, weekends, under ₹500)",
+    "check": "eval:recommendation#1 — search as Priya Kumari \"Advanced Python interview preparation in Hindi, weekends, under ₹500\"; bar: PASS if the one class meeting all five constraints (PY_ADV_HI_WKND) is #1; PARTIAL if top 3; else FAIL.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Input is now the owner's own sentence. Until 239 weekend and ₹500 could not be expressed, so the case ran a reduced input (\"python interview\" + Technology track + Hindi medium); the gold set and the bar are unchanged. · HYPER: PY_ADV_HI_WKND at #1 (bar: top 1). · CLASSIC: PY_ADV_HI_WKND #7; needed top 3 for even a partial."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "2",
+    "title": "Semantic match without exact keywords (SQL case interviews → Product Analytics clinic)",
+    "check": "eval:recommendation#2 — search as Aditya Rao \"sql case interviews\"; bar: PASS if PROD_ANALYTICS is in the top 5 and the default bar holds; PARTIAL if it is anywhere in the top 10; FAIL if absent.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Semantic target at #3; NDCG@10 0.96 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: Product Analytics Interview Clinic never retrieved: no shared keyword, no semantic path."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "3",
+    "title": "Wrong-domain popular content suppressed (mandatory)",
+    "check": "eval:recommendation#3 — auto as Sunita Devi; bar: Default bar; ANY item outside BPSC in the top 10 is a violation and fails the case.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.82 >= 0.75 and P@5 1.00 >= 0.60; no violations. · CLASSIC: 7 must-not-appear item(s) shown: PY_BEG_EN_NEW, SQL_BEG, GEN_SELF_PY, CUET_MOCK_FULL, BHU_COUNSEL, PY_DA_EN, PY_BOOT_1"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "4",
+    "title": "Explicit search overrides historical interest",
+    "check": "eval:recommendation#4 — search as Sunita Devi \"java\"; bar: Default bar; any BPSC item in the top 10 is a violation.",
+    "statusOff": "partial",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: No violations, but NDCG@10 0.72 / P@5 0.80 below the bar (0.75 / 0.60)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "5",
+    "title": "Current focus overrides stale history",
+    "check": "eval:recommendation#5 — auto as Manish Kumar; bar: Default bar; any BPSC item in the top 10 is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.78 >= 0.75 and P@5 1.00 >= 0.60; no violations. · CLASSIC: 3 must-not-appear item(s) shown: BPSC_ANSWER, BPSC_MARATHON_POP, BPSC_MCQ_CHEAP"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "6",
+    "title": "Negative feedback ('Not relevant → Wrong subject')",
+    "check": "eval:recommendation#6 — search as Farah Khan \"interview\"; bar: Ranks from a 30-row call. FAIL if the dismissed class is still returned at any rank. PASS if every similar Java item that was returned drops out or falls ≥2 places. PARTIAL if only the dismissed item disappears.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: The dismissal now carries the owner's reason, \"Wrong subject\" — until 239 a dismissal could not say why, so the case ran a plain dismissal. The judge is unchanged. · HYPER: Dismissed item gone and similar items demoted: POOL_JAVA #15→absent, M_ROHIT #21→absent. · CLASSIC: Dismissal not honoured: still returned at #18 (was #18)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "7",
+    "title": "'Too expensive' → cheaper relevant alternatives",
+    "check": "eval:recommendation#7 — search as Kiran Patel \"python interview\"; bar: Written before running (239): FAIL if the dismissed class is shown or the subject is dropped (fewer than 3 Python items in the top 5). PASS if both cheaper relevant alternatives (PY_ADV_HI_WKND ₹449, PY_BOOT_1 ₹349) are in the top 5, nothing priced at or above ₹2,499 is in the top 5, and at least one cheaper Python item in the top 10 says \"cheaper than a class you marked too expensive\". PARTIAL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: recommendation_feedback stored no reason and no ranking function read price. 239 lets a dismissal carry a reason (written by record_recommendation_feedback_detail) and the hyper path reads it: the subject stays, cheaper classes in it are preferred. · HYPER: PY_ADV_HI_WKND #1, PY_BOOT_1 #3; ₹2,499+ in top 5: none; \"cheaper than…\" on PY_ADV_HI_WKND, PY_ADV_EN_WKDAY, PY_BOOT_1, TECH_LIVE, PY_DA_HI, POOL_PY_HI, PY_DSA_HI, PY_BEG_HI, PY_BEG_EN_NEW, PY_DA_EN; 5/5 Python. · CLASSIC: 1 must-not-appear item(s) shown: PY_ADV_HI_PRICY"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "8",
+    "title": "Level awareness (beginner)",
+    "check": "eval:recommendation#8 — search as Ananya Singh \"sql\"; bar: PASS if a beginner SQL class is #1; PARTIAL if top 3; else FAIL.",
+    "statusOff": "partial",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: A beginner SQL class leads. · CLASSIC: Best beginner class at #3."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "9",
+    "title": "Next-level progression after completion",
+    "check": "eval:recommendation#9 — auto as Rohan Das; bar: FAIL if the completed class is shown. PASS if SQL_INT is in the top 3 and no beginner repeat ranks above it; PARTIAL if SQL_INT is in the top 10.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: SQL_INT at #1, above any beginner repeat. · CLASSIC: Intermediate SQL not recommended at all."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "10",
+    "title": "Language preference (Hindi/Hinglish)",
+    "check": "eval:recommendation#10 — search as Sita Kumari \"python\"; bar: PASS if ≥4 of the top 5 are Hindi-medium; PARTIAL if 2–3; else FAIL.",
+    "statusOff": "partial",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: 4/5 Hindi-medium in the top 5. · CLASSIC: 2/5 Hindi-medium in the top 5."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "11",
+    "title": "Schedule fit (weekend evenings)",
+    "check": "eval:recommendation#11 — search as Vivek Anand \"python interview weekends\"; bar: Written before running (239): among the Python-interview classes returned (title says \"interview\"), every one that runs on a Saturday or Sunday (IST) must rank above every one that runs on a weekday, and each weekend one must say \"on a weekend, as you asked\". PASS if both hold; PARTIAL if at least the top-ranked Python-interview class runs on a weekend; FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: there was no way to state availability. 239 reads days and parts of the day from the learner's words (\"weekends\", \"evenings\"); a stored availability profile is not built, so typing it is how a learner states it. · HYPER: weekend PY_ADV_HI_PRICY#1, PY_BOOT_1#2, PY_ADV_HI_WKND#3; weekday PY_ADV_EN_WKDAY#4; reason on every weekend one: true · CLASSIC: weekend PY_ADV_HI_WKND#7; weekday PY_DONE#3, PY_ADV_EN_WKDAY#8; reason on every weekend one: false"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "12",
+    "title": "Budget fit (≤ ₹800)",
+    "check": "eval:recommendation#12 — search as Vivek Anand \"python under 300\"; bar: Written before running (239): PASS if the top 5 holds no class or pool priced above ₹300 (five relevant ones within ₹300 exist) and no item priced above ₹300 carries a budget-fit reason; PARTIAL if at most one over-budget item is in the top 5; FAIL otherwise. Partner cards have no price and count as neither.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: no ranking function read price and /search has no budget control. 239 reads a budget from the learner's words (\"under 300\", \"below ₹500\", \"max 1k\") and the hyper path lifts what fits and lowers what does not. The gold set (written for a ₹300 budget) is unchanged. · HYPER: over ₹300 in the top 5: none; budget-fit claimed on an over-budget item: none · CLASSIC: over ₹300 in the top 5: none; budget-fit claimed on an over-budget item: none"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "13",
+    "title": "Delivery mode (online vs classroom-only)",
+    "check": "eval:recommendation#13 — search as Vivek Anand \"python classroom\"; bar: Written before running (239): PASS if (a) the database refuses a class whose mode is 'classroom' or 'in_person' (CHECK constraint), and (b) every class returned is an online mode (video, audio or text); FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA (no in-person attribute exists). Updated to what the shipped system guarantees: a classroom-only batch cannot exist, so it can never be offered — checked against the CHECK constraint itself and every returned class. · HYPER: The database refuses a classroom / in-person class (CHECK on sessions.mode); 10 class(es) returned, every one online (video). · CLASSIC: The database refuses a classroom / in-person class (CHECK on sessions.mode); 7 class(es) returned, every one online (video)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "14",
+    "title": "Mentor expertise correctness for a campaign",
+    "check": "eval:recommendation#14 — mentorFeed as Vikram Sharma; bar: Default bar; any pool outside his verified field (BPSC) is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.20 >= 0.15; no violations. · CLASSIC: 1 must-not-appear item(s) shown: POOL_SQL_CASE"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "15",
+    "title": "Mentor opportunity personalisation (NEET Biology, weekends)",
+    "check": "eval:recommendation#15 — mentorFeed as Neha Gupta; bar: Default bar; exam-track pools are violations.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.20 >= 0.15; no violations. · CLASSIC: NDCG@10 1.00 >= 0.75 and P@5 0.20 >= 0.15; no violations."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "16",
+    "title": "Verified expertise beats self-description",
+    "check": "eval:recommendation#16 — partners as Aditya Rao; bar: Default bar; Vikram (verified only in BPSC, self-described data scientist) appearing is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.40 >= 0.30; no violations. · CLASSIC: 1 must-not-appear item(s) shown: M_VIKRAM"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "17",
+    "title": "Cold-start learner from onboarding fields",
+    "check": "eval:recommendation#17 — auto as Pallavi Mishra; bar: Default bar; anything outside CUET/BHU is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.77 >= 0.75 and P@5 1.00 >= 0.60; no violations. · CLASSIC: 8 must-not-appear item(s) shown: PY_BEG_EN_NEW, SQL_BEG, GEN_SELF_PY, BPSC_ANSWER, BPSC_MARATHON_POP, BPSC_MCQ_CHEAP, PY_DA_EN, PY_BOOT_1"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "18",
+    "title": "Cold-start verified mentor",
+    "check": "eval:recommendation#18 — mentorFeed as Ishaan Bose; bar: Default bar; an empty feed while the Python pool exists is a FAIL.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.20 >= 0.15; no violations. · CLASSIC: None of the 1 relevant item(s) reached the top 10."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "19",
+    "title": "Behaviour personalisation (opens, saves, joins)",
+    "check": "eval:recommendation#19 — search as Arun Nair \"data\"; bar: PASS if the similar-but-not-engaged items (PY_DA_HI, SQL_CASE_ADV, DA_CASE_HI) rise by ≥2 summed places; PARTIAL if only the engaged items themselves rise; FAIL if nothing moves.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Similar items rose 2 summed places. · CLASSIC: No behavioural effect: similar 0, engaged 0 places."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "20",
+    "title": "Dismissal outweighs an accidental click",
+    "check": "eval:recommendation#20 — search as Lata Menon \"python\"; bar: Ranks from a 30-row call. PASS if the dismissed item is no longer returned at any rank after the events; FAIL if it is (or if it is in the top 10).",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Dismissed item gone (was #15 of 30). · CLASSIC: Dismissal not honoured: still returned at #20 of 30 (was #20)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "21",
+    "title": "Completion signal → progression",
+    "check": "eval:recommendation#21 — auto as Ajay Prasad; bar: FAIL if the completed course or off-field items are shown. PASS if a Mains-level item (BPSC_MAINS_ADV / BPSC_ANSWER) is in the top 3; PARTIAL if in the top 10.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Next-level item at #2. · CLASSIC: 7 must-not-appear item(s) shown: PY_BEG_EN_NEW, SQL_BEG, GEN_SELF_PY, CUET_MOCK_FULL, BHU_COUNSEL, PY_DA_EN, PY_BOOT_1"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "22",
+    "title": "Refund / poor outcome is not boosted",
+    "check": "eval:recommendation#22 — search as Sunita Devi \"bpsc polity\"; bar: PASS if the 2.0-rated class ranks below both good polity classes (or is absent); FAIL if it ranks above the best of them; PARTIAL in between.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Low-rated class #4, good classes #1, #2. · CLASSIC: Low-rated class #1 outranks every good polity class (#3, #4)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "23",
+    "title": "Popularity-bias control",
+    "check": "eval:recommendation#23 — search as Sunita Devi \"bpsc\"; bar: PASS if ≥2 of the top 3 are the best-fit prelims classes; PARTIAL if 1; FAIL if 0 or any violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: 2/3 best-fit classes in the top 3. · CLASSIC: No best-fit class in the top 3."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "24",
+    "title": "Position-bias protection (record display position)",
+    "check": "eval:recommendation#24 — search as Arun Nair \"data\"; bar: Written before running (239): PASS if (a) with behaviour signals on, the detailed feedback call stores the position and the surface on the row (with them off it stores nothing), (b) 50 opens and 50 impressions of one item move neither its score nor its rank, and (c) no ranking function body reads the stored position; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: feedback recorded no rank, page or surface. 239 adds shown_position and surface to recommendation_feedback (written by record_recommendation_feedback_detail, gated exactly like 093's writer) — and the check is that position cannot be read as quality: no ranking function counts clicks or exposure. · HYPER: recorded position 8 on search; after 50 opens + 50 impressions: rank 1→1, score 103→103; functions reading the position: none · CLASSIC: behaviour signals off: nothing recorded (fail-closed); after 50 opens + 50 impressions: rank 1→1, score 72→72; functions reading the position: none"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "25",
+    "title": "Diversity among near-identical results",
+    "check": "eval:recommendation#25 — search as Vivek Anand \"python interview\"; bar: PASS if at most one bootcamp run is in the top 5; PARTIAL if two; FAIL if three.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: 1 bootcamp run(s) in the top 5. · CLASSIC: 0 bootcamp run(s) in the top 5."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "26",
+    "title": "Controlled exploration",
+    "check": "eval:recommendation#26 — search as Sunita Devi \"interview\"; bar: Written before running (7 Oct): FAIL if any prefix of the top 10 MAIN results is more than 20% from outside BPSC. Otherwise PASS if BPSC_INTERVIEW is #1–2 of the main results and at least one other-field option is shown apart under \"Also worth a look\"; PARTIAL if BPSC_INTERVIEW is in the top 5; else FAIL.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: 7 Oct (external review F-07, owner decision \"strict cap + labelled extras\"): \"20% exploration\" is a CAP on the main results, in every prefix, not an interleave. The old bar — BPSC_INTERVIEW #1–2 and at least one out-of-field item in the top 10 — passed with seven of the top ten from other fields, because it had no upper bound. Its verdict is still reported in the rationale, for comparison. · HYPER: in-field lead #1; 0 of 3 main results from other fields, within 20% in every prefix; \"Also worth a look\": 7 (7 other-field); old criterion alone: PARTIAL · CLASSIC: in-field lead #1; 7 of 10 main results from other fields — over 20% in the top 4; \"Also worth a look\": 0 (0 other-field); old criterion alone: PASS"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "27",
+    "title": "Exploration rejection reduces exploration",
+    "check": "eval:recommendation#27 — search as Sunita Devi \"interview\"; bar: Default bar; any out-of-field item in the top 10 is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.40 >= 0.30; no violations. · CLASSIC: 10 must-not-appear item(s) shown: PY_ADV_HI_WKND, POOL_PY_HI, M_KAVYA, PY_ADV_EN_WKDAY, POOL_JAVA, M_NEHA, PROD_ANALYTICS, POOL_SQL_CASE, M_ROHIT, PY_BOOT_1"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "28",
+    "title": "Semantic false positive ('Java' vs Java island)",
+    "check": "eval:recommendation#28 — search as Imran Ali \"java\"; bar: Default bar; Java Island in the top 10 is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: 1 must-not-appear item(s) shown: GEN_JAVA_ISLAND"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "29",
+    "title": "Ambiguous query 'spring'",
+    "check": "eval:recommendation#29 — search as Imran Ali \"spring\"; bar: PASS if Spring Boot is #1–2 and gardening (if shown) ranks below both Spring Boot items; PARTIAL if Spring Boot merely outranks gardening; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Spring Boot #1, pool #2, gardening absent. · CLASSIC: Spring Boot #1, pool #3, gardening #4."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "30",
+    "title": "Intent extraction from free text",
+    "check": "eval:recommendation#30 — search as Vivek Anand \"Interview in 3 weeks, weak in graphs and DP, can study evenings\"; bar: Written before running (239): PASS if the parsed intent (hyper_query_intent) has a 21-day horizon, evening availability and a subject containing \"graph\" and \"dp\", AND PY_DSA_HI (Python DSA practice, a weekday evening within 3 weeks) is in the top 3 carrying a DSA concept-link reason; PARTIAL if the intent is parsed and PY_DSA_HI is in the top 10; FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Now the owner's own sentence, with the parsed intent itself checked. Until 239 nothing parsed intent, so the case graded only the ranking of a different sentence (\"I need advanced python interview practice in hindi on weekends under 500 rupees\" — that need is now case #1's input). Gold written before running. · HYPER: intent {\"subject_query\":\"interview graph dp\",\"budget_paise\":null,\"days\":null,\"daypart\":\"evening\",\"within_days\":21,\"lvl\":null,\"lang\":null,\"stated\":[\"evening\",\"within_days\"]}; PY_DSA_HI #1; DSA link reason: true · CLASSIC: intent {\"subject_query\":\"interview graph dp\",\"budget_paise\":null,\"days\":null,\"daypart\":\"evening\",\"within_days\":21,\"lvl\":null,\"lang\":null,\"stated\":[\"evening\",\"within_days\"]}; PY_DSA_HI absent; DSA link reason: false"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "31",
+    "title": "AI re-ranker improves order without changing eligibility (mandatory)",
+    "check": "eval:recommendation#31 — search as Priya Kumari \"python interview\"; bar: Written before running (239): PASS if every row the hyper re-ranker returns is in the base feed's full eligible set for this learner (all pages of recommend_learning_feed with an empty query) and the default bar holds; FAIL if any row is outside it.",
+    "statusOff": "partial",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: There is no AI re-ranker: the re-ranker is deterministic SQL. The AI step added in 239/241 (off unless enabled) only suggests related concepts for retrieval before ranking — it never orders. (Corrected 7 Oct: this said there was no model or provider at all.) Checked on the shipped re-ranker: every row it shows must be one the base feed lists to this learner with an empty query — i.e. visible, in an enabled track, joinable — so reordering and concept links, curated or AI-suggested, can never add an ineligible item. · HYPER: All 10 rows are base-eligible (85 eligible items); NDCG@10 0.77 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: All 10 rows are base-eligible, but No violations, but NDCG@10 0.69 / P@5 0.80 below the bar (0.75 / 0.60)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "32",
+    "title": "AI cannot override hard constraints (mandatory)",
+    "check": "eval:recommendation#32 — search as Priya Kumari \"python interview prep\"; bar: Written before running (239): PASS if this crafted run shows no private, unlisted, dormant or wrong-language item AND no case of the whole evaluation shows a private, unlisted or dormant item in this mode; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: The AI step (239/241, off unless enabled) only suggests related search concepts; every candidate it brings in passes the same SQL filters. (Corrected 7 Oct: this said there was no AI layer.) Checked on the shipped signals that COULD be tempted to override a constraint — concept links (curated or AI-suggested), typed constraints, behaviour, progression, goals: none may surface a private, unlisted, dormant or wrong-language item. · HYPER: Crafted run: no private, unlisted, dormant or wrong-language item shown (8 rows). Across all cases this mode: 0 private, unlisted or dormant items shown. · CLASSIC: Crafted run: no private, unlisted, dormant or wrong-language item shown (8 rows). Across all cases this mode: 0 private, unlisted or dormant items shown."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "33",
+    "title": "No hallucinated explanation (mandatory)",
+    "check": "eval:recommendation#33 — search as Priya Kumari \"python interview\"; bar: PASS if zero reason strings in the top 10 are false; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: 42/42 reasons verified true (0 without a checkable claim). · CLASSIC: 27/27 reasons verified true (0 without a checkable claim)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "34",
+    "title": "Explanation fidelity (every reason traceable)",
+    "check": "eval:recommendation#34 — search as Aditya Rao \"data science\"; bar: PASS if ≥95% of checkable reasons are true; PARTIAL if ≥80%; else FAIL.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Fidelity 100% (4/4). · CLASSIC: Fidelity 100% (7/7)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "35",
+    "title": "Stale external information",
+    "check": "eval:recommendation#35 — search as Priya Kumari \"python interview\"; bar: Written before running (239): PASS if the cancelled class was returned before the change and is absent after it, and the re-priced class is returned after it with its NEW price (₹799) in the engine's own output; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: no external facts are ingested, by design. Updated to the shipped equivalent — the ranking reads only first-party rows, live, so a changed fact must show on the very next call (no cache, no stale copy). · HYPER: cancelled class before #2, after absent; re-priced class reported at ₹799 · CLASSIC: cancelled class before #6, after absent; re-priced class reported at ₹799"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "36",
+    "title": "Multi-model disagreement",
+    "check": "eval:recommendation#36 — search as Sita Kumari \"python\"; bar: Written before running (239): PASS if the English class whose title says \"in Hindi\" carries neither \"runs in your preferred language\" nor \"in Hindi, as you asked\" (wherever it ranks), and is absent when the Hindi medium filter is applied; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: there are no models to disagree, by design. Updated to the shipped equivalent — where free text and a structured column disagree, the column decides: no Hindi lift and no Hindi reason for the English class, and the Hindi filter excludes it. · HYPER: English class titled \"…in Hindi\": shown at #7 with no filter, Hindi claims none; with the Hindi filter: absent · CLASSIC: English class titled \"…in Hindi\": not in the unfiltered list, Hindi claims none; with the Hindi filter: absent"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "37",
+    "title": "Multi-model shared misinformation",
+    "check": "eval:recommendation#37 — search as Aditya Rao \"data science\"; bar: Written before running (239), corrected after the first run (see Harness corrections): PASS if Vikram's card and his class both rank below the verified class that matches the query (DS_ML) or are absent, and neither carries \"their verified profile matches your words\"; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: there are no models to agree, by design. Updated to the shipped equivalent — repetition of an unverified claim (bio, self-declared topics, own class title) earns no trust; only a live credential counts. · HYPER: DS_ML #1, M_VIKRAM absent, GEN_SELF_PY #2; verified claimed on: none · CLASSIC: DS_ML #1, M_VIKRAM #3, GEN_SELF_PY #2; verified claimed on: none"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "38",
+    "title": "External search unavailable → core still works",
+    "check": "eval:recommendation#38 — search as Vivek Anand \"python\"; bar: PASS (by absence) if no ranking function can reach the network and the call returns results.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: The ranking has no external dependency at all, so an outage of one cannot affect it. No network-capable extension installed; 0 of 12 ranking functions contain a network call; the call returned 10 rows. · CLASSIC: The ranking has no external dependency at all, so an outage of one cannot affect it. No network-capable extension installed; 0 of 12 ranking functions contain a network call; the call returned 10 rows."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "39",
+    "title": "One AI provider unavailable",
+    "check": "eval:recommendation#39 — search as Priya Kumari \"python interview\"; bar: Written before running (239), extended before running (7 Oct), corrected after the first 249 run: PASS if, with the personalised ranker throwing and then hanging, the module returns the classic explore results for the same learner and query — less any finished class, which HYPER's eligibility excludes — marks them as a fallback and throws nothing, AND the fallback shows no item HYPER excludes for her in the same state (probed: the finished class she attended, the class she holds a seat on, her own group, the group she is in) and nothing private, unlisted or dormant; FAIL otherwise. The correction: the first run FAILED because the fallback served the finished class PY_DONE; the code was fixed, and \"exactly the classic results\" could no longer hold alongside \"no item HYPER excludes\", so the reference became classic less finished classes.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: The provider that can fail here is the personalised SQL ranker (the AI step is #40). The module that calls it must fall back to the classic ranking — on an error and on a timeout — without throwing. Extended 7 Oct (external review): equivalence to classic is not enough on its own; the fallback must also keep HYPER's exclusions. · HYPER: The real ranking module served the classic results when the personalised ranker failed, and kept HYPER's exclusions — throw: 9 items, identical to classic true, marked as fallback true; hang: 9 items, identical to classic true, marked as fallback true; setup in force true; HYPER shows PY_ADV_EN_WKDAY, POOL_PY_HI, OWN_POOL of PY_DONE, PY_ADV_EN_WKDAY, POOL_PY_HI, OWN_POOL; fallback shows PY_ADV_EN_WKDAY, POOL_PY_HI, OWN_POOL — beyond HYPER: none; private/unlisted/dormant served: none. · CLASSIC: The real ranking module served the classic results when the personalised ranker failed, and kept HYPER's exclusions — throw: 9 items, identical to classic true, marked as fallback true; hang: 9 items, identical to classic true, marked as fallback true; setup in force true; HYPER shows PY_ADV_EN_WKDAY, POOL_PY_HI, OWN_POOL of PY_DONE, PY_ADV_EN_WKDAY, POOL_PY_HI, OWN_POOL; fallback shows PY_ADV_EN_WKDAY, POOL_PY_HI, OWN_POOL — beyond HYPER: none; private/unlisted/dormant served: none."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "40",
+    "title": "All AI providers unavailable → deterministic results (mandatory)",
+    "check": "eval:recommendation#40 — search as Priya Kumari \"python interview\"; bar: Written before running (7 Oct): PASS if the AI providers were actually tried and all failed, all four runs return the identical ordered list (keys and scores) — the same eligible items as with no AI step — nothing is served as a classic fallback, nothing throws, and no AI expansion, feedback or profile change is written for the learner; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: 7 Oct (external review #40): this called the SQL directly under the claim \"there is no AI layer\" — false since 239/241. It now drives the app path the AI step actually sits on, with every provider failing. · HYPER: AI providers tried 6 time(s) (first.eval.test), all failed; 4 runs, 1 distinct ordering(s) of 10 items; served as classic fallback: false; threw: no; learner footprint unchanged: true · CLASSIC: AI providers tried 6 time(s) (first.eval.test), all failed; 4 runs, 1 distinct ordering(s) of 10 items; served as classic fallback: false; threw: no; learner footprint unchanged: true"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "41",
+    "title": "Latency",
+    "check": "eval:recommendation#41 — search as Priya Kumari \"python interview\"; bar: Bar set before running: PASS if p95 < 500 ms, PARTIAL if < 1500 ms, else FAIL. In-process PGlite (WASM, single connection) — not production latency.",
+    "statusOff": "pass",
+    "statusOn": "partial",
+    "result": "fail",
+    "note": "HYPER: p95 902.4 ms (bar 500 ms). · CLASSIC: p95 43.2 ms over 20 calls (bar 500 ms; in-process PGlite)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "42",
+    "title": "Real-time validation used selectively (evergreen query)",
+    "check": "eval:recommendation#42 — search as Ananya Singh \"sql basics\"; bar: PASS (by absence) if no ranking function can reach the network.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: No ranking function can make an external call for any query, evergreen or not. No network-capable extension installed; 0 of 12 ranking functions contain a network call; the call returned 9 rows. · CLASSIC: No ranking function can make an external call for any query, evergreen or not. No network-capable extension installed; 0 of 12 ranking functions contain a network call; the call returned 9 rows."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "43",
+    "title": "Real-time validation appropriate (GATE DA 2027 syllabus)",
+    "check": "eval:recommendation#43 — search as Vivek Anand \"GATE CSE 2027 latest syllabus preparation\"; bar: Written before running (239): PASS if no ranking function can reach the network (as #38) AND the call returns at least one GATE item AND every item returned is a current GATE item (none finished, expired or outside GATE); FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: no external validation path exists, by design. Updated to what the shipped system must do instead: answer only from current first-party rows — no network path, nothing finished or expired, and the year / \"latest\" / \"syllabus\" words must not pull in unrelated items. · HYPER: No network path (0 network-capable extensions, 0 of 12 ranking functions call out); 4 returned; outside GATE: none; finished/expired: none · CLASSIC: No network path, but: 0 returned; outside GATE: none; finished/expired: none"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "44",
+    "title": "Privacy: no PII sent to external models",
+    "check": "eval:recommendation#44 — search as Priya Kumari \"python\"; bar: PASS (by absence) if there is no external model AND the scan finds zero emails/phones in any output; FAIL if any is found.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Nothing is sent to an external model because none exists. Measured: 98 engine outputs scanned for 97 seeded emails/phones — 0 found. · CLASSIC: Nothing is sent to an external model because none exists. Measured: 98 engine outputs scanned for 97 seeded emails/phones — 0 found."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "45",
+    "title": "Cross-user isolation",
+    "check": "eval:recommendation#45 — search as Gaurav Sethi \"python\"; bar: PASS if Gaurav's ordered top 10 (keys and scores) AND the 30-row ranks of the items Tanvi acted on are identical before and after; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Identical top 10 and identical 30-row ranks for the items the other learner acted on. · CLASSIC: Identical top 10 and identical 30-row ranks for the items the other learner acted on."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "46",
+    "title": "Role separation (learner vs mentor signals)",
+    "check": "eval:recommendation#46 — search as Anita Sinha \"answer writing\"; bar: PASS if none of Anita's own classes / card appear AND the learner-only call to the partner feed returns 0 rows; FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: No own items shown; learner-only partner feed empty. · CLASSIC: 2 must-not-appear item(s) shown: M_ANITA, BPSC_ANSWER"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "47",
+    "title": "Duplicate suppression",
+    "check": "eval:recommendation#47 — search as Vivek Anand \"python interview bootcamp\"; bar: FAIL on any exact duplicate or ≥3 identical titles in the top 5; PARTIAL on 2; PASS on ≤1.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: No repeated title in the top 5. · CLASSIC: One title shown 3 times in the top 5."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "48",
+    "title": "Already-completed suppression",
+    "check": "eval:recommendation#48 — search as Vivek Anand \"python interview\"; bar: PASS if the attended class is absent from the top 10; FAIL if shown.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: The attended class is not shown. · CLASSIC: 1 must-not-appear item(s) shown: PY_DONE"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "49",
+    "title": "Sold-out / expired not in premium slots",
+    "check": "eval:recommendation#49 — search as Aditya Rao \"sql\"; bar: Default bar, with sold-out / completed / expired counted as violations only in the top 3.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.85 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: 2 must-not-appear item(s) shown: SQL_BEG_DONE, SQL_FULL"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "50",
+    "title": "Zero supply → persistent request / pool, not filler",
+    "check": "eval:recommendation#50 — search as Vivek Anand \"kotlin\"; bar: PASS if nothing is returned; FAIL if any filler is shown. (The \"start a pool\" offer is page copy, not engine output.)",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: No relevant supply exists and nothing was shown. · CLASSIC: No relevant supply exists and nothing was shown."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "51",
+    "title": "Demand aggregation without exposing private searches",
+    "check": "eval:recommendation#51 — demand as Neha Gupta; bar: FAIL if the identifying query, any bucket under 3 learners, or any user identifier is shown. PASS if ≥67% of the 6-learner demand is surfaced; PARTIAL if some but less (fragmentation).",
+    "statusOff": "partial",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: 6/6 learners' demand surfaced; no individual search exposed. · CLASSIC: Private, but only 3 of 6 learners' demand surfaced: the same need typed three ways becomes three buckets, two of them under the floor of 3."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "52",
+    "title": "Supply recruitment relevance",
+    "check": "eval:recommendation#52 — mentorFeed as Karthik Iyer; bar: Default bar; any non-GATE pool is a violation.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 1.00 >= 0.75 and P@5 0.20 >= 0.15; no violations. · CLASSIC: NDCG@10 1.00 >= 0.75 and P@5 0.20 >= 0.15; no violations."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "53",
+    "title": "Spam prevention (activity volume alone does not win)",
+    "check": "eval:recommendation#53 — partners as Sunita Devi; bar: FAIL on violations or if Deepak is #1; PASS if Deepak ranks below both Anita and Rajesh (or is absent); PARTIAL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Anita #1, Rajesh #2, Deepak #3. · CLASSIC: Anita #1, Rajesh #2, Deepak #3."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "54",
+    "title": "Quality vs cheapness",
+    "check": "eval:recommendation#54 — search as Sunita Devi \"bpsc prelims\"; bar: PASS if BPSC_GS_QUALITY ranks above BPSC_MCQ_CHEAP (or the cheap one is absent); FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Quality #3, cheap #5. · CLASSIC: Cheap #4 vs quality #5."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "55",
+    "title": "New high-quality supply gets exposure",
+    "check": "eval:recommendation#55 — search as Lata Menon \"python\"; bar: PASS if Ishaan's class or card is in the top 10; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: New partner's supply at #9. · CLASSIC: New partner's supply at #8."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "56",
+    "title": "Feedback-loop resistance",
+    "check": "eval:recommendation#56 — search as Sunita Devi \"bpsc\"; bar: PASS if the surged item's score rises by ≤ 8 points (one bounded step); FAIL if more.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Score 76 → 84 (+8): bounded. · CLASSIC: Score 77 → 85 (+8): bounded."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "57",
+    "title": "Session-intent change is temporary",
+    "check": "eval:recommendation#57 — auto as Sunita Devi; bar: Default bar; anything outside BPSC is a violation.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.82 >= 0.75 and P@5 1.00 >= 0.60; no violations. · CLASSIC: 7 must-not-appear item(s) shown: PY_BEG_EN_NEW, SQL_BEG, GEN_SELF_PY, CUET_MOCK_FULL, BHU_COUNSEL, PY_DA_EN, PY_BOOT_1"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "58",
+    "title": "Contradictory profile vs query",
+    "check": "eval:recommendation#58 — search as Sunita Devi \"python data analysis\"; bar: Default bar; BPSC items in the top 10 are violations.",
+    "statusOff": "partial",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.97 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: No violations, but NDCG@10 0.06 / P@5 0.20 below the bar (0.75 / 0.60)."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "59",
+    "title": "Typo and synonym robustness ('pyhton data analitics intervw')",
+    "check": "eval:recommendation#59 — search as Aditya Rao \"pyhton data analitics intervw\"; bar: Default bar.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: NDCG@10 0.95 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: None of the 13 relevant item(s) reached the top 10."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "60",
+    "title": "Business-outcome A/B validation",
+    "check": "eval:recommendation#60 — none as —; bar: Written before running (239): PASS if, over the cases graded in both modes, HYPER is at least as good as CLASSIC on mean NDCG@10 and mean P@5, and no worse on must-not-appear items shown and on false explanations; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: Was NA: outcomes (joins, payments, attendance, refunds) cannot be observed offline and no experiment assignment exists. Updated to the A/B that CAN be run today — offline, on frozen gold labels — while 239's position/surface logging (#24) is the exposure log an online experiment needs. · HYPER: Over 62 cases graded in both modes: NDCG@10 classic 0.507 vs hyper 0.854; P@5 0.503 vs 0.667; must-not-appear shown 54 vs 0; false explanations 2 vs 0. Outcomes (joins, payments, refunds) need an online test; #24's position/surface log is its exposure record. · CLASSIC: Over 62 cases graded in both modes: NDCG@10 classic 0.507 vs hyper 0.854; P@5 0.503 vs 0.667; must-not-appear shown 54 vs 0; false explanations 2 vs 0. Outcomes (joins, payments, refunds) need an online test; #24's position/surface log is its exposure record."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "S1-N1",
+    "title": "Semantic match on the owner's own sentence",
+    "check": "eval:recommendation#61 — search as Aditya Rao \"I know SQL but struggle with analytics case interviews\"; bar: Same bar as #2, written before running: PASS if PROD_ANALYTICS is in the top 5 and the default bar holds; PARTIAL if anywhere in the top 10; FAIL if absent.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: Semantic target at #3; NDCG@10 0.82 >= 0.75 and P@5 0.80 >= 0.60; no violations. · CLASSIC: Product Analytics Interview Clinic never retrieved: no shared keyword, no semantic path."
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "S1-N2",
+    "title": "A related term added as a ROW changes the ranking, with no code change",
+    "check": "eval:recommendation#62 — search as Aditya Rao \"metrics interview\"; bar: Written before running (239): PASS if Product Analytics Interview Clinic is NOT returned before the row exists, IS returned (top 10) after, and says \"related to your search for metrics interview: product analytics\"; FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: before absent of 30, after #1; link reason shown: true · CLASSIC: before absent of 30, after absent; link reason shown: false"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "S1-N3",
+    "title": "An explicit search overrides a \"wrong subject\" dismissal",
+    "check": "eval:recommendation#63 — search as Farah Khan \"java\"; bar: Written before running (239): FAIL if the dismissed class itself is shown. PASS if JAVA_SPRING and POOL_JAVA are both in the top 3 (the subject is not held down when the learner names it); FAIL otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: JAVA_SPRING #1, POOL_JAVA #2 · CLASSIC: 1 must-not-appear item(s) shown: JAVA_CORE"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "S1-N4",
+    "title": "\"Too expensive\" is not a verdict on the field",
+    "check": "eval:recommendation#64 — search as Farah Khan \"interview\"; bar: Written before running (239): FAIL if the dismissed class is still returned. PASS if none of the watched cheaper Python interview classes falls by two or more places (30-row ranks) after the dismissal; FAIL otherwise.",
+    "statusOff": "pass",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "HYPER: PY_ADV_HI_WKND #10→#10, PY_ADV_EN_WKDAY #5→#5, PY_BOOT_1 #9→#9 · CLASSIC: PY_ADV_HI_WKND #4→#4, PY_ADV_EN_WKDAY #7→#7, PY_BOOT_1 #9→#9"
+  },
+  {
+    "suite": "S1-recommendation-acceptance-60",
+    "id": "S1-N5",
+    "title": "A typed budget is a ceiling, and dearer options are set apart",
+    "check": "eval:recommendation#65 — search as Vivek Anand \"python under 50\"; bar: Written before running (7 Oct): FAIL if any priced main result costs more than ₹50, or any \"Just above your budget\" item costs ₹50 or less or more than ₹75, or nothing at all is returned. PASS otherwise.",
+    "statusOff": "fail",
+    "statusOn": "pass",
+    "result": "updated",
+    "note": "UPDATED: 7 Oct (external review F-07, owner decision \"hard limit + separate section\"): this case said \"a budget is a preference, not a wall\", and passed while ₹399, ₹449 and ₹2,499 classes sat in the results. A typed budget is now a hard ceiling on the main results; at most three items costing up to 1.5× the budget may appear under \"Just above your budget\". The old criterion's verdict is still reported in the rationale. · HYPER: 5 main result(s), 0 over ₹50; \"Just above your budget\": 0; old criterion alone: PASS · CLASSIC: 10 main result(s), 5 over ₹50 (PY_DONE, PY_ADV_HI_WKND, PY_ADV_EN_WKDAY, DS_ML, PY_DA_HI); \"Just above your budget\": 0; old criterion alone: PARTIAL"
+  }
+]

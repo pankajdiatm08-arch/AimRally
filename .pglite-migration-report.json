@@ -1,0 +1,13 @@
+{
+  "applied": 312,
+  "total": 312,
+  "counts": {
+    "tables": 284,
+    "functions": 1041,
+    "policies": 343,
+    "triggers": 166,
+    "rlsTables": 284,
+    "indexes": 655
+  },
+  "failures": []
+}

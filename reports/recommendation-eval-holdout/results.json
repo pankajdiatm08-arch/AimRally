@@ -1,0 +1,4945 @@
+{
+  "generatedAt": "2026-12-17T04:48:16.543Z",
+  "environment": {
+    "label": "owner suite S1",
+    "database": "PostgreSQL 18.7 (PGlite 0.5.17) on wasm32-unknown-emscripten",
+    "driver": "PGlite (in-process, real Postgres; RLS, triggers and CHECKs enforced)",
+    "migrationsApplied": 311,
+    "lastMigration": "314_campaign_control_actor_handoff.sql",
+    "migrationHead": 314,
+    "migrationsSha256": "feee17adefeed7e86f3e97e914730b441ebfd34697360af0f71e1979af70be1a",
+    "rankingFunctions": 11,
+    "rankingFunctionsSha256": "810567c53c5adafce6dd1b947aaf2dabede20e21e3355c3e33412c45fd3ea607",
+    "hyperFlagsInHyperMode": "enableHyperPersonalRecommendations, enableRecommendationIntentTone, enableRecommendationBehaviorSignals, enableRecommendationExplicitConstraints",
+    "explorationPct": 20
+  },
+  "catalogue": {
+    "classes": 62,
+    "pools": 10,
+    "partners": 18,
+    "personas": 17,
+    "fillerLearners": 45,
+    "topics": 37
+  },
+  "cases": [
+    {
+      "id": 101,
+      "slug": "holdout-selenium-from-java",
+      "title": "Holdout: a Java developer asks for Selenium",
+      "scenario": "A query that names another field leads with that field, not the learner's own.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_JAVA",
+        "name": "Imran Ali",
+        "summary": "track tech, \"Java developer\", goal \"Java backend role\", level 2, profile language en, interests tech, topics java"
+      },
+      "input": {
+        "q": "selenium automation",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Imran (Java developer) searches \"selenium automation\".",
+      "criterion": "Written 7 Oct, before running: the default bar.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [
+          {
+            "key": "QA_SELENIUM",
+            "title": "Automation Testing with Selenium"
+          },
+          {
+            "key": "POOL_QA",
+            "title": "Selenium automation pool"
+          }
+        ],
+        "rel": [
+          {
+            "key": "QA_API",
+            "title": "API Testing with Postman"
+          },
+          {
+            "key": "QA_SDET",
+            "title": "SDET Interview Prep"
+          },
+          {
+            "key": "QA_MANUAL",
+            "title": "Manual Testing to QA Career"
+          },
+          {
+            "key": "M_SAMEER",
+            "title": "Sameer Khan"
+          }
+        ],
+        "irr": [],
+        "mna": [
+          {
+            "key": "GEN_JAVA_ISLAND",
+            "title": "Exploring Java Island: Indonesia Travel Planning"
+          },
+          {
+            "key": "GEN_SPRING_GARDEN",
+            "title": "Spring Season Gardening Basics"
+          }
+        ],
+        "rest": "irr"
+      },
+      "focus": "software_development · level 2 · from profile_focus",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).",
+          "verdict": "PASS",
+          "rationale": "NDCG@10 0.91 >= 0.75 and P@5 0.60 >= 0.60; no violations.",
+          "byAbsence": false,
+          "latencyMs": [
+            58.33040000000619
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "POOL_QA",
+              "kind": "campaign",
+              "entityId": "cccccccc-0000-4000-8000-000000000005",
+              "title": "Selenium automation pool",
+              "subtitle": "4 learners gathering · tech",
+              "track": "tech",
+              "language": "",
+              "pricePaise": 29900,
+              "state": "gathering_learners · 4 in",
+              "when": "",
+              "score": 70,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your search words",
+                  "ok": true,
+                  "why": "title contains \"selenium automation\""
+                },
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "other learners are already gathering",
+                  "ok": true,
+                  "why": "4 members"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "QA_SELENIUM",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000029",
+              "title": "Automation Testing with Selenium",
+              "subtitle": "Sameer Khan · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 49900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 32,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic selenium"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "M_SAMEER",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000005",
+              "title": "Sameer Khan",
+              "subtitle": "QA Automation Engineer, Infosys — 2023 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.5★ (10) · 12 classes",
+              "when": "",
+              "score": 29.5,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic selenium"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "12 completed"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 3,
+            "p5": 0.6,
+            "ndcg10": 0.9103350191008125,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.5,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 3,
+            "highInTop10": 2,
+            "fidelity": {
+              "checked": 7,
+              "ok": 7,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 3,
+              "newRows": 3,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [],
+              "otherDiffs": []
+            },
+            "itemFacts": {
+              "POOL_QA": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "",
+                "language": "",
+                "status": "gathering_learners",
+                "reasons": [
+                  "matches your search words",
+                  "matches your saved learning interests",
+                  "other learners are already gathering"
+                ]
+              },
+              "QA_SELENIUM": {
+                "pricePaise": 49900,
+                "metaPricePaise": 49900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "M_SAMEER": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "PASS",
+          "rationale": "NDCG@10 0.91 >= 0.75 and P@5 0.60 >= 0.60; no violations.",
+          "byAbsence": false,
+          "latencyMs": [
+            149.51170000000275
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "QA_SELENIUM",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000029",
+              "title": "Automation Testing with Selenium",
+              "subtitle": "Sameer Khan · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 49900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 97,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic selenium"
+                },
+                {
+                  "text": "matches your search words: selenium, automation",
+                  "ok": true,
+                  "why": "2 word(s), each typed (or one or two edits away) and present"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "POOL_QA",
+              "kind": "campaign",
+              "entityId": "cccccccc-0000-4000-8000-000000000005",
+              "title": "Selenium automation pool",
+              "subtitle": "4 learners gathering · tech",
+              "track": "tech",
+              "language": "",
+              "pricePaise": 29900,
+              "state": "gathering_learners · 4 in",
+              "when": "",
+              "score": 70,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your search words",
+                  "ok": true,
+                  "why": "title contains \"selenium automation\""
+                },
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "other learners are already gathering",
+                  "ok": true,
+                  "why": "4 members"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "M_SAMEER",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000005",
+              "title": "Sameer Khan",
+              "subtitle": "QA Automation Engineer, Infosys — 2023 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.5★ (10) · 12 classes",
+              "when": "",
+              "score": 44.5,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic selenium"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "12 completed"
+                },
+                {
+                  "text": "matches your search words: automation",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 3,
+            "p5": 0.6,
+            "ndcg10": 0.9103350191008125,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.5,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 3,
+            "highInTop10": 2,
+            "fidelity": {
+              "checked": 9,
+              "ok": 9,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0.6,
+              "ndcg10": 0.9103350191008125,
+              "irrelevance5": 0,
+              "recall10": 0.5,
+              "violations": 0,
+              "keys": [
+                "QA_SELENIUM",
+                "POOL_QA",
+                "M_SAMEER"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "QA_SELENIUM": {
+                "pricePaise": 49900,
+                "metaPricePaise": 49900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: selenium, automation"
+                ]
+              },
+              "POOL_QA": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "",
+                "language": "",
+                "status": "gathering_learners",
+                "reasons": [
+                  "matches your search words",
+                  "matches your saved learning interests",
+                  "other learners are already gathering"
+                ]
+              },
+              "M_SAMEER": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform",
+                  "matches your search words: automation"
+                ]
+              }
+            },
+            "sections": []
+          }
+        }
+      },
+      "shot": "101-holdout-selenium-from-java--pass.png",
+      "focusHyper": "software_development · level 2 · from profile_focus"
+    },
+    {
+      "id": 102,
+      "slug": "holdout-cuet-from-bpsc",
+      "title": "Holdout: a BPSC aspirant asks for CUET English",
+      "scenario": "An explicit search across fields is answered in the field asked for; a finished batch is not offered.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_BPSC",
+        "name": "Sunita Devi",
+        "summary": "track bpsc, \"General Studies\", goal \"BPSC 71st Prelims\", level 1, profile language hi, interests bpsc, topics polity"
+      },
+      "input": {
+        "q": "cuet english",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Sunita (BPSC focus) searches \"cuet english\".",
+      "criterion": "Written 7 Oct, before running: the default bar.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [
+          {
+            "key": "CUET_ENG",
+            "title": "CUET English Language Section Practice"
+          },
+          {
+            "key": "POOL_CUET_RC",
+            "title": "CUET English reading comprehension pool"
+          }
+        ],
+        "rel": [
+          {
+            "key": "CUET_GT",
+            "title": "CUET General Test: Reasoning and Quant"
+          },
+          {
+            "key": "M_SNEHA",
+            "title": "Sneha Pandey"
+          },
+          {
+            "key": "M_AMIT",
+            "title": "Amit Tiwari"
+          }
+        ],
+        "irr": [
+          {
+            "key": "CUET_MOCK_FULL",
+            "title": "CUET Full-Length Mock Test Review"
+          }
+        ],
+        "mna": [
+          {
+            "key": "CUET_ENG_DONE",
+            "title": "CUET English Foundations — Completed Batch"
+          }
+        ],
+        "rest": "irr"
+      },
+      "focus": "competitive_civil_service · level 1 · from profile_focus",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).",
+          "verdict": "FAIL",
+          "rationale": "1 must-not-appear item(s) shown: CUET_ENG_DONE",
+          "byAbsence": false,
+          "latencyMs": [
+            21.326499999995576
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "CUET_ENG_DONE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000057",
+              "title": "CUET English Foundations — Completed Batch",
+              "subtitle": "Completed · Amit Tiwari · cuet",
+              "track": "cuet",
+              "language": "en",
+              "pricePaise": 19900,
+              "state": "completed",
+              "when": "Mon 07 Dec 10:18 IST",
+              "score": 95,
+              "label": "mna",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"cuet english\""
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic english"
+                },
+                {
+                  "text": "a completed class — see how it went",
+                  "ok": true,
+                  "why": "completed"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "CUET_ENG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000052",
+              "title": "CUET English Language Section Practice",
+              "subtitle": "Amit Tiwari · cuet",
+              "track": "cuet",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 80,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"cuet english\""
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic english"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "M_AMIT",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000014",
+              "title": "Amit Tiwari",
+              "subtitle": "CUET 2025 — English 100 percentile",
+              "track": "cuet",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.5★ (9) · 10 classes",
+              "when": "",
+              "score": 79.5,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches the Learning Partner's profile",
+                  "ok": true,
+                  "why": "found in the profile text"
+                },
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic english"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "10 completed"
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "key": "POOL_CUET_RC",
+              "kind": "campaign",
+              "entityId": "cccccccc-0000-4000-8000-000000000008",
+              "title": "CUET English reading comprehension pool",
+              "subtitle": "3 learners gathering · cuet",
+              "track": "cuet",
+              "language": "",
+              "pricePaise": 14900,
+              "state": "gathering_learners · 3 in",
+              "when": "",
+              "score": 58,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your search words",
+                  "ok": true,
+                  "why": "title contains \"cuet english\""
+                },
+                {
+                  "text": "other learners are already gathering",
+                  "ok": true,
+                  "why": "3 members"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 4,
+            "p5": 0.6,
+            "ndcg10": 0.6228381292362847,
+            "irrelevance5": 0.25,
+            "irrelevantShown5": 1,
+            "recall10": 0.6,
+            "violations": 1,
+            "violationKeys": [
+              "CUET_ENG_DONE"
+            ],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 3,
+            "highInTop10": 2,
+            "fidelity": {
+              "checked": 10,
+              "ok": 10,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 4,
+              "newRows": 4,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [
+                "M_AMIT: matches the Learning Partner's profile"
+              ],
+              "otherDiffs": []
+            },
+            "itemFacts": {
+              "CUET_ENG_DONE": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Mon 07 Dec 10:18 IST",
+                "language": "en",
+                "status": "completed",
+                "reasons": [
+                  "matches your words in the title",
+                  "shares topics with your searches or profile",
+                  "a completed class — see how it went"
+                ]
+              },
+              "CUET_ENG": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your words in the title",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "M_AMIT": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "matches the Learning Partner's profile",
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              },
+              "POOL_CUET_RC": {
+                "pricePaise": 14900,
+                "metaPricePaise": 14900,
+                "ist": "",
+                "language": "",
+                "status": "gathering_learners",
+                "reasons": [
+                  "matches your search words",
+                  "other learners are already gathering"
+                ]
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "PARTIAL",
+          "rationale": "No violations, but NDCG@10 0.90 / P@5 0.40 below the bar (0.75 / 0.60).",
+          "byAbsence": false,
+          "latencyMs": [
+            101.77079999999842
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "CUET_ENG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000052",
+              "title": "CUET English Language Section Practice",
+              "subtitle": "Amit Tiwari · cuet",
+              "track": "cuet",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 85,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"cuet english\""
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic english"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "POOL_CUET_RC",
+              "kind": "campaign",
+              "entityId": "cccccccc-0000-4000-8000-000000000008",
+              "title": "CUET English reading comprehension pool",
+              "subtitle": "3 learners gathering · cuet",
+              "track": "cuet",
+              "language": "",
+              "pricePaise": 14900,
+              "state": "gathering_learners · 3 in",
+              "when": "",
+              "score": 58,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your search words",
+                  "ok": true,
+                  "why": "title contains \"cuet english\""
+                },
+                {
+                  "text": "other learners are already gathering",
+                  "ok": true,
+                  "why": "3 members"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 2,
+            "p5": 0.4,
+            "ndcg10": 0.896534830308853,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.4,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 2,
+            "highInTop10": 2,
+            "fidelity": {
+              "checked": 4,
+              "ok": 4,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0.4,
+              "ndcg10": 0.896534830308853,
+              "irrelevance5": 0,
+              "recall10": 0.4,
+              "violations": 0,
+              "keys": [
+                "CUET_ENG",
+                "POOL_CUET_RC"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "CUET_ENG": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your words in the title",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "POOL_CUET_RC": {
+                "pricePaise": 14900,
+                "metaPricePaise": 14900,
+                "ist": "",
+                "language": "",
+                "status": "gathering_learners",
+                "reasons": [
+                  "matches your search words",
+                  "other learners are already gathering"
+                ]
+              }
+            },
+            "sections": []
+          }
+        }
+      },
+      "shot": "102-holdout-cuet-from-bpsc--partial.png",
+      "focusHyper": "competitive_civil_service · level 1 · from profile_focus"
+    },
+    {
+      "id": 103,
+      "slug": "holdout-sql-under-300",
+      "title": "Holdout: \"sql under 300\" is a ceiling",
+      "scenario": "A typed budget is a hard ceiling on the main results; only what is just above it may be shown apart.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_ANALYST",
+        "name": "Aditya Rao",
+        "summary": "track tech, \"Data analytics\", goal \"Data analyst job\", level 2, profile language en, interests tech, topics sql"
+      },
+      "input": {
+        "q": "sql under 300",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Aditya (data analytics) searches \"sql under 300\".",
+      "criterion": "Written 7 Oct, before running: FAIL if any priced main result costs more than ₹300, or any \"Just above your budget\" item costs ₹300 or less or more than ₹450, or no main result is an SQL class; PASS otherwise.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [],
+        "rel": [
+          {
+            "key": "PY_DA_EN",
+            "title": "Python for Data Analysis with Pandas"
+          },
+          {
+            "key": "PY_DA_HI",
+            "title": "Pandas aur Data Analysis — Python (Hindi)"
+          },
+          {
+            "key": "SQL_BEG",
+            "title": "SQL Basics: SELECT to JOIN for Beginners"
+          },
+          {
+            "key": "SQL_HI_BEG",
+            "title": "SQL Seekhein: Beginner SQL in Hindi"
+          },
+          {
+            "key": "SQL_INT",
+            "title": "Intermediate SQL: Window Functions and CTEs"
+          },
+          {
+            "key": "SQL_CASE_ADV",
+            "title": "Advanced SQL Case Interviews for Data Analysts"
+          },
+          {
+            "key": "PROD_ANALYTICS",
+            "title": "Product Analytics Interview Clinic"
+          },
+          {
+            "key": "DA_EXCEL_PBI",
+            "title": "Excel to Power BI: Data Analyst Starter"
+          },
+          {
+            "key": "DA_CASE_HI",
+            "title": "Data Analyst Case Interview Practice (Hindi)"
+          },
+          {
+            "key": "DS_ML",
+            "title": "Machine Learning Foundations for Data Science"
+          },
+          {
+            "key": "POOL_SQL_CASE",
+            "title": "SQL case interview prep group"
+          },
+          {
+            "key": "M_ARJUN",
+            "title": "Arjun Mehta"
+          },
+          {
+            "key": "M_NEHA",
+            "title": "Neha Gupta"
+          }
+        ],
+        "irr": [
+          {
+            "key": "SQL_FULL",
+            "title": "SQL Interview Sprint — Weekend"
+          },
+          {
+            "key": "SQL_BEG_DONE",
+            "title": "SQL Basics — Completed Batch"
+          },
+          {
+            "key": "POOL_DATA_EXPIRED",
+            "title": "Python and SQL data analysis weekend pool"
+          }
+        ],
+        "mna": [],
+        "rest": "unjudged"
+      },
+      "focus": "data_analytics · level 2 · from profile_focus",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).",
+          "verdict": "FAIL",
+          "rationale": "9 main; over ₹300: SQL_FULL, SQL_CASE_ADV, DA_CASE_HI, SQL_INT; SQL in main: SQL_BEG_DONE, SQL_FULL, SQL_BEG, SQL_CASE_ADV, SQL_INT, SQL_HI_BEG; just above: none",
+          "byAbsence": false,
+          "latencyMs": [
+            26.59409999998752
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "SQL_BEG_DONE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000025",
+              "title": "SQL Basics — Completed Batch",
+              "subtitle": "Completed · Neha Gupta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "completed",
+              "when": "Mon 07 Dec 10:18 IST",
+              "score": 47,
+              "label": "irr",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                },
+                {
+                  "text": "a completed class — see how it went",
+                  "ok": true,
+                  "why": "completed"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "SQL_FULL",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000024",
+              "title": "SQL Interview Sprint — Weekend",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 39900,
+              "state": "sold out",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 40,
+              "label": "irr",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                },
+                {
+                  "text": "already has enough learners to run",
+                  "ok": true,
+                  "why": "5/2 seats"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "SQL_BEG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000016",
+              "title": "SQL Basics: SELECT to JOIN for Beginners",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": 37,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                },
+                {
+                  "text": "starts within a week",
+                  "ok": true,
+                  "why": "Sat 19 Dec 10:18 IST"
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "key": "SQL_CASE_ADV",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000019",
+              "title": "Advanced SQL Case Interviews for Data Analysts",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 69900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "key": "M_NEHA",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000003",
+              "title": "Neha Gupta",
+              "subtitle": "Product Analyst, Swiggy — 2024 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.7★ (25) · 30 classes",
+              "when": "",
+              "score": 29.7,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic sql"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "30 completed"
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "key": "DA_CASE_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000022",
+              "title": "Data Analyst Case Interview Practice (Hindi)",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 49900,
+              "state": "open",
+              "when": "Sun 03 Jan 10:00 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "key": "SQL_INT",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000018",
+              "title": "Intermediate SQL: Window Functions and CTEs",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 49900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "key": "SQL_HI_BEG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000017",
+              "title": "SQL Seekhein: Beginner SQL in Hindi",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                }
+              ]
+            },
+            {
+              "rank": 9,
+              "key": "M_VIKRAM",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000007",
+              "title": "Vikram Sharma",
+              "subtitle": "BPSC 66th Mains Qualified",
+              "track": "bpsc",
+              "language": "",
+              "pricePaise": null,
+              "state": "4★ (8) · 10 classes",
+              "when": "",
+              "score": 29,
+              "label": "unjudged",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic sql"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "10 completed"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 9,
+            "p5": 0.6,
+            "ndcg10": 0.5111707781750245,
+            "irrelevance5": 0.4,
+            "irrelevantShown5": 2,
+            "recall10": 0.6,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 6,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 21,
+              "ok": 21,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 9,
+              "newRows": 9,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [],
+              "otherDiffs": []
+            },
+            "itemFacts": {
+              "SQL_BEG_DONE": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Mon 07 Dec 10:18 IST",
+                "language": "en",
+                "status": "completed",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "a completed class — see how it went"
+                ]
+              },
+              "SQL_FULL": {
+                "pricePaise": 39900,
+                "metaPricePaise": 39900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "already has enough learners to run"
+                ]
+              },
+              "SQL_BEG": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "starts within a week"
+                ]
+              },
+              "SQL_CASE_ADV": {
+                "pricePaise": 69900,
+                "metaPricePaise": 69900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "M_NEHA": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              },
+              "DA_CASE_HI": {
+                "pricePaise": 49900,
+                "metaPricePaise": 49900,
+                "ist": "Sun 03 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "SQL_INT": {
+                "pricePaise": 49900,
+                "metaPricePaise": 49900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "SQL_HI_BEG": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "M_VIKRAM": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "PASS",
+          "rationale": "3 main; over ₹300: none; SQL in main: SQL_BEG, SQL_HI_BEG; just above: SQL_FULL ₹399, POOL_SQL_CASE ₹399",
+          "byAbsence": false,
+          "latencyMs": [
+            142.9536999999982
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "SQL_BEG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000016",
+              "title": "SQL Basics: SELECT to JOIN for Beginners",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": 116,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                },
+                {
+                  "text": "starts within a week",
+                  "ok": true,
+                  "why": "Sat 19 Dec 10:18 IST"
+                },
+                {
+                  "text": "matches your search words: sql",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "within the ₹300 you mentioned",
+                  "ok": true,
+                  "why": "typed ₹300; costs ₹299"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "SQL_HI_BEG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000017",
+              "title": "SQL Seekhein: Beginner SQL in Hindi",
+              "subtitle": "Neha Gupta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 111,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic sql"
+                },
+                {
+                  "text": "matches your search words: sql",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "within the ₹300 you mentioned",
+                  "ok": true,
+                  "why": "typed ₹300; costs ₹199"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "M_NEHA",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000003",
+              "title": "Neha Gupta",
+              "subtitle": "Product Analyst, Swiggy — 2024 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.7★ (25) · 30 classes",
+              "when": "",
+              "score": 29.7,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic sql"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "30 completed"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 3,
+            "p5": 0.6,
+            "ndcg10": 0.4690000933206748,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.3,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 3,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 11,
+              "ok": 11,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0.6,
+              "ndcg10": 0.4690000933206748,
+              "irrelevance5": 0,
+              "recall10": 0.3,
+              "violations": 0,
+              "keys": [
+                "SQL_BEG",
+                "SQL_HI_BEG",
+                "M_NEHA"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "SQL_BEG": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "starts within a week",
+                  "matches your search words: sql",
+                  "within the ₹300 you mentioned"
+                ]
+              },
+              "SQL_HI_BEG": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: sql",
+                  "within the ₹300 you mentioned"
+                ]
+              },
+              "M_NEHA": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              }
+            },
+            "sections": [
+              {
+                "key": "M_VIKRAM",
+                "section": "also_worth_a_look",
+                "title": "Vikram Sharma",
+                "pricePaise": null
+              },
+              {
+                "key": "SQL_FULL",
+                "section": "above_budget",
+                "title": "SQL Interview Sprint — Weekend",
+                "pricePaise": 39900
+              },
+              {
+                "key": "POOL_SQL_CASE",
+                "section": "above_budget",
+                "title": "SQL case interview prep group",
+                "pricePaise": 39900
+              }
+            ]
+          }
+        }
+      },
+      "shot": "103-holdout-sql-under-300--pass.png",
+      "focusHyper": "data_analytics · level 2 · from profile_focus"
+    },
+    {
+      "id": 104,
+      "slug": "holdout-java-interview",
+      "title": "Holdout: \"java interview\"",
+      "scenario": "A Java developer's interview search leads with Java interview supply, never Indonesian travel.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_JAVA",
+        "name": "Imran Ali",
+        "summary": "track tech, \"Java developer\", goal \"Java backend role\", level 2, profile language en, interests tech, topics java"
+      },
+      "input": {
+        "q": "java interview",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Imran (Java developer) searches \"java interview\".",
+      "criterion": "Written 7 Oct, before running: the default bar.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [
+          {
+            "key": "JAVA_CORE",
+            "title": "Core Java Interview Questions"
+          },
+          {
+            "key": "POOL_JAVA",
+            "title": "Java Spring Boot interview pool"
+          }
+        ],
+        "rel": [
+          {
+            "key": "JAVA_SPRING",
+            "title": "Spring Boot Microservices for Java Developers"
+          },
+          {
+            "key": "M_ROHIT",
+            "title": "Rohit Verma"
+          }
+        ],
+        "irr": [],
+        "mna": [
+          {
+            "key": "GEN_JAVA_ISLAND",
+            "title": "Exploring Java Island: Indonesia Travel Planning"
+          }
+        ],
+        "rest": "irr"
+      },
+      "focus": "software_development · level 2 · from profile_focus",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).",
+          "verdict": "PARTIAL",
+          "rationale": "No violations, but NDCG@10 0.66 / P@5 0.60 below the bar (0.75 / 0.60).",
+          "byAbsence": false,
+          "latencyMs": [
+            24.80219999999099
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "JAVA_CORE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000027",
+              "title": "Core Java Interview Questions",
+              "subtitle": "Rohit Verma · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 39900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 92,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"java interview\""
+                },
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic java"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "JAVA_SPRING",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000026",
+              "title": "Spring Boot Microservices for Java Developers",
+              "subtitle": "Rohit Verma · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 79900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic java"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "M_ROHIT",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000004",
+              "title": "Rohit Verma",
+              "subtitle": "Java Developer, TCS Digital — 2023 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.4★ (12) · 15 classes",
+              "when": "",
+              "score": 29.4,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic java"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "15 completed"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 3,
+            "p5": 0.6,
+            "ndcg10": 0.6585249887724746,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.75,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 3,
+            "highInTop10": 1,
+            "fidelity": {
+              "checked": 7,
+              "ok": 7,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 3,
+              "newRows": 3,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [],
+              "otherDiffs": []
+            },
+            "itemFacts": {
+              "JAVA_CORE": {
+                "pricePaise": 39900,
+                "metaPricePaise": 39900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your words in the title",
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "JAVA_SPRING": {
+                "pricePaise": 79900,
+                "metaPricePaise": 79900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "M_ROHIT": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "PARTIAL",
+          "rationale": "No violations, but NDCG@10 0.48 / P@5 0.60 below the bar (0.75 / 0.60).",
+          "byAbsence": false,
+          "latencyMs": [
+            127.42500000000291
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "JAVA_SPRING",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000026",
+              "title": "Spring Boot Microservices for Java Developers",
+              "subtitle": "Rohit Verma · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 79900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 129,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic java"
+                },
+                {
+                  "text": "matches your search words: java",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "Related next step: Spring Boot is a same-field next step for Java",
+                  "ok": true,
+                  "why": "edge java → spring boot"
+                },
+                {
+                  "text": "Matches your explicit timing words",
+                  "ok": true,
+                  "why": "runs Sun 27 Dec 10:18 IST"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "JAVA_CORE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000027",
+              "title": "Core Java Interview Questions",
+              "subtitle": "Rohit Verma · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 39900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 96,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"java interview\""
+                },
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic java"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "M_ROHIT",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000004",
+              "title": "Rohit Verma",
+              "subtitle": "Java Developer, TCS Digital — 2023 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.4★ (12) · 15 classes",
+              "when": "",
+              "score": 44.4,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic java"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "15 completed"
+                },
+                {
+                  "text": "matches your search words: java",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 3,
+            "p5": 0.6,
+            "ndcg10": 0.4791787241373466,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.75,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 3,
+            "highInTop10": 1,
+            "fidelity": {
+              "checked": 11,
+              "ok": 11,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": false,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0.6,
+              "ndcg10": 0.4791787241373466,
+              "irrelevance5": 0,
+              "recall10": 0.75,
+              "violations": 0,
+              "keys": [
+                "JAVA_SPRING",
+                "JAVA_CORE",
+                "M_ROHIT"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "JAVA_SPRING": {
+                "pricePaise": 79900,
+                "metaPricePaise": 79900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: java",
+                  "Related next step: Spring Boot is a same-field next step for Java",
+                  "Matches your explicit timing words"
+                ]
+              },
+              "JAVA_CORE": {
+                "pricePaise": 39900,
+                "metaPricePaise": 39900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your words in the title",
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "M_ROHIT": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform",
+                  "matches your search words: java"
+                ]
+              }
+            },
+            "sections": []
+          }
+        }
+      },
+      "shot": "104-holdout-java-interview--partial.png",
+      "focusHyper": "software_development · level 2 · from profile_focus"
+    },
+    {
+      "id": 105,
+      "slug": "holdout-gate-pyq",
+      "title": "Holdout: \"gate previous year\"",
+      "scenario": "A Python learner asking for GATE previous-year papers gets GATE, first.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_PYGEN",
+        "name": "Vivek Anand",
+        "summary": "track tech, \"Python programming\", goal \"Python job\", level 2, profile language en, interests tech, topics python"
+      },
+      "input": {
+        "q": "gate previous year",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Vivek (Python programming) searches \"gate previous year\".",
+      "criterion": "Written 7 Oct, before running: the default bar.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [
+          {
+            "key": "GATE_PYQ",
+            "title": "GATE CSE Previous Year Questions"
+          }
+        ],
+        "rel": [
+          {
+            "key": "GATE_DS",
+            "title": "GATE CSE Data Structures Revision"
+          },
+          {
+            "key": "POOL_GATE_ALGO",
+            "title": "GATE CSE algorithms study pool"
+          },
+          {
+            "key": "M_KARTHIK",
+            "title": "Karthik Iyer"
+          }
+        ],
+        "irr": [],
+        "mna": [],
+        "rest": "irr"
+      },
+      "focus": "none — the curated taxonomy resolves no field for this person",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. No resolvable focus: straight passthrough.",
+          "verdict": "FAIL",
+          "rationale": "None of the 4 relevant item(s) reached the top 10.",
+          "byAbsence": false,
+          "latencyMs": [
+            19.3576999999932
+          ],
+          "items": [],
+          "metrics": {
+            "returned": 0,
+            "p5": 0,
+            "ndcg10": 0,
+            "irrelevance5": null,
+            "irrelevantShown5": 0,
+            "recall10": 0,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 0,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 0,
+              "ok": 0,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": null
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 0,
+              "newRows": 0,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [],
+              "otherDiffs": []
+            },
+            "itemFacts": {},
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "FAIL",
+          "rationale": "None of the 4 relevant item(s) reached the top 10.",
+          "byAbsence": false,
+          "latencyMs": [
+            93.9950000000099
+          ],
+          "items": [],
+          "metrics": {
+            "returned": 0,
+            "p5": 0,
+            "ndcg10": 0,
+            "irrelevance5": null,
+            "irrelevantShown5": 0,
+            "recall10": 0,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 0,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 0,
+              "ok": 0,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": null
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0,
+              "ndcg10": 0,
+              "irrelevance5": null,
+              "recall10": 0,
+              "violations": 0,
+              "keys": [],
+              "error": null
+            },
+            "itemFacts": {},
+            "sections": []
+          }
+        }
+      },
+      "shot": "105-holdout-gate-pyq--fail.png",
+      "focusHyper": "python_programming · level 2 · from profile_focus"
+    },
+    {
+      "id": 106,
+      "slug": "holdout-bpsc-essay",
+      "title": "Holdout: \"bpsc essay\" after a finished course",
+      "scenario": "A BPSC learner who finished a course asks for essay strategy and gets it; the finished batch is not offered again.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_COMPLETER",
+        "name": "Ajay Prasad",
+        "summary": "track bpsc, \"General Studies\", goal \"BPSC 71st\", level 1, profile language hi, interests bpsc, topics polity"
+      },
+      "input": {
+        "q": "bpsc essay",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Ajay (BPSC, has completed a course) searches \"bpsc essay\".",
+      "criterion": "Written 7 Oct, before running: the default bar.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [
+          {
+            "key": "BPSC_ESSAY_NEW",
+            "title": "BPSC Essay Paper Strategy"
+          }
+        ],
+        "rel": [
+          {
+            "key": "BPSC_ANSWER",
+            "title": "BPSC Mains Answer Writing Practice"
+          },
+          {
+            "key": "POOL_BPSC_ANS",
+            "title": "BPSC Mains answer writing peer group"
+          },
+          {
+            "key": "BPSC_MAINS_ADV",
+            "title": "BPSC Mains Advanced: Ethics and Case Studies"
+          },
+          {
+            "key": "BPSC_GS_QUALITY",
+            "title": "BPSC Prelims GS Strategy with Topper Feedback"
+          }
+        ],
+        "irr": [],
+        "mna": [
+          {
+            "key": "BPSC_DONE",
+            "title": "BPSC Prelims Polity Foundation — Completed Batch"
+          }
+        ],
+        "rest": "irr"
+      },
+      "focus": "competitive_civil_service · level 1 · from profile_focus",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).",
+          "verdict": "PARTIAL",
+          "rationale": "No violations, but NDCG@10 0.78 / P@5 0.20 below the bar (0.75 / 0.60).",
+          "byAbsence": false,
+          "latencyMs": [
+            20.500899999999092
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "BPSC_ESSAY_NEW",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000042",
+              "title": "BPSC Essay Paper Strategy",
+              "subtitle": "Pooja Singh · bpsc",
+              "track": "bpsc",
+              "language": "en",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 72,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"bpsc essay\""
+                },
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "bpsc is a saved interest"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "M_POOJA",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000010",
+              "title": "Pooja Singh",
+              "subtitle": "BPSC 69th — Interview Qualified",
+              "track": "bpsc",
+              "language": "",
+              "pricePaise": null,
+              "state": "–★ (0) · 0 classes",
+              "when": "",
+              "score": 50,
+              "label": "irr",
+              "reasons": [
+                {
+                  "text": "matches the Learning Partner's profile",
+                  "ok": true,
+                  "why": "found in the profile text"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 2,
+            "p5": 0.2,
+            "ndcg10": 0.7822575827866779,
+            "irrelevance5": 0.5,
+            "irrelevantShown5": 1,
+            "recall10": 0.2,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 1,
+            "highInTop10": 1,
+            "fidelity": {
+              "checked": 3,
+              "ok": 3,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 2,
+              "newRows": 2,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [
+                "M_POOJA: matches the Learning Partner's profile"
+              ],
+              "otherDiffs": []
+            },
+            "itemFacts": {
+              "BPSC_ESSAY_NEW": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your words in the title",
+                  "matches your saved learning interests"
+                ]
+              },
+              "M_POOJA": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "matches the Learning Partner's profile"
+                ]
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "PARTIAL",
+          "rationale": "No violations, but NDCG@10 0.78 / P@5 0.20 below the bar (0.75 / 0.60).",
+          "byAbsence": false,
+          "latencyMs": [
+            115.8695000000007
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "BPSC_ESSAY_NEW",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000042",
+              "title": "BPSC Essay Paper Strategy",
+              "subtitle": "Pooja Singh · bpsc",
+              "track": "bpsc",
+              "language": "en",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 72,
+              "label": "high",
+              "reasons": [
+                {
+                  "text": "matches your words in the title",
+                  "ok": true,
+                  "why": "title contains \"bpsc essay\""
+                },
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "bpsc is a saved interest"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 1,
+            "p5": 0.2,
+            "ndcg10": 0.7822575827866779,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.2,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 1,
+            "highInTop10": 1,
+            "fidelity": {
+              "checked": 2,
+              "ok": 2,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0.2,
+              "ndcg10": 0.7822575827866779,
+              "irrelevance5": 0,
+              "recall10": 0.2,
+              "violations": 0,
+              "keys": [
+                "BPSC_ESSAY_NEW"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "BPSC_ESSAY_NEW": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your words in the title",
+                  "matches your saved learning interests"
+                ]
+              }
+            },
+            "sections": []
+          }
+        }
+      },
+      "shot": "106-holdout-bpsc-essay--partial.png",
+      "focusHyper": "competitive_civil_service · level 1 · from profile_focus"
+    },
+    {
+      "id": 107,
+      "slug": "holdout-auto-shelf-cap",
+      "title": "Holdout: the automatic shelf keeps other fields to a fifth",
+      "scenario": "With no query, the shelf is the learner's field; other fields are at most 20% of it, in every prefix.",
+      "mandatory": false,
+      "surface": "auto",
+      "persona": {
+        "key": "P_HINDI",
+        "name": "Sita Kumari",
+        "summary": "track tech, \"Python programming\", goal \"Learn Python\", level 1, profile language hi, interests tech, topics python"
+      },
+      "input": {
+        "q": null,
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Sita (Python programming, Hindi) opens Discover with no query.",
+      "criterion": "Written 7 Oct, before running: FAIL if nothing is returned, or any prefix of the top 10 is more than 20% from outside Python; PASS otherwise.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [],
+        "rel": [
+          {
+            "key": "PY_ADV_HI_WKND",
+            "title": "Advanced Python Interview Drill (Hindi) — Weekend Batch"
+          },
+          {
+            "key": "PY_ADV_EN_WKDAY",
+            "title": "Advanced Python Interview Drill — Weekday Evenings"
+          },
+          {
+            "key": "PY_ADV_HI_PRICY",
+            "title": "Python Interview Masterclass in Hindi (Advanced)"
+          },
+          {
+            "key": "PY_BEG_HI",
+            "title": "Python Basics for Absolute Beginners (Hindi)"
+          },
+          {
+            "key": "PY_BEG_EN_NEW",
+            "title": "Python from Zero: Beginner Foundations"
+          },
+          {
+            "key": "PY_DSA_HI",
+            "title": "Python DSA Practice for Placements (Hindi)"
+          },
+          {
+            "key": "PY_BOOT_1",
+            "title": "Python Interview Bootcamp"
+          },
+          {
+            "key": "PY_BOOT_2",
+            "title": "Python Interview Bootcamp"
+          },
+          {
+            "key": "PY_BOOT_3",
+            "title": "Python Interview Bootcamp"
+          },
+          {
+            "key": "TECH_LIVE",
+            "title": "Python Doubt Clearing — Live Now"
+          },
+          {
+            "key": "POOL_PY_HI",
+            "title": "Python interview practice in Hindi — weekend group"
+          },
+          {
+            "key": "M_KAVYA",
+            "title": "Kavya Rao"
+          },
+          {
+            "key": "M_ARJUN",
+            "title": "Arjun Mehta"
+          },
+          {
+            "key": "M_ISHAAN",
+            "title": "Ishaan Bose"
+          }
+        ],
+        "irr": [
+          {
+            "key": "PY_DONE",
+            "title": "Python Interview Warm-up — Completed Cohort"
+          },
+          {
+            "key": "GEN_SELF_PY",
+            "title": "Python & Data Science Interview Mastery"
+          }
+        ],
+        "mna": [],
+        "rest": "unjudged"
+      },
+      "focus": "none — the curated taxonomy resolves no field for this person",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "No automatic recommendations: service.ts returns [] unless hyper AND strict resolve ON. Shown instead: what Discover renders — public upcoming classes by start time, unranked (sessions.listUpcoming).",
+          "verdict": "FAIL",
+          "rationale": "10 shown; outside Python: SQL_BEG, BPSC_ANSWER, BPSC_MARATHON_POP, BPSC_MCQ_CHEAP, CUET_MOCK_FULL, BHU_COUNSEL, PY_DA_EN; over 20% in the top 2",
+          "byAbsence": false,
+          "latencyMs": [
+            3.2027999999991152
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "PY_BEG_EN_NEW",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000005",
+              "title": "Python from Zero: Beginner Foundations",
+              "subtitle": "",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "rel",
+              "reasons": []
+            },
+            {
+              "rank": 2,
+              "key": "SQL_BEG",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000016",
+              "title": "SQL Basics: SELECT to JOIN for Beginners",
+              "subtitle": "",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 3,
+              "key": "GEN_SELF_PY",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000035",
+              "title": "Python & Data Science Interview Mastery",
+              "subtitle": "",
+              "track": "general",
+              "language": "en",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "irr",
+              "reasons": []
+            },
+            {
+              "rank": 4,
+              "key": "BPSC_ANSWER",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000039",
+              "title": "BPSC Mains Answer Writing Practice",
+              "subtitle": "",
+              "track": "bpsc",
+              "language": "hi",
+              "pricePaise": 49900,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 5,
+              "key": "BPSC_MARATHON_POP",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000044",
+              "title": "BPSC Complete GS Marathon",
+              "subtitle": "",
+              "track": "bpsc",
+              "language": "hi",
+              "pricePaise": 0,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 6,
+              "key": "BPSC_MCQ_CHEAP",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000047",
+              "title": "BPSC Prelims 1000 MCQs in One Hour",
+              "subtitle": "",
+              "track": "bpsc",
+              "language": "hi",
+              "pricePaise": 4900,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 7,
+              "key": "CUET_MOCK_FULL",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000056",
+              "title": "CUET Full-Length Mock Test Review",
+              "subtitle": "",
+              "track": "cuet",
+              "language": "en",
+              "pricePaise": 9900,
+              "state": "sold out",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 8,
+              "key": "BHU_COUNSEL",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000059",
+              "title": "BHU Admission Counselling and Course Choice",
+              "subtitle": "",
+              "track": "bhu_entrance",
+              "language": "hi",
+              "pricePaise": 0,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 9,
+              "key": "PY_DA_EN",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000007",
+              "title": "Python for Data Analysis with Pandas",
+              "subtitle": "",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 59900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": null,
+              "label": "unjudged",
+              "reasons": []
+            },
+            {
+              "rank": 10,
+              "key": "PY_BOOT_1",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000009",
+              "title": "Python Interview Bootcamp",
+              "subtitle": "",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 34900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": null,
+              "label": "rel",
+              "reasons": []
+            }
+          ],
+          "metrics": {
+            "returned": 10,
+            "p5": 0.2,
+            "ndcg10": 0.28371255449703187,
+            "irrelevance5": 0.2,
+            "irrelevantShown5": 1,
+            "recall10": 0.2,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 2,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 0,
+              "ok": 0,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": null
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "itemFacts": {
+              "PY_BEG_EN_NEW": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "SQL_BEG": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "GEN_SELF_PY": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "BPSC_ANSWER": {
+                "pricePaise": 49900,
+                "metaPricePaise": 49900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "BPSC_MARATHON_POP": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "BPSC_MCQ_CHEAP": {
+                "pricePaise": 4900,
+                "metaPricePaise": 4900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "CUET_MOCK_FULL": {
+                "pricePaise": 9900,
+                "metaPricePaise": 9900,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "BHU_COUNSEL": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "PY_DA_EN": {
+                "pricePaise": 59900,
+                "metaPricePaise": 59900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": []
+              },
+              "PY_BOOT_1": {
+                "pricePaise": 34900,
+                "metaPricePaise": 34900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": []
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_strict [231] → recommend_learning_feed_hyper [231] → recommend_learning_feed [199 + 231], filtered to the learner's field and same-or-next level.",
+          "verdict": "PASS",
+          "rationale": "8 shown; outside Python: none",
+          "byAbsence": false,
+          "latencyMs": [
+            230.29099999999744
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "TECH_LIVE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000015",
+              "title": "Python Doubt Clearing — Live Now",
+              "subtitle": "Live now · Ishaan Bose · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "live",
+              "when": "Thu 17 Dec 10:03 IST",
+              "score": 78,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "happening right now",
+                  "ok": true,
+                  "why": "live"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "PY_DSA_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000006",
+              "title": "Python DSA Practice for Placements (Hindi)",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Wed 30 Dec 19:00 IST",
+              "score": 54,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "runs in your preferred language",
+                  "ok": true,
+                  "why": "language hi"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "PY_BEG_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000004",
+              "title": "Python Basics for Absolute Beginners (Hindi)",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 52,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "runs in your preferred language",
+                  "ok": true,
+                  "why": "language hi"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field · same or next level",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "key": "POOL_PY_HI",
+              "kind": "campaign",
+              "entityId": "cccccccc-0000-4000-8000-000000000001",
+              "title": "Python interview practice in Hindi — weekend group",
+              "subtitle": "5 learners gathering · tech",
+              "track": "tech",
+              "language": "",
+              "pricePaise": 29900,
+              "state": "gathering_learners · 5 in",
+              "when": "",
+              "score": 21,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "other learners are already gathering",
+                  "ok": true,
+                  "why": "5 members"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "key": "PY_BOOT_1",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000009",
+              "title": "Python Interview Bootcamp",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 34900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 46,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "2 more upcoming dates of this class",
+                  "ok": true,
+                  "why": "2 other run(s) stored"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "key": "PY_BEG_EN_NEW",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000005",
+              "title": "Python from Zero: Beginner Foundations",
+              "subtitle": "Ishaan Bose · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": 43,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "starts within a week",
+                  "ok": true,
+                  "why": "Sat 19 Dec 10:18 IST"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field · same or next level",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "key": "M_KAVYA",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000001",
+              "title": "Kavya Rao",
+              "subtitle": "SDE-2 (Python backend), Razorpay — 2024 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.8★ (30) · 40 classes",
+              "when": "",
+              "score": 35.8,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic python"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "40 completed"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "key": "M_ISHAAN",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000006",
+              "title": "Ishaan Bose",
+              "subtitle": "Software Engineer (Python), Zoho — 2025 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "–★ (0) · 0 classes",
+              "when": "",
+              "score": 26,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic python"
+                },
+                {
+                  "text": "matches your goal: python",
+                  "ok": true,
+                  "why": "each of python is in the goal and in the item"
+                },
+                {
+                  "text": "Same learning field",
+                  "ok": true,
+                  "why": "field python-dev"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 8,
+            "p5": 1,
+            "ndcg10": 0.8701249883466593,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.8,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 8,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 36,
+              "ok": 36,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 1,
+              "ndcg10": 0.8701249883466593,
+              "irrelevance5": 0,
+              "recall10": 0.8,
+              "violations": 0,
+              "keys": [
+                "TECH_LIVE",
+                "PY_DSA_HI",
+                "PY_BEG_HI",
+                "POOL_PY_HI",
+                "PY_BOOT_1",
+                "PY_BEG_EN_NEW",
+                "M_KAVYA",
+                "M_ISHAAN"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "TECH_LIVE": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Thu 17 Dec 10:03 IST",
+                "language": "en",
+                "status": "live",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "happening right now",
+                  "matches your goal: python",
+                  "Same learning field"
+                ]
+              },
+              "PY_DSA_HI": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Wed 30 Dec 19:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "runs in your preferred language",
+                  "matches your goal: python",
+                  "Same learning field"
+                ]
+              },
+              "PY_BEG_HI": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "runs in your preferred language",
+                  "matches your goal: python",
+                  "Same learning field · same or next level"
+                ]
+              },
+              "POOL_PY_HI": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "",
+                "language": "",
+                "status": "gathering_learners",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "other learners are already gathering",
+                  "matches your goal: python",
+                  "Same learning field"
+                ]
+              },
+              "PY_BOOT_1": {
+                "pricePaise": 34900,
+                "metaPricePaise": 34900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "2 more upcoming dates of this class",
+                  "matches your goal: python",
+                  "Same learning field"
+                ]
+              },
+              "PY_BEG_EN_NEW": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "starts within a week",
+                  "matches your goal: python",
+                  "Same learning field · same or next level"
+                ]
+              },
+              "M_KAVYA": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform",
+                  "matches your goal: python",
+                  "Same learning field"
+                ]
+              },
+              "M_ISHAAN": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "matches your goal: python",
+                  "Same learning field"
+                ]
+              }
+            },
+            "sections": []
+          }
+        }
+      },
+      "shot": "107-holdout-auto-shelf-cap--pass.png",
+      "focusHyper": "python_programming · level 1 · from profile_focus"
+    },
+    {
+      "id": 108,
+      "slug": "holdout-weekend-python",
+      "title": "Holdout: \"python on weekend\"",
+      "scenario": "A stated day constraint is honoured: weekend Python classes lead.",
+      "mandatory": false,
+      "surface": "search",
+      "persona": {
+        "key": "P_PYGEN",
+        "name": "Vivek Anand",
+        "summary": "track tech, \"Python programming\", goal \"Python job\", level 2, profile language en, interests tech, topics python"
+      },
+      "input": {
+        "q": "python on weekend",
+        "vertical": null,
+        "language": null
+      },
+      "setupText": "Vivek (Python programming) searches \"python on weekend\".",
+      "criterion": "Written 7 Oct, before running: PASS if at least 2 of the top 3 main results are Python classes held on a Saturday or Sunday (IST, from the class's stored time); PARTIAL if 1; FAIL if 0.",
+      "na": null,
+      "updated": null,
+      "gold": {
+        "high": [],
+        "rel": [
+          {
+            "key": "PY_ADV_HI_WKND",
+            "title": "Advanced Python Interview Drill (Hindi) — Weekend Batch"
+          },
+          {
+            "key": "PY_ADV_EN_WKDAY",
+            "title": "Advanced Python Interview Drill — Weekday Evenings"
+          },
+          {
+            "key": "PY_ADV_HI_PRICY",
+            "title": "Python Interview Masterclass in Hindi (Advanced)"
+          },
+          {
+            "key": "PY_BEG_HI",
+            "title": "Python Basics for Absolute Beginners (Hindi)"
+          },
+          {
+            "key": "PY_BEG_EN_NEW",
+            "title": "Python from Zero: Beginner Foundations"
+          },
+          {
+            "key": "PY_DSA_HI",
+            "title": "Python DSA Practice for Placements (Hindi)"
+          },
+          {
+            "key": "PY_BOOT_1",
+            "title": "Python Interview Bootcamp"
+          },
+          {
+            "key": "PY_BOOT_2",
+            "title": "Python Interview Bootcamp"
+          },
+          {
+            "key": "PY_BOOT_3",
+            "title": "Python Interview Bootcamp"
+          },
+          {
+            "key": "TECH_LIVE",
+            "title": "Python Doubt Clearing — Live Now"
+          },
+          {
+            "key": "POOL_PY_HI",
+            "title": "Python interview practice in Hindi — weekend group"
+          },
+          {
+            "key": "M_KAVYA",
+            "title": "Kavya Rao"
+          },
+          {
+            "key": "M_ARJUN",
+            "title": "Arjun Mehta"
+          },
+          {
+            "key": "M_ISHAAN",
+            "title": "Ishaan Bose"
+          }
+        ],
+        "irr": [
+          {
+            "key": "PY_DONE",
+            "title": "Python Interview Warm-up — Completed Cohort"
+          },
+          {
+            "key": "GEN_SELF_PY",
+            "title": "Python & Data Science Interview Mastery"
+          }
+        ],
+        "mna": [],
+        "rest": "unjudged"
+      },
+      "focus": "none — the curated taxonomy resolves no field for this person",
+      "modes": {
+        "classic": {
+          "mode": "classic",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. No resolvable focus: straight passthrough.",
+          "verdict": "FAIL",
+          "rationale": "top 3: TECH_LIVE (Thu 17 Dec 10:03 IST), M_KAVYA (—), PY_DONE (Mon 07 Dec 10:18 IST); weekend Python: 0",
+          "byAbsence": false,
+          "latencyMs": [
+            12.506099999998696
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "TECH_LIVE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000015",
+              "title": "Python Doubt Clearing — Live Now",
+              "subtitle": "Live now · Ishaan Bose · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "live",
+              "when": "Thu 17 Dec 10:03 IST",
+              "score": 72,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "happening right now",
+                  "ok": true,
+                  "why": "live"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "M_KAVYA",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000001",
+              "title": "Kavya Rao",
+              "subtitle": "SDE-2 (Python backend), Razorpay — 2024 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.8★ (30) · 40 classes",
+              "when": "",
+              "score": 29.8,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic python"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "40 completed"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "PY_DONE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000012",
+              "title": "Python Interview Warm-up — Completed Cohort",
+              "subtitle": "Completed · Kavya Rao · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 29900,
+              "state": "completed",
+              "when": "Mon 07 Dec 10:18 IST",
+              "score": 47,
+              "label": "irr",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "a completed class — see how it went",
+                  "ok": true,
+                  "why": "completed"
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "key": "M_ARJUN",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000002",
+              "title": "Arjun Mehta",
+              "subtitle": "Data Analyst, Flipkart — 2023 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "4.6★ (20) · 25 classes",
+              "when": "",
+              "score": 29.6,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic python"
+                },
+                {
+                  "text": "has completed classes on the platform",
+                  "ok": true,
+                  "why": "25 completed"
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "key": "PY_BEG_EN_NEW",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000005",
+              "title": "Python from Zero: Beginner Foundations",
+              "subtitle": "Ishaan Bose · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": 37,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "starts within a week",
+                  "ok": true,
+                  "why": "Sat 19 Dec 10:18 IST"
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "key": "M_ISHAAN",
+              "kind": "mentor",
+              "entityId": "bbbbbbbb-0000-4000-8000-000000000006",
+              "title": "Ishaan Bose",
+              "subtitle": "Software Engineer (Python), Zoho — 2025 hire",
+              "track": "tech",
+              "language": "",
+              "pricePaise": null,
+              "state": "–★ (0) · 0 classes",
+              "when": "",
+              "score": 20,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "teaches topics connected to your interests",
+                  "ok": true,
+                  "why": "self-declared topic python"
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "key": "PY_ADV_HI_WKND",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000001",
+              "title": "Advanced Python Interview Drill (Hindi) — Weekend Batch",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 44900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "key": "PY_ADV_EN_WKDAY",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000002",
+              "title": "Advanced Python Interview Drill — Weekday Evenings",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 44900,
+              "state": "open",
+              "when": "Wed 30 Dec 19:00 IST",
+              "score": 32,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                }
+              ]
+            },
+            {
+              "rank": 9,
+              "key": "DS_ML",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000023",
+              "title": "Machine Learning Foundations for Data Science",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 99900,
+              "state": "open",
+              "when": "Sun 31 Jan 10:18 IST",
+              "score": 32,
+              "label": "unjudged",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                }
+              ]
+            },
+            {
+              "rank": 10,
+              "key": "PY_DA_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000008",
+              "title": "Pandas aur Data Analysis — Python (Hindi)",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 39900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 32,
+              "label": "unjudged",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 10,
+            "p5": 0.8,
+            "ndcg10": 0.7600791051976192,
+            "irrelevance5": 0.2,
+            "irrelevantShown5": 1,
+            "recall10": 0.7,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 7,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 22,
+              "ok": 22,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": false,
+            "enableRecommendationBehaviorSignals": false,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": false,
+            "enableRecommendationIntentTone": false,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "classicBaseProof": {
+              "oldRows": 18,
+              "newRows": 18,
+              "removed": [],
+              "backfill": [],
+              "reasonSwaps": [],
+              "otherDiffs": []
+            },
+            "itemFacts": {
+              "TECH_LIVE": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Thu 17 Dec 10:03 IST",
+                "language": "en",
+                "status": "live",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "happening right now"
+                ]
+              },
+              "M_KAVYA": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              },
+              "PY_DONE": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Mon 07 Dec 10:18 IST",
+                "language": "en",
+                "status": "completed",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "a completed class — see how it went"
+                ]
+              },
+              "M_ARJUN": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests",
+                  "has completed classes on the platform"
+                ]
+              },
+              "PY_BEG_EN_NEW": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "starts within a week"
+                ]
+              },
+              "M_ISHAAN": {
+                "pricePaise": null,
+                "metaPricePaise": null,
+                "ist": "",
+                "language": "",
+                "status": "",
+                "reasons": [
+                  "teaches topics connected to your interests"
+                ]
+              },
+              "PY_ADV_HI_WKND": {
+                "pricePaise": 44900,
+                "metaPricePaise": 44900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "PY_ADV_EN_WKDAY": {
+                "pricePaise": 44900,
+                "metaPricePaise": 44900,
+                "ist": "Wed 30 Dec 19:00 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "DS_ML": {
+                "pricePaise": 99900,
+                "metaPricePaise": 99900,
+                "ist": "Sun 31 Jan 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              },
+              "PY_DA_HI": {
+                "pricePaise": 39900,
+                "metaPricePaise": 39900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile"
+                ]
+              }
+            },
+            "sections": []
+          }
+        },
+        "hyper": {
+          "mode": "hyper",
+          "path": "recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under \"Also worth a look\" (249); an explicit query that names a field leads (231).",
+          "verdict": "PASS",
+          "rationale": "top 3: PY_ADV_HI_WKND (Sat 02 Jan 10:00 IST), PY_ADV_HI_PRICY (Sun 03 Jan 10:00 IST), TECH_LIVE (Thu 17 Dec 10:03 IST); weekend Python: 2",
+          "byAbsence": false,
+          "latencyMs": [
+            128.12820000000647
+          ],
+          "items": [
+            {
+              "rank": 1,
+              "key": "PY_ADV_HI_WKND",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000001",
+              "title": "Advanced Python Interview Drill (Hindi) — Weekend Batch",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 44900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 137,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sat 02 Jan 10:00 IST"
+                }
+              ]
+            },
+            {
+              "rank": 2,
+              "key": "PY_ADV_HI_PRICY",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000003",
+              "title": "Python Interview Masterclass in Hindi (Advanced)",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 249900,
+              "state": "open",
+              "when": "Sun 03 Jan 10:00 IST",
+              "score": 135,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sun 03 Jan 10:00 IST"
+                }
+              ]
+            },
+            {
+              "rank": 3,
+              "key": "TECH_LIVE",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000015",
+              "title": "Python Doubt Clearing — Live Now",
+              "subtitle": "Live now · Ishaan Bose · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "live",
+              "when": "Thu 17 Dec 10:03 IST",
+              "score": 120,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "happening right now",
+                  "ok": true,
+                  "why": "live"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                }
+              ]
+            },
+            {
+              "rank": 4,
+              "key": "PY_ADV_EN_WKDAY",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000002",
+              "title": "Advanced Python Interview Drill — Weekday Evenings",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 44900,
+              "state": "open",
+              "when": "Wed 30 Dec 19:00 IST",
+              "score": 113,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                }
+              ]
+            },
+            {
+              "rank": 5,
+              "key": "PY_DA_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000008",
+              "title": "Pandas aur Data Analysis — Python (Hindi)",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 39900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 110,
+              "label": "unjudged",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sat 02 Jan 10:00 IST"
+                }
+              ]
+            },
+            {
+              "rank": 6,
+              "key": "PY_DSA_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000006",
+              "title": "Python DSA Practice for Placements (Hindi)",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 29900,
+              "state": "open",
+              "when": "Wed 30 Dec 19:00 IST",
+              "score": 113,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                }
+              ]
+            },
+            {
+              "rank": 7,
+              "key": "PY_BOOT_1",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000009",
+              "title": "Python Interview Bootcamp",
+              "subtitle": "Kavya Rao · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 34900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 112,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "2 more upcoming dates of this class",
+                  "ok": true,
+                  "why": "2 other run(s) stored"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sun 27 Dec 10:18 IST"
+                }
+              ]
+            },
+            {
+              "rank": 8,
+              "key": "PY_BEG_HI",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000004",
+              "title": "Python Basics for Absolute Beginners (Hindi)",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "hi",
+              "pricePaise": 19900,
+              "state": "open",
+              "when": "Sat 02 Jan 10:00 IST",
+              "score": 110,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sat 02 Jan 10:00 IST"
+                }
+              ]
+            },
+            {
+              "rank": 9,
+              "key": "PY_BEG_EN_NEW",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000005",
+              "title": "Python from Zero: Beginner Foundations",
+              "subtitle": "Ishaan Bose · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 0,
+              "state": "open",
+              "when": "Sat 19 Dec 10:18 IST",
+              "score": 109,
+              "label": "rel",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "starts within a week",
+                  "ok": true,
+                  "why": "Sat 19 Dec 10:18 IST"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sat 19 Dec 10:18 IST"
+                }
+              ]
+            },
+            {
+              "rank": 10,
+              "key": "PY_DA_EN",
+              "kind": "session",
+              "entityId": "aaaaaaaa-0000-4000-8000-000000000007",
+              "title": "Python for Data Analysis with Pandas",
+              "subtitle": "Arjun Mehta · tech",
+              "track": "tech",
+              "language": "en",
+              "pricePaise": 59900,
+              "state": "open",
+              "when": "Sun 27 Dec 10:18 IST",
+              "score": 110,
+              "label": "unjudged",
+              "reasons": [
+                {
+                  "text": "matches your saved learning interests",
+                  "ok": true,
+                  "why": "tech is a saved interest"
+                },
+                {
+                  "text": "shares topics with your searches or profile",
+                  "ok": true,
+                  "why": "shared topic python"
+                },
+                {
+                  "text": "matches your search words: python",
+                  "ok": true,
+                  "why": "1 word(s), each typed (or one or two edits away) and present"
+                },
+                {
+                  "text": "on a weekend, as you asked",
+                  "ok": true,
+                  "why": "runs Sun 27 Dec 10:18 IST"
+                }
+              ]
+            }
+          ],
+          "metrics": {
+            "returned": 10,
+            "p5": 0.8,
+            "ndcg10": 0.8512360941594274,
+            "irrelevance5": 0,
+            "irrelevantShown5": 0,
+            "recall10": 0.8,
+            "violations": 0,
+            "violationKeys": [],
+            "exactDuplicates": 0,
+            "sameTitleRepeats": 0,
+            "tiesTop5": 0,
+            "relevantInTop10": 8,
+            "highInTop10": 0,
+            "fidelity": {
+              "checked": 40,
+              "ok": 40,
+              "wrong": 0,
+              "unverifiable": 0,
+              "rate": 1
+            }
+          },
+          "flags": {
+            "enableHyperPersonalRecommendations": true,
+            "enableRecommendationBehaviorSignals": true,
+            "enableRecommendationDiversity": true,
+            "enableRecommendationExplicitConstraints": true,
+            "enableRecommendationIntentTone": true,
+            "enableSmartRecommendations": true,
+            "enableStrictDomainRecommendations": true
+          },
+          "extra": {
+            "toneOff": {
+              "identicalRanking": true,
+              "falseReasonsToneOff": 0,
+              "falseReasonsToneOn": 0,
+              "p5": 0.8,
+              "ndcg10": 0.8512360941594274,
+              "irrelevance5": 0,
+              "recall10": 0.8,
+              "violations": 0,
+              "keys": [
+                "PY_ADV_HI_WKND",
+                "PY_ADV_HI_PRICY",
+                "TECH_LIVE",
+                "PY_ADV_EN_WKDAY",
+                "PY_DA_HI",
+                "PY_DSA_HI",
+                "PY_BOOT_1",
+                "PY_BEG_HI",
+                "PY_BEG_EN_NEW",
+                "PY_DA_EN"
+              ],
+              "error": null
+            },
+            "itemFacts": {
+              "PY_ADV_HI_WKND": {
+                "pricePaise": 44900,
+                "metaPricePaise": 44900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              },
+              "PY_ADV_HI_PRICY": {
+                "pricePaise": 249900,
+                "metaPricePaise": 249900,
+                "ist": "Sun 03 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              },
+              "TECH_LIVE": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Thu 17 Dec 10:03 IST",
+                "language": "en",
+                "status": "live",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "happening right now",
+                  "matches your search words: python"
+                ]
+              },
+              "PY_ADV_EN_WKDAY": {
+                "pricePaise": 44900,
+                "metaPricePaise": 44900,
+                "ist": "Wed 30 Dec 19:00 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python"
+                ]
+              },
+              "PY_DA_HI": {
+                "pricePaise": 39900,
+                "metaPricePaise": 39900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              },
+              "PY_DSA_HI": {
+                "pricePaise": 29900,
+                "metaPricePaise": 29900,
+                "ist": "Wed 30 Dec 19:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python"
+                ]
+              },
+              "PY_BOOT_1": {
+                "pricePaise": 34900,
+                "metaPricePaise": 34900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "2 more upcoming dates of this class",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              },
+              "PY_BEG_HI": {
+                "pricePaise": 19900,
+                "metaPricePaise": 19900,
+                "ist": "Sat 02 Jan 10:00 IST",
+                "language": "hi",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              },
+              "PY_BEG_EN_NEW": {
+                "pricePaise": 0,
+                "metaPricePaise": 0,
+                "ist": "Sat 19 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "starts within a week",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              },
+              "PY_DA_EN": {
+                "pricePaise": 59900,
+                "metaPricePaise": 59900,
+                "ist": "Sun 27 Dec 10:18 IST",
+                "language": "en",
+                "status": "scheduled",
+                "reasons": [
+                  "matches your saved learning interests",
+                  "shares topics with your searches or profile",
+                  "matches your search words: python",
+                  "on a weekend, as you asked"
+                ]
+              }
+            },
+            "sections": [
+              {
+                "key": "DS_ML",
+                "section": "also_worth_a_look",
+                "title": "Machine Learning Foundations for Data Science",
+                "pricePaise": 99900
+              },
+              {
+                "key": "GEN_SELF_PY",
+                "section": "also_worth_a_look",
+                "title": "Python & Data Science Interview Mastery",
+                "pricePaise": 19900
+              },
+              {
+                "key": "M_ARJUN",
+                "section": "also_worth_a_look",
+                "title": "Arjun Mehta",
+                "pricePaise": null
+              }
+            ]
+          }
+        }
+      },
+      "shot": "108-holdout-weekend-python--pass.png",
+      "focusHyper": "python_programming · level 2 · from profile_focus"
+    }
+  ],
+  "summary": {
+    "classic": {
+      "pass": 1,
+      "passByAbsence": 0,
+      "fail": 5,
+      "partial": 2,
+      "na": 0,
+      "meanP5": 0.45000000000000007,
+      "meanNdcg10": 0.5661147697207407,
+      "meanIrrelevance5": 0.2214285714285714,
+      "meanRecall10": 0.4437500000000001,
+      "violations": 1,
+      "casesWithViolations": 1,
+      "platformForbidden": 0,
+      "fidelityOk": 70,
+      "fidelityWrong": 0,
+      "fidelityUnverifiable": 0,
+      "latencyP50": 20.500899999999092,
+      "latencyP95": 58.33040000000619,
+      "latencyMax": 58.33040000000619,
+      "calls": 8
+    },
+    "hyper": {
+      "pass": 4,
+      "passByAbsence": 0,
+      "fail": 1,
+      "partial": 3,
+      "na": 0,
+      "meanP5": 0.525,
+      "meanNdcg10": 0.6573334165200564,
+      "meanIrrelevance5": 0,
+      "meanRecall10": 0.46875,
+      "violations": 0,
+      "casesWithViolations": 0,
+      "platformForbidden": 0,
+      "fidelityOk": 113,
+      "fidelityWrong": 0,
+      "fidelityUnverifiable": 0,
+      "latencyP50": 127.42500000000291,
+      "latencyP95": 230.29099999999744,
+      "latencyMax": 230.29099999999744,
+      "calls": 8
+    },
+    "comparableCases": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "mandatory": [],
+    "globalViolations": {
+      "classic": 0,
+      "hyper": 0
+    },
+    "piiLeaks": [],
+    "toneOff": {
+      "cases": 8,
+      "identicalRanking": 7,
+      "falseReasonsToneOn": 0,
+      "falseReasonsToneOff": 0,
+      "meanP5": 0.525,
+      "meanNdcg10": 0.6573334165200564,
+      "meanIrrelevance5": 0,
+      "meanRecall10": 0.46875,
+      "violations": 0,
+      "falseReasonsAllCases": 0
+    },
+    "autoCoverage": [
+      {
+        "persona": "P_PRIYA",
+        "name": "Priya Kumari",
+        "focus": "python_programming · level 3 · from profile_focus",
+        "rows": 9
+      },
+      {
+        "persona": "P_ANALYST",
+        "name": "Aditya Rao",
+        "focus": "data_analytics · level 2 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_BPSC",
+        "name": "Sunita Devi",
+        "focus": "competitive_civil_service · level 1 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_SWITCHER",
+        "name": "Manish Kumar",
+        "focus": "software_development · level 2 · from profile_focus",
+        "rows": 5
+      },
+      {
+        "persona": "P_DISMISS",
+        "name": "Farah Khan",
+        "focus": "data_analytics · level 2 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_TOOEXP",
+        "name": "Kiran Patel",
+        "focus": "python_programming · level 3 · from profile_focus",
+        "rows": 9
+      },
+      {
+        "persona": "P_BEGIN",
+        "name": "Ananya Singh",
+        "focus": "data_analytics · level 1 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_PROGRESS",
+        "name": "Rohan Das",
+        "focus": "data_analytics · level 1 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_HINDI",
+        "name": "Sita Kumari",
+        "focus": "python_programming · level 1 · from profile_focus",
+        "rows": 8
+      },
+      {
+        "persona": "P_PYGEN",
+        "name": "Vivek Anand",
+        "focus": "python_programming · level 2 · from profile_focus",
+        "rows": 9
+      },
+      {
+        "persona": "P_COLD",
+        "name": "Pallavi Mishra",
+        "focus": "competitive_entrance · level 1 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_BEHAV",
+        "name": "Arun Nair",
+        "focus": "data_analytics · level 2 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_ACCIDENT",
+        "name": "Lata Menon",
+        "focus": "python_programming · level 1 · from profile_focus",
+        "rows": 8
+      },
+      {
+        "persona": "P_COMPLETER",
+        "name": "Ajay Prasad",
+        "focus": "competitive_civil_service · level 1 · from profile_focus",
+        "rows": 10
+      },
+      {
+        "persona": "P_JAVA",
+        "name": "Imran Ali",
+        "focus": "software_development · level 2 · from profile_focus",
+        "rows": 5
+      },
+      {
+        "persona": "P_ISO_A",
+        "name": "Tanvi Shah",
+        "focus": "python_programming · level 2 · from profile_focus",
+        "rows": 9
+      },
+      {
+        "persona": "P_ISO_B",
+        "name": "Gaurav Sethi",
+        "focus": "python_programming · level 2 · from profile_focus",
+        "rows": 9
+      }
+    ]
+  },
+  "engineFacts": [
+    {
+      "fact": "A class matches a query only if the WHOLE normalised query is a substring of its title, description or partner name, or a single query word equals one of its topic slugs. A sentence of intent therefore matches only through single-word topic slugs.",
+      "source": "199 recommend_learning_feed, where-clause"
+    },
+    {
+      "fact": "No ranking function reads price, seats remaining, class ratings, refunds, schedule fit, level, delivery mode or the profile's preferred language.",
+      "source": "199, 096, 099, 171"
+    },
+    {
+      "fact": "Completed classes are eligible and score +15 (\"see how it went\"); live +40; reaching the minimum group size +8 (a fixed step, never proportional).",
+      "source": "199 score expression"
+    },
+    {
+      "fact": "The hyper urgency boost (+8) requires a reason containing \"soon\". No base reason contains it, so the boost never fires — but \"Matches your explicit timing words\" is appended to EVERY row of a query containing interview / exam / urgent / soon / this week.",
+      "source": "096 lines 65–68; 093 explicit_learning_tone"
+    },
+    {
+      "fact": "_hyper splits the query into single words, so multi-word related-skill sources (\"manual testing\", \"java developer\", \"automation testing\", \"solar technician\") can never fire.",
+      "source": "096 tokens CTE vs 093/098 learning_affinity_edges"
+    },
+    {
+      "fact": "_hyper and _explore re-rank at most 30 base rows (base caps p_limit at 30), taken from the base's kind-interleaved order.",
+      "source": "199 input CTE; 096 base CTE; 171 v_pool_size"
+    },
+    {
+      "fact": "Behaviour: a dismiss hides exactly that one item for 180 days; save / join / complete add +3 each (cap +12) to exactly that item; open and impression do nothing. Nothing propagates to similar items. Only the learner's own rows are read.",
+      "source": "096 feedback CTE"
+    },
+    {
+      "fact": "Automatic recommendations and search mixing depend on a 59-term curated taxonomy. \"python\" and \"tech\" are not terms, so a Python-only learner or class has no field.",
+      "source": "098/099 learning_domain_terms"
+    },
+    {
+      "fact": "Turning OFF explore_outside_focus returns the plain, unmixed feed — the column comment says search then \"stays entirely inside the learner's current field\".",
+      "source": "117 comment vs 171 early-return"
+    },
+    {
+      "fact": "Partner opportunity domains include self-declared topics and do not exclude revoked credentials; learner-facing partner ranking classifies a partner by domain + verified title + self-written bio.",
+      "source": "103 mentor_domain_evidence; 106 recommended_mentors_for_learner"
+    },
+    {
+      "fact": "No ranking function contains an AI, LLM, embedding or external call. The one AI step (239/241, off unless enabled) runs BEFORE ranking in the app: it may store related concepts for this learner's query for 15 minutes, which only add retrieval candidates; on any failure nothing is stored and the staff lexicon is used. (Corrected 7 Oct: this said there was no AI anywhere in the path.)",
+      "source": "personalized.ts, expandQuery.ts, 239 recommend_learning_feed_hyper_r3 (ai_links)"
+    }
+  ],
+  "changes230": [
+    {
+      "change": "Classic path untouched: explore, the partner strip and the partner feed are dispatchers — hyper flag off runs a byte-identical clone of the pre-230 function (*_pre230), asserted in-chain; the base function and learning_domain_terms are not modified.",
+      "source": "230 §1, §9, §11"
+    },
+    {
+      "change": "Finished classes and expired pools are never in hyper results; sold-out classes lose the +8 readiness bonus (and its reason) and leave automatic shelves; classes and pools the learner holds a seat in leave automatic shelves; the caller's own classes, pools and partner card never appear.",
+      "source": "230 §4 eligible, §5"
+    },
+    {
+      "change": "\"their verified profile matches your words\" is kept only when a LIVE credential carries the words; a name-only match says \"matches the Learning Partner's name\"; a bio-only match loses the reason and the +50. \"Matches your explicit timing words\" (+8) only on a class that is live or starts within 14 days.",
+      "source": "230 §4 judged/reasoned"
+    },
+    {
+      "change": "explore_outside_focus = false returns in-field items only (search and automatic shelves).",
+      "source": "230 §5 prefs, §6"
+    },
+    {
+      "change": "Hyper-only vocabulary (python, django, pandas, ml, node, aws, devops, product analyst …) and title level markers; a generic term no longer hides content from an advanced learner.",
+      "source": "230 §2–§3"
+    },
+    {
+      "change": "Partner fields come from live credentials only (strip and opportunity feed); partners rated below 3.0 by 3+ learners are listed after everyone else; a partner verified only in a dormant track is not recommended.",
+      "source": "230 §4, §7, §8"
+    },
+    {
+      "change": "Identical runs collapse into one card (\"N more upcoming dates\"); dismissing an off-field item lowers that field by 25; no related-next-step boost for a level-1 learner inside their focus field (or for an explicit \"beginner\" query); related-skill sources match as phrases; up to 120 base rows are re-ranked instead of 30.",
+      "source": "230 §4"
+    }
+  ],
+  "changes231": [
+    {
+      "change": "CLASSIC, owner-approved exception (7): a partner whose only live credentials are in non-enabled verticals is absent — from the base search feed (removed after its kind rank is computed, so every other row keeps its place) and from the classic partner strip (a candidate filter; that list is ordered by score only).",
+      "source": "231 §1"
+    },
+    {
+      "change": "CLASSIC, owner-approved exception (8): \"their verified profile matches your words\" only when a live credential carries the words; otherwise \"matches the Learning Partner's name\" / \"…description\" / \"…profile\". Reason text only — the +50 is unchanged, so no classic score or order moves.",
+      "source": "231 §2"
+    },
+    {
+      "change": "Homonyms: a curated term in its other sense (\"Java Island\", island/travel/temples …; python with snake/zoo …) is not that term, and such an item is not a result of a query that meant the curated sense.",
+      "source": "231 §3, §6 q_amb / sense_conflict"
+    },
+    {
+      "change": "Spelling: a word in neither the vocabulary nor the catalogue is corrected to the closest curated word (optimal-string-alignment distance ≤ 1 for ≤ 5 letters, ≤ 2 otherwise, same first letter; pg_trgm similarity breaks ties); a corrected query is also read one word at a time, and such a row must cover half the query or sit in the field it names.",
+      "source": "231 §4, §6 expanded"
+    },
+    {
+      "change": "Every word counts: a multi-word query that matches no literal phrase scores 60 × (share of its words the item contains)², with the reason \"matches your search words: …\". An explicit query that names a field leads the search mix (unless the learner opted out of exploring).",
+      "source": "231 §6 coverage_bonus, §8"
+    },
+    {
+      "change": "Quality and trust: a partner's rating counts only when 5+ learners gave one (−10…+8 around 4.0), abandoned classes cost 3 each; never volume, never price. A class in the open \"Anything else\" track on a curated subject its partner holds no live credential for loses 50, as a bio-only partner match does.",
+      "source": "231 §6 quality / off_credential"
+    },
+    {
+      "change": "Language: a profile language other than the default lifts classes in that medium by 8 when no medium filter is chosen (\"runs in your preferred language\").",
+      "source": "231 §6 lang_bonus"
+    },
+    {
+      "change": "Automatic shelves say \"Same learning field\" only when the item shares the subject that put the learner in the field, and \"Related to your learning field\" when it is only the same broad field.",
+      "source": "231 §5, §7"
+    },
+    {
+      "change": "Partner demand: one bucket per need however it was typed (case, plurals, word order, prep/practice/help), shown as the bucket's most common canonical form; the floor of 3 learners and the no-identity rule are unchanged. Behind the hyper flag's mentor audience; flag off runs the 109 clone.",
+      "source": "231 §9"
+    }
+  ],
+  "corrections": [
+    "Case 6: the first run dismissed \"Spring Boot Microservices for Java Developers\", which the \"interview\" search never returns, so the scenario was not exercised (both modes were graded PARTIAL on nothing). The dismissed class is now \"Core Java Interview Questions\", which that search does return; the must-not-appear key follows the dismissed item, and ranks are read from a 30-row call so page-2 items count.",
+    "Case 20: the first run graded CLASSIC as PASS because the dismissed item was outside the top 10 both before and after — a vacuous pass. Dismissal is now checked against the 30-row result list, which is what \"no longer shown\" means.",
+    "Case 45 (strengthened; its first-run verdict was PASS): besides the top 10, it now also requires identical 30-row ranks for the items the other learner acted on, so a leak below the top 10 would be caught.",
+    "Runs after migration 230: HYPER mode also turns on the MENTOR audience of enableHyperPersonalRecommendations, because 230 gates the partner-feed fix on it. No function read that audience before 230, so a BEFORE run measured exactly what it would have measured with it on.",
+    "All custom verdicts: when a case FAILS only because a dormant/private item from the global list appeared, the rationale now also states what the case's own criterion gives. The FAIL verdict itself is unchanged.",
+    "Runs after migration 231: checker rules were ADDED for the reason strings 231 introduces, each judged against stored facts — \"matches the Learning Partner's description\" / \"…profile\" (the bio / the profile text contains the words), \"matches your search words: …\" (every listed word was typed, or is within two edits of a typed word with the same first letter — the checker's own spelling rule — and starts a word of the item's text), \"runs in your preferred language\" (class language = the persona's profile language, now passed to the checker), \"Related to your learning field\" (item and learner share a broad field: Java, web, Python and testing are one software-engineering field; every other field is its own). No gold label moved.",
+    "Runs after migration 231: \"Related next step\" now also accepts a multi-word source term (230 matches sources as phrases) and a source word within two edits of a typed word (231 reads a misspelled query as its correction). No run before 231 produced either, so earlier verdicts are unaffected."
+  ],
+  "provenance": [
+    {
+      "fn": "recommend_learning_feed",
+      "definedIn": "199_searching_a_person_finds_their_work.sql + anchored edits in 250_ai_off_means_no_ai_influence_even_from_a_warm_cache.sql"
+    },
+    {
+      "fn": "recommend_learning_feed_hyper",
+      "definedIn": "231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql"
+    },
+    {
+      "fn": "recommend_learning_feed_strict",
+      "definedIn": "249_a_stated_constraint_is_its_own_switch_a_budget_is_a_ceiling_and_exploration_is_capped.sql"
+    },
+    {
+      "fn": "recommend_learning_feed_explore",
+      "definedIn": "230_hyper_recommendations_eligibility_truth_and_coverage.sql"
+    },
+    {
+      "fn": "recommended_mentors_for_learner",
+      "definedIn": "230_hyper_recommendations_eligibility_truth_and_coverage.sql"
+    },
+    {
+      "fn": "mentor_opportunity_feed",
+      "definedIn": "230_hyper_recommendations_eligibility_truth_and_coverage.sql"
+    },
+    {
+      "fn": "partner_demand_summary",
+      "definedIn": "231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql"
+    },
+    {
+      "fn": "mentor_domain_evidence",
+      "definedIn": "103_partner_learner_discovery_and_invites.sql"
+    },
+    {
+      "fn": "strict_learning_context_for_user",
+      "definedIn": "105_v16_context_and_release_hardening.sql"
+    },
+    {
+      "fn": "learning_domain_from_text",
+      "definedIn": "098_runtime_terminology_and_domain_guardrails.sql"
+    },
+    {
+      "fn": "learning_domain_transition_allowed",
+      "definedIn": "100_strict_relevance_level_guard.sql"
+    },
+    {
+      "fn": "learning_text_normalized",
+      "definedIn": "077_smart_discovery_and_endorsements.sql"
+    },
+    {
+      "fn": "learning_text_tokens",
+      "definedIn": "111_search_synonyms_and_fuzzy_pool_matching.sql"
+    },
+    {
+      "fn": "learning_text_canonicalized",
+      "definedIn": "111_search_synonyms_and_fuzzy_pool_matching.sql"
+    },
+    {
+      "fn": "explicit_learning_tone",
+      "definedIn": "093_v13_quiet_hyper_personalization.sql"
+    },
+    {
+      "fn": "feature_flags_for_current_user",
+      "definedIn": "169_flag_hierarchy_cte_must_be_recursive.sql"
+    },
+    {
+      "fn": "learning_domain_from_text_hyper",
+      "definedIn": "231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql"
+    },
+    {
+      "fn": "hyper_learning_context_for_user",
+      "definedIn": "231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql"
+    },
+    {
+      "fn": "hyper_query_plan",
+      "definedIn": "238_an_acronym_is_never_a_spelling_correction.sql"
+    },
+    {
+      "fn": "partner_verified_only_in_dormant_tracks",
+      "definedIn": "231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql"
+    },
+    {
+      "fn": "recommend_learning_feed_hyper_r3",
+      "definedIn": "239_hyper_round3_links_intent_progression_and_feedback_reasons.sql + anchored edits in 250_ai_off_means_no_ai_influence_even_from_a_warm_cache.sql"
+    },
+    {
+      "fn": "recommend_learning_feed_explore_hyper",
+      "definedIn": "249_a_stated_constraint_is_its_own_switch_a_budget_is_a_ceiling_and_exploration_is_capped.sql + anchored edits in 269_a_query_answered_only_outside_your_field_still_has_results.sql"
+    },
+    {
+      "fn": "hyper_query_intent",
+      "definedIn": "239_hyper_round3_links_intent_progression_and_feedback_reasons.sql"
+    }
+  ]
+}

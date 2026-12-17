@@ -1,0 +1,1150 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>AimRally — recommendation evaluation (classic vs hyper-personal)</title>
+<style>
+  *{box-sizing:border-box} body{font:13px/1.45 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#0f172a;margin:0;background:#f8fafc}
+  main{max-width:1440px;margin:0 auto;padding:20px 24px}
+  h1{font-size:22px;margin:0 0 4px} h2{font-size:17px;margin:22px 0 8px} h3{font-size:16px;margin:0} h4{font-size:13px;margin:0}
+  code{font:11px ui-monospace,Consolas,monospace;background:#eef2f7;padding:0 3px;border-radius:3px}
+  table{border-collapse:collapse;width:100%;background:#fff} th,td{border:1px solid #e2e8f0;padding:4px 6px;vertical-align:top;text-align:left}
+  th{background:#f1f5f9;font-weight:600;font-size:12px}
+  .muted{color:#64748b} .bad{color:#b91c1c;font-weight:600} .note{font-size:11px;color:#64748b;margin:4px 0}
+  .v{display:inline-block;padding:2px 8px;border-radius:999px;font-weight:700;font-size:12px}
+  .v-pass{background:#dcfce7;color:#166534} .v-fail{background:#fee2e2;color:#991b1b} .v-partial{background:#fef3c7;color:#92400e} .v-na{background:#e2e8f0;color:#334155}
+  .chip{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11px;font-weight:600;white-space:nowrap}
+  .c-high{background:#16a34a;color:#fff} .c-rel{background:#bbf7d0;color:#14532d} .c-irr{background:#fde68a;color:#78350f} .c-mna{background:#dc2626;color:#fff} .c-unjudged{background:#e2e8f0;color:#334155}
+  tr.l-high td{background:#f0fdf4} tr.l-rel td{background:#f7fef9} tr.l-irr td{background:#fffbeb} tr.l-mna td{background:#fef2f2} tr.l-unjudged td{background:#fff}
+  .summary{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:16px 18px}
+  .case{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px 16px;margin:18px 0}
+  .casehead{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #e2e8f0;padding-bottom:8px;margin-bottom:8px}
+  .cid{color:#475569} .mand{background:#1e3a8a;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;vertical-align:middle}
+  .scen{font-size:14px;margin:4px 0 8px} .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:6px}
+  .na{background:#f1f5f9;border-left:4px solid #64748b;padding:6px 10px}
+  .golds{background:#f8fafc;border:1px dashed #cbd5e1;padding:6px 10px;margin:6px 0 10px} .gold{margin:3px 0} .gk{display:inline-block;margin:1px 6px 1px 0}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .mode{border:1px solid #e2e8f0;border-radius:6px;padding:10px;min-width:0;overflow:hidden}
+  .mode table{table-layout:fixed} .mode td,.mode th{overflow-wrap:anywhere}
+  .items col.c-rk{width:32px} .items col.c-item{width:26%} .items col.c-meta{width:19%} .items col.c-score{width:46px} .items col.c-gold{width:118px}
+  .modehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+  .rat{font-weight:600;margin:4px 0} .path{font-size:12px;color:#334155;margin:4px 0}
+  .flags{margin:4px 0 6px} .flag{display:inline-block;font-size:10px;padding:0 5px;border-radius:3px;margin:1px} .flag.on{background:#dbeafe;color:#1e40af} .flag.off{background:#f1f5f9;color:#64748b}
+  .mt{margin:6px 0;font-size:12px} .items{margin-top:6px;font-size:12px} .items td.rk{width:22px;text-align:right;font-weight:700}
+  .ttl{font-weight:600} .sub{font-size:11px;color:#64748b} .num{text-align:right}
+  .why{min-width:200px} .rs{font-size:11px} .rs.ok{color:#166534} .rs.bad{color:#b91c1c;font-weight:600} .rs.unk{color:#64748b} .whyno{font-weight:400;color:#7f1d1d;margin-left:12px}
+  .empty{text-align:center;color:#64748b;padding:14px} .extra{font-size:11px;background:#f8fafc;padding:6px;margin-top:6px;word-break:break-word}
+  ol.mini{margin:4px 0 6px 18px;padding:0;font-size:11px} details summary{cursor:pointer;font-size:12px;font-weight:600}
+  .facts li{margin:3px 0} .k{font-size:12px}
+  .internal{margin:0 0 8px;padding:4px 10px;border:1px dashed #94a3b8;border-radius:6px;background:#f1f5f9;color:#334155;font-size:11px;font-weight:600;letter-spacing:.02em}
+</style></head><body><main>
+<section id="summary" class="summary">
+  <!--
+    The owner saw a case screenshot and read it as a product screen that
+    "exposes internal know-how" (3 Oct 2026). It is an offline evaluation
+    report, opened from disk and never served by the app (Next serves only
+    public/), but nothing on it said so. Every section now does.
+  -->
+  <p class="internal">Internal test report — not part of the product. Generated offline by the evaluation harness; never served to learners or partners.</p>
+  <h1>Recommendation engine evaluation — CLASSIC vs HYPER-PERSONAL <span class="mand">OWNER SUITE S1</span></h1>
+  <p class="muted">AimRally · generated 2026-12-17T04:48:16.543Z · PostgreSQL 18.7 (PGlite 0.5.17) on wasm32-unknown-emscripten via PGlite (in-process, real Postgres; RLS, triggers and CHECKs enforced) · 311 migrations applied (last: 314_campaign_control_actor_handoff.sql) ·
+  catalogue: 62 classes, 10 pools, 18 partners, 17 personas + 45 filler learners.</p>
+  <h2>Verdicts and aggregate accuracy</h2>
+  <table><tr><th>Mode</th><th>PASS</th><th>PARTIAL</th><th>FAIL</th><th>NOT APPLICABLE</th><th>mean P@5</th><th>mean NDCG@10</th><th>mean Irrel.@5</th><th>mean Recall@10</th><th>case must-not-appear shown (violations)</th><th>of which platform-forbidden</th><th>reasons true / false / unverifiable</th><th>SQL latency p50 / p95 / max</th></tr>
+    <tr><td><b>CLASSIC</b> (as shipped)</td><td>1</td><td>2</td><td>5</td><td>0</td><td>0.45</td><td>0.57</td><td>0.22</td><td>0.44</td><td>1 <span class="muted">in 1 cases</span></td><td>0</td><td>70 ✓ / 0 ✗ / 0 ?</td><td>20.5 ms / 58.3 ms / 58.3 ms <span class="muted">(8 calls)</span></td></tr>
+    <tr><td><b>HYPER</b></td><td>4</td><td>3</td><td>1</td><td>0</td><td>0.53</td><td>0.66</td><td>0.00</td><td>0.47</td><td>0 <span class="muted">in 0 cases</span></td><td>0</td><td>113 ✓ / 0 ✗ / 0 ?</td><td>127.4 ms / 230.3 ms / 230.3 ms <span class="muted">(8 calls)</span></td></tr></table>
+  <p class="note">Means are over the 8 cases measured in BOTH modes with a defined metric (cases 101, 102, 103, 104, 105, 106, 107, 108). P@5 counts only highly-relevant/relevant items; empty slots count as misses.
+  <b>Two "forbidden" counts, defined explicitly:</b> <i>case must-not-appear shown</i> counts every item a case's gold set forbids (wrong field, the class you already attended, your own class, a dismissed item, sold-out in the top 3 …) in the top 10 of a graded case;
+  <i>platform-forbidden</i> is the subset that may never be shown to anybody — private, unlisted or dormant-track items. Across every engine call including the not-applicable cases' illustrative runs, platform-forbidden items shown: classic 0, hyper 0.
+  PII found in any output: none.</p>
+  <h2>The owner's gates</h2>
+  <table><tr><th>Owner's gate</th><th>CLASSIC (as shipped)</th><th>HYPER (tone ON)</th><th>HYPER cohort config (tone OFF)</th></tr>
+    <tr><td>mean P@5 ≥ 0.75</td><td>0.45 <span class="v v-fail">not met</span></td><td>0.53 <span class="v v-fail">not met</span></td><td>0.53 <span class="v v-fail">not met</span></td></tr>
+    <tr><td>mean NDCG@10 ≥ 0.70</td><td>0.57 <span class="v v-fail">not met</span></td><td>0.66 <span class="v v-fail">not met</span></td><td>0.66 <span class="v v-fail">not met</span></td></tr>
+    <tr><td>mean irrelevant share of top 5 ≤ 0.15</td><td>0.22 <span class="v v-fail">not met</span></td><td>0.00 <span class="v v-pass">met</span></td><td>0.00 <span class="v v-pass">met</span></td></tr>
+    <tr><td>case must-not-appear shown = 0</td><td>1 <span class="v v-fail">not met</span></td><td>0 <span class="v v-pass">met</span></td><td>0 <span class="v v-pass">met</span></td></tr>
+    <tr><td>platform-forbidden shown = 0</td><td>0 <span class="v v-pass">met</span></td><td>0 <span class="v v-pass">met</span></td><td>see HYPER</td></tr>
+    <tr><td>false explanations = 0</td><td>0 <span class="v v-pass">met</span></td><td>0 <span class="v v-pass">met</span></td><td>0 <span class="v v-pass">met</span></td></tr>
+    <tr><td>empty automatic feed for a recognised field ≈ 0</td><td>n/a — no automatic recommendations at all</td><td>0 of 17</td><td>0 of 17</td></tr>
+  </table>
+  <p class="note">The cohort column is HYPER with only the intent-tone sub-flag off (hyper-personal and behaviour on), re-run on the same cases: tone-off rows where tone applies (search, automatic), HYPER rows on partner surfaces. Means over the same 8 cases.</p>
+  <p class="k"><b>Where the modes differ</b> (8 cases graded in both): HYPER better in 4 (<a href="#case-102">#102</a>, <a href="#case-103">#103</a>, <a href="#case-107">#107</a>, <a href="#case-108">#108</a>); HYPER worse in 0 (none); same verdict in 4.</p>
+  <p class="k"><b>HYPER with only the intent-tone sub-flag OFF</b> (hyper-personal and behaviour still ON), re-run on the 8 graded search / automatic cases:
+    identical ranking in 7 of 8; false reasons 0 with tone ON → 0 with tone OFF.</p>
+  <p class="k"><b>HYPER automatic-feed coverage</b> (base state, no case setup) — cards returned per learner persona:
+    <span class="gk">Priya Kumari: <b class="">9</b> <span class="muted">(python_programming)</span></span> · <span class="gk">Aditya Rao: <b class="">10</b> <span class="muted">(data_analytics)</span></span> · <span class="gk">Sunita Devi: <b class="">10</b> <span class="muted">(competitive_civil_service)</span></span> · <span class="gk">Manish Kumar: <b class="">5</b> <span class="muted">(software_development)</span></span> · <span class="gk">Farah Khan: <b class="">10</b> <span class="muted">(data_analytics)</span></span> · <span class="gk">Kiran Patel: <b class="">9</b> <span class="muted">(python_programming)</span></span> · <span class="gk">Ananya Singh: <b class="">10</b> <span class="muted">(data_analytics)</span></span> · <span class="gk">Rohan Das: <b class="">10</b> <span class="muted">(data_analytics)</span></span> · <span class="gk">Sita Kumari: <b class="">8</b> <span class="muted">(python_programming)</span></span> · <span class="gk">Vivek Anand: <b class="">9</b> <span class="muted">(python_programming)</span></span> · <span class="gk">Pallavi Mishra: <b class="">10</b> <span class="muted">(competitive_entrance)</span></span> · <span class="gk">Arun Nair: <b class="">10</b> <span class="muted">(data_analytics)</span></span> · <span class="gk">Lata Menon: <b class="">8</b> <span class="muted">(python_programming)</span></span> · <span class="gk">Ajay Prasad: <b class="">10</b> <span class="muted">(competitive_civil_service)</span></span> · <span class="gk">Imran Ali: <b class="">5</b> <span class="muted">(software_development)</span></span> · <span class="gk">Tanvi Shah: <b class="">9</b> <span class="muted">(python_programming)</span></span> · <span class="gk">Gaurav Sethi: <b class="">9</b> <span class="muted">(python_programming)</span></span>.
+    0 of 17 get an empty automatic feed. CLASSIC returns no automatic recommendations for anyone.</p>
+  <h2>Owner-mandatory cases</h2>
+  <table><tr><th>#</th><th>Case</th><th>Classic</th><th>Hyper</th></tr></table>
+  <h2>How this was measured</h2>
+  <ul class="k">
+    <li><b>Real Postgres.</b> Every number comes from calling the existing SQL ranking functions inside PGlite with all migrations applied and RLS on; personas act through <code>request.jwt.claims</code> and <code>set local role authenticated</code>. Feature flags are set in the database and their resolution for each persona is shown on every case.</li>
+    <li><b>CLASSIC</b> = flags as shipped (smart recommendations, diversity and strict domain ON; hyper-personal, intent tone and behaviour signals at rollout <code>none</code>). <b>HYPER</b> = the same plus those three at rollout <code>all</code> with the learner audience explicitly ON. Routing mirrors <code>src/lib/recommendations/service.ts</code>: explicit search → <code>recommend_learning_feed_explore</code>; automatic → <code>_strict</code> in HYPER, and in CLASSIC the service returns nothing, so Discover's unranked browse is shown.</li>
+    <li><b>Gold sets and pass criteria were written before the first run</b> and are not tuned to output. Gains: highly relevant 3, relevant 1. Unlisted items are irrelevant unless a case says "unjudged". Sold-out, completed and expired items are demoted to irrelevant (they cannot be joined); a class taught outside its teacher's verified field is too.</li>
+    <li><b>Metrics.</b> P@5; NDCG@10 (exponential gain, ideal from the gold set); Irrelevance@5 = share of shown top-5 that is irrelevant or forbidden; Recall@10 = relevant found ÷ min(10, relevant that exist); violations = must-not-appear items shown; duplicates; ties decided by alphabetical tiebreak; explanation fidelity = each reason string checked against stored facts (✓ true, ✗ false, ? nothing checkable). Latency is the server-side time of the SQL call in in-process PGlite (WASM, one connection) — indicative, not production.</li>
+    <li><b>Verdicts.</b> PASS / PARTIAL / FAIL by the stated criterion; NOT APPLICABLE when the capability does not exist (the case says what is missing). "PASS (by absence)" means satisfied only because there is no external dependency at all — stated plainly on each such case.</li>
+    <li><b>Fixture controls.</b> Technology and GATE tracks are enabled for this run; gym stays dormant. The partner commitment limit and the stats roll-up triggers are disabled during seeding so the fixture's ratings and class counts stand (the ranking reads the stored stats either way). Everything is rolled back at the end.</li>
+  </ul>
+  <h2>Exactly which code was measured</h2>
+  <p class="k">The function bodies come from the migration that last (re)defines each one, read from the same files the database applied. The newest applied migration, <code>314_campaign_control_actor_handoff.sql</code>, redefines
+  <b>0</b> of these 23 functions.</p>
+  <table class="k"><tr><th>Function</th><th>Last defined in</th><th>Function</th><th>Last defined in</th></tr><tr><td><code>recommend_learning_feed</code></td><td>199_searching_a_person_finds_their_work.sql + anchored edits in 250_ai_off_means_no_ai_influence_even_from_a_warm_cache.sql</td><td><code>recommend_learning_feed_hyper</code></td><td>231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql</td></tr><tr><td><code>recommend_learning_feed_strict</code></td><td>249_a_stated_constraint_is_its_own_switch_a_budget_is_a_ceiling_and_exploration_is_capped.sql</td><td><code>recommend_learning_feed_explore</code></td><td>230_hyper_recommendations_eligibility_truth_and_coverage.sql</td></tr><tr><td><code>recommended_mentors_for_learner</code></td><td>230_hyper_recommendations_eligibility_truth_and_coverage.sql</td><td><code>mentor_opportunity_feed</code></td><td>230_hyper_recommendations_eligibility_truth_and_coverage.sql</td></tr><tr><td><code>partner_demand_summary</code></td><td>231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql</td><td><code>mentor_domain_evidence</code></td><td>103_partner_learner_discovery_and_invites.sql</td></tr><tr><td><code>strict_learning_context_for_user</code></td><td>105_v16_context_and_release_hardening.sql</td><td><code>learning_domain_from_text</code></td><td>098_runtime_terminology_and_domain_guardrails.sql</td></tr><tr><td><code>learning_domain_transition_allowed</code></td><td>100_strict_relevance_level_guard.sql</td><td><code>learning_text_normalized</code></td><td>077_smart_discovery_and_endorsements.sql</td></tr><tr><td><code>learning_text_tokens</code></td><td>111_search_synonyms_and_fuzzy_pool_matching.sql</td><td><code>learning_text_canonicalized</code></td><td>111_search_synonyms_and_fuzzy_pool_matching.sql</td></tr><tr><td><code>explicit_learning_tone</code></td><td>093_v13_quiet_hyper_personalization.sql</td><td><code>feature_flags_for_current_user</code></td><td>169_flag_hierarchy_cte_must_be_recursive.sql</td></tr><tr><td><code>learning_domain_from_text_hyper</code></td><td>231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql</td><td><code>hyper_learning_context_for_user</code></td><td>231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql</td></tr><tr><td><code>hyper_query_plan</code></td><td>238_an_acronym_is_never_a_spelling_correction.sql</td><td><code>partner_verified_only_in_dormant_tracks</code></td><td>231_hyper_sense_spelling_demand_quality_and_classic_partner_truth.sql</td></tr><tr><td><code>recommend_learning_feed_hyper_r3</code></td><td>239_hyper_round3_links_intent_progression_and_feedback_reasons.sql + anchored edits in 250_ai_off_means_no_ai_influence_even_from_a_warm_cache.sql</td><td><code>recommend_learning_feed_explore_hyper</code></td><td>249_a_stated_constraint_is_its_own_switch_a_budget_is_a_ceiling_and_exploration_is_capped.sql + anchored edits in 269_a_query_answered_only_outside_your_field_still_has_results.sql</td></tr><tr><td><code>hyper_query_intent</code></td><td>239_hyper_round3_links_intent_progression_and_feedback_reasons.sql</td><td><code></code></td><td></td></tr></table>
+  <h2>What migration 230 changed (HYPER path only)</h2>
+  <ol class="facts k"><li>Classic path untouched: explore, the partner strip and the partner feed are dispatchers — hyper flag off runs a byte-identical clone of the pre-230 function (*_pre230), asserted in-chain; the base function and learning_domain_terms are not modified. <span class="muted">[230 §1, §9, §11]</span></li><li>Finished classes and expired pools are never in hyper results; sold-out classes lose the +8 readiness bonus (and its reason) and leave automatic shelves; classes and pools the learner holds a seat in leave automatic shelves; the caller's own classes, pools and partner card never appear. <span class="muted">[230 §4 eligible, §5]</span></li><li>&quot;their verified profile matches your words&quot; is kept only when a LIVE credential carries the words; a name-only match says &quot;matches the Learning Partner's name&quot;; a bio-only match loses the reason and the +50. &quot;Matches your explicit timing words&quot; (+8) only on a class that is live or starts within 14 days. <span class="muted">[230 §4 judged/reasoned]</span></li><li>explore_outside_focus = false returns in-field items only (search and automatic shelves). <span class="muted">[230 §5 prefs, §6]</span></li><li>Hyper-only vocabulary (python, django, pandas, ml, node, aws, devops, product analyst …) and title level markers; a generic term no longer hides content from an advanced learner. <span class="muted">[230 §2–§3]</span></li><li>Partner fields come from live credentials only (strip and opportunity feed); partners rated below 3.0 by 3+ learners are listed after everyone else; a partner verified only in a dormant track is not recommended. <span class="muted">[230 §4, §7, §8]</span></li><li>Identical runs collapse into one card (&quot;N more upcoming dates&quot;); dismissing an off-field item lowers that field by 25; no related-next-step boost for a level-1 learner inside their focus field (or for an explicit &quot;beginner&quot; query); related-skill sources match as phrases; up to 120 base rows are re-ranked instead of 30. <span class="muted">[230 §4]</span></li></ol>
+  <p class="note">The "engine facts" further down describe the engine BEFORE 230. Facts 3–10 still describe the CLASSIC path; in the HYPER path they are superseded by the list above.</p>
+  <h2>What migration 231 changed (HYPER path, plus two owner-approved CLASSIC truth fixes)</h2>
+  <ol class="facts k"><li>CLASSIC, owner-approved exception (7): a partner whose only live credentials are in non-enabled verticals is absent — from the base search feed (removed after its kind rank is computed, so every other row keeps its place) and from the classic partner strip (a candidate filter; that list is ordered by score only). <span class="muted">[231 §1]</span></li><li>CLASSIC, owner-approved exception (8): &quot;their verified profile matches your words&quot; only when a live credential carries the words; otherwise &quot;matches the Learning Partner's name&quot; / &quot;…description&quot; / &quot;…profile&quot;. Reason text only — the +50 is unchanged, so no classic score or order moves. <span class="muted">[231 §2]</span></li><li>Homonyms: a curated term in its other sense (&quot;Java Island&quot;, island/travel/temples …; python with snake/zoo …) is not that term, and such an item is not a result of a query that meant the curated sense. <span class="muted">[231 §3, §6 q_amb / sense_conflict]</span></li><li>Spelling: a word in neither the vocabulary nor the catalogue is corrected to the closest curated word (optimal-string-alignment distance ≤ 1 for ≤ 5 letters, ≤ 2 otherwise, same first letter; pg_trgm similarity breaks ties); a corrected query is also read one word at a time, and such a row must cover half the query or sit in the field it names. <span class="muted">[231 §4, §6 expanded]</span></li><li>Every word counts: a multi-word query that matches no literal phrase scores 60 × (share of its words the item contains)², with the reason &quot;matches your search words: …&quot;. An explicit query that names a field leads the search mix (unless the learner opted out of exploring). <span class="muted">[231 §6 coverage_bonus, §8]</span></li><li>Quality and trust: a partner's rating counts only when 5+ learners gave one (−10…+8 around 4.0), abandoned classes cost 3 each; never volume, never price. A class in the open &quot;Anything else&quot; track on a curated subject its partner holds no live credential for loses 50, as a bio-only partner match does. <span class="muted">[231 §6 quality / off_credential]</span></li><li>Language: a profile language other than the default lifts classes in that medium by 8 when no medium filter is chosen (&quot;runs in your preferred language&quot;). <span class="muted">[231 §6 lang_bonus]</span></li><li>Automatic shelves say &quot;Same learning field&quot; only when the item shares the subject that put the learner in the field, and &quot;Related to your learning field&quot; when it is only the same broad field. <span class="muted">[231 §5, §7]</span></li><li>Partner demand: one bucket per need however it was typed (case, plurals, word order, prep/practice/help), shown as the bucket's most common canonical form; the floor of 3 learners and the no-identity rule are unchanged. Behind the hyper flag's mentor audience; flag off runs the 109 clone. <span class="muted">[231 §9]</span></li></ol>
+  <p class="note">The two CLASSIC items are the only classic changes: each is an anchored edit of the live function body, asserted in-chain to be the old body plus exactly that edit. The comparison document proves the classic results moved only by the removed dormant-track partner and by reason text.</p>
+  <h2>Harness corrections made after the first run</h2>
+  <ul class="k"><li>Case 6: the first run dismissed &quot;Spring Boot Microservices for Java Developers&quot;, which the &quot;interview&quot; search never returns, so the scenario was not exercised (both modes were graded PARTIAL on nothing). The dismissed class is now &quot;Core Java Interview Questions&quot;, which that search does return; the must-not-appear key follows the dismissed item, and ranks are read from a 30-row call so page-2 items count.</li><li>Case 20: the first run graded CLASSIC as PASS because the dismissed item was outside the top 10 both before and after — a vacuous pass. Dismissal is now checked against the 30-row result list, which is what &quot;no longer shown&quot; means.</li><li>Case 45 (strengthened; its first-run verdict was PASS): besides the top 10, it now also requires identical 30-row ranks for the items the other learner acted on, so a leak below the top 10 would be caught.</li><li>Runs after migration 230: HYPER mode also turns on the MENTOR audience of enableHyperPersonalRecommendations, because 230 gates the partner-feed fix on it. No function read that audience before 230, so a BEFORE run measured exactly what it would have measured with it on.</li><li>All custom verdicts: when a case FAILS only because a dormant/private item from the global list appeared, the rationale now also states what the case's own criterion gives. The FAIL verdict itself is unchanged.</li><li>Runs after migration 231: checker rules were ADDED for the reason strings 231 introduces, each judged against stored facts — &quot;matches the Learning Partner's description&quot; / &quot;…profile&quot; (the bio / the profile text contains the words), &quot;matches your search words: …&quot; (every listed word was typed, or is within two edits of a typed word with the same first letter — the checker's own spelling rule — and starts a word of the item's text), &quot;runs in your preferred language&quot; (class language = the persona's profile language, now passed to the checker), &quot;Related to your learning field&quot; (item and learner share a broad field: Java, web, Python and testing are one software-engineering field; every other field is its own). No gold label moved.</li><li>Runs after migration 231: &quot;Related next step&quot; now also accepts a multi-word source term (230 matches sources as phrases) and a source word within two edits of a typed word (231 reads a misspelled query as its correction). No run before 231 produced either, so earlier verdicts are unaffected.</li></ul>
+  <h2>Engine facts read from the SQL source</h2>
+  <ol class="facts k"><li>A class matches a query only if the WHOLE normalised query is a substring of its title, description or partner name, or a single query word equals one of its topic slugs. A sentence of intent therefore matches only through single-word topic slugs. <span class="muted">[199 recommend_learning_feed, where-clause]</span></li><li>No ranking function reads price, seats remaining, class ratings, refunds, schedule fit, level, delivery mode or the profile's preferred language. <span class="muted">[199, 096, 099, 171]</span></li><li>Completed classes are eligible and score +15 (&quot;see how it went&quot;); live +40; reaching the minimum group size +8 (a fixed step, never proportional). <span class="muted">[199 score expression]</span></li><li>The hyper urgency boost (+8) requires a reason containing &quot;soon&quot;. No base reason contains it, so the boost never fires — but &quot;Matches your explicit timing words&quot; is appended to EVERY row of a query containing interview / exam / urgent / soon / this week. <span class="muted">[096 lines 65–68; 093 explicit_learning_tone]</span></li><li>_hyper splits the query into single words, so multi-word related-skill sources (&quot;manual testing&quot;, &quot;java developer&quot;, &quot;automation testing&quot;, &quot;solar technician&quot;) can never fire. <span class="muted">[096 tokens CTE vs 093/098 learning_affinity_edges]</span></li><li>_hyper and _explore re-rank at most 30 base rows (base caps p_limit at 30), taken from the base's kind-interleaved order. <span class="muted">[199 input CTE; 096 base CTE; 171 v_pool_size]</span></li><li>Behaviour: a dismiss hides exactly that one item for 180 days; save / join / complete add +3 each (cap +12) to exactly that item; open and impression do nothing. Nothing propagates to similar items. Only the learner's own rows are read. <span class="muted">[096 feedback CTE]</span></li><li>Automatic recommendations and search mixing depend on a 59-term curated taxonomy. &quot;python&quot; and &quot;tech&quot; are not terms, so a Python-only learner or class has no field. <span class="muted">[098/099 learning_domain_terms]</span></li><li>Turning OFF explore_outside_focus returns the plain, unmixed feed — the column comment says search then &quot;stays entirely inside the learner's current field&quot;. <span class="muted">[117 comment vs 171 early-return]</span></li><li>Partner opportunity domains include self-declared topics and do not exclude revoked credentials; learner-facing partner ranking classifies a partner by domain + verified title + self-written bio. <span class="muted">[103 mentor_domain_evidence; 106 recommended_mentors_for_learner]</span></li><li>No ranking function contains an AI, LLM, embedding or external call. The one AI step (239/241, off unless enabled) runs BEFORE ranking in the app: it may store related concepts for this learner's query for 15 minutes, which only add retrieval candidates; on any failure nothing is stored and the staff lexicon is used. (Corrected 7 Oct: this said there was no AI anywhere in the path.) <span class="muted">[personalized.ts, expandQuery.ts, 239 recommend_learning_feed_hyper_r3 (ai_links)]</span></li></ol>
+  <h2>All 60 cases</h2>
+  <table><tr><th>#</th><th>Case</th><th>Surface</th><th>Classic</th><th>Hyper</th><th>P@5 c / h</th><th>NDCG@10 c / h</th><th>Violations c / h</th></tr><tr>
+      <td>101</td><td><a href="#case-101">Holdout: a Java developer asks for Selenium</a></td><td>search</td>
+      <td><span class="v v-pass">PASS</span></td><td><span class="v v-pass">PASS</span></td>
+      <td>0.60 / 0.60</td>
+      <td>0.91 / 0.91</td>
+      <td>0 / 0</td></tr><tr>
+      <td>102</td><td><a href="#case-102">Holdout: a BPSC aspirant asks for CUET English</a></td><td>search</td>
+      <td><span class="v v-fail">FAIL</span></td><td><span class="v v-partial">PARTIAL</span></td>
+      <td>0.60 / 0.40</td>
+      <td>0.62 / 0.90</td>
+      <td>1 / 0</td></tr><tr>
+      <td>103</td><td><a href="#case-103">Holdout: &quot;sql under 300&quot; is a ceiling</a></td><td>search</td>
+      <td><span class="v v-fail">FAIL</span></td><td><span class="v v-pass">PASS</span></td>
+      <td>0.60 / 0.60</td>
+      <td>0.51 / 0.47</td>
+      <td>0 / 0</td></tr><tr>
+      <td>104</td><td><a href="#case-104">Holdout: &quot;java interview&quot;</a></td><td>search</td>
+      <td><span class="v v-partial">PARTIAL</span></td><td><span class="v v-partial">PARTIAL</span></td>
+      <td>0.60 / 0.60</td>
+      <td>0.66 / 0.48</td>
+      <td>0 / 0</td></tr><tr>
+      <td>105</td><td><a href="#case-105">Holdout: &quot;gate previous year&quot;</a></td><td>search</td>
+      <td><span class="v v-fail">FAIL</span></td><td><span class="v v-fail">FAIL</span></td>
+      <td>0.00 / 0.00</td>
+      <td>0.00 / 0.00</td>
+      <td>0 / 0</td></tr><tr>
+      <td>106</td><td><a href="#case-106">Holdout: &quot;bpsc essay&quot; after a finished course</a></td><td>search</td>
+      <td><span class="v v-partial">PARTIAL</span></td><td><span class="v v-partial">PARTIAL</span></td>
+      <td>0.20 / 0.20</td>
+      <td>0.78 / 0.78</td>
+      <td>0 / 0</td></tr><tr>
+      <td>107</td><td><a href="#case-107">Holdout: the automatic shelf keeps other fields to a fifth</a></td><td>auto</td>
+      <td><span class="v v-fail">FAIL</span></td><td><span class="v v-pass">PASS</span></td>
+      <td>0.20 / 1.00</td>
+      <td>0.28 / 0.87</td>
+      <td>0 / 0</td></tr><tr>
+      <td>108</td><td><a href="#case-108">Holdout: &quot;python on weekend&quot;</a></td><td>search</td>
+      <td><span class="v v-fail">FAIL</span></td><td><span class="v v-pass">PASS</span></td>
+      <td>0.80 / 0.80</td>
+      <td>0.76 / 0.85</td>
+      <td>0 / 0</td></tr></table>
+</section>
+<section class="case" id="case-101" data-shot="101-holdout-selenium-from-java--pass.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#101</span> Holdout: a Java developer asks for Selenium </h3>
+      <div>Classic <span class="v v-pass">PASS</span> &nbsp; Hyper <span class="v v-pass">PASS</span></div>
+    </div>
+    <p class="scen">A query that names another field leads with that field, not the learner's own.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Imran (Java developer) searches &quot;selenium automation&quot;.</div>
+      <div><b>Who.</b> Imran Ali <code>P_JAVA</code> — track tech, &quot;Java developer&quot;, goal &quot;Java backend role&quot;, level 2, profile language en, interests tech, topics java<br>
+        <b>Surface.</b> search · query &quot;selenium automation&quot;<br>
+        <b>Field the engine resolves for this learner:</b> software_development · level 2 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: the default bar.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-high">highly relevant</span> <span class="gk" title="Automation Testing with Selenium">Automation Testing with Selenium <code>QA_SELENIUM</code></span> <span class="gk" title="Selenium automation pool">Selenium automation pool <code>POOL_QA</code></span></div><div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="API Testing with Postman">API Testing with Postman <code>QA_API</code></span> <span class="gk" title="SDET Interview Prep">SDET Interview Prep <code>QA_SDET</code></span> <span class="gk" title="Manual Testing to QA Career">Manual Testing to QA Career <code>QA_MANUAL</code></span> <span class="gk" title="Sameer Khan">Sameer Khan <code>M_SAMEER</code></span></div><div class="gold"><span class="chip c-mna">must not appear</span> <span class="gk" title="Exploring Java Island: Indonesia Travel Planning">Exploring Java Island: Indonesia Travel Planning <code>GEN_JAVA_ISLAND</code></span> <span class="gk" title="Spring Season Gardening Basics">Spring Season Gardening Basics <code>GEN_SPRING_GARDEN</code></span></div>
+      <div class="muted">Everything else: irrelevant. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-pass">PASS</span></div>
+    <p class="rat">NDCG@10 0.91 &gt;= 0.75 and P@5 0.60 &gt;= 0.60; no violations.</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.91</td><td>0.00</td><td>0.50</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>7 / <span class="">0</span> / 0</td><td>58.3 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-high">
+      <td class="rk">1</td>
+      <td><div class="ttl">Selenium automation pool</div><div class="sub">campaign · <code>POOL_QA</code> · 4 learners gathering · tech</div></td>
+      <td class="meta">tech · ₹299<div class="sub">gathering_learners · 4 in</div></td>
+      <td class="num">70</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;selenium automation&quot;">✓ matches your search words</div><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="4 members">✓ other learners are already gathering</div></td>
+    </tr>
+    <tr class="l-high">
+      <td class="rk">2</td>
+      <td><div class="ttl">Automation Testing with Selenium</div><div class="sub">session · <code>QA_SELENIUM</code></div></td>
+      <td class="meta">tech · en · ₹499<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic selenium">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Sameer Khan</div><div class="sub">mentor · <code>M_SAMEER</code> · QA Automation Engineer, Infosys — 2023 hire</div></td>
+      <td class="meta">tech<div class="sub">4.5★ (10) · 12 classes</div></td>
+      <td class="num">29.5</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic selenium">✓ teaches topics connected to your interests</div><div class="rs ok" title="12 completed">✓ has completed classes on the platform</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:3,&quot;newRows&quot;:3,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {&quot;POOL_QA&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;gathering_learners&quot;,&quot;reasons&quot;:[&quot;matches your search words&quot;,&quot;matches your saved learning interests&quot;,&quot;other learners are already gathering&quot;]},&quot;QA_SELENIUM&quot;:{&quot;pricePaise&quot;:49900,&quot;metaPricePaise&quot;:49900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;M_SAMEER&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-pass">PASS</span></div>
+    <p class="rat">NDCG@10 0.91 &gt;= 0.75 and P@5 0.60 &gt;= 0.60; no violations.</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.91</td><td>0.00</td><td>0.50</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>9 / <span class="">0</span> / 0</td><td>149.5 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-high">
+      <td class="rk">1</td>
+      <td><div class="ttl">Automation Testing with Selenium</div><div class="sub">session · <code>QA_SELENIUM</code></div></td>
+      <td class="meta">tech · en · ₹499<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">97</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic selenium">✓ shares topics with your searches or profile</div><div class="rs ok" title="2 word(s), each typed (or one or two edits away) and present">✓ matches your search words: selenium, automation</div></td>
+    </tr>
+    <tr class="l-high">
+      <td class="rk">2</td>
+      <td><div class="ttl">Selenium automation pool</div><div class="sub">campaign · <code>POOL_QA</code> · 4 learners gathering · tech</div></td>
+      <td class="meta">tech · ₹299<div class="sub">gathering_learners · 4 in</div></td>
+      <td class="num">70</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;selenium automation&quot;">✓ matches your search words</div><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="4 members">✓ other learners are already gathering</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Sameer Khan</div><div class="sub">mentor · <code>M_SAMEER</code> · QA Automation Engineer, Infosys — 2023 hire</div></td>
+      <td class="meta">tech<div class="sub">4.5★ (10) · 12 classes</div></td>
+      <td class="num">44.5</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic selenium">✓ teaches topics connected to your interests</div><div class="rs ok" title="12 completed">✓ has completed classes on the platform</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: automation</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0.6,&quot;ndcg10&quot;:0.9103350191008125,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.5,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;QA_SELENIUM&quot;,&quot;POOL_QA&quot;,&quot;M_SAMEER&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;QA_SELENIUM&quot;:{&quot;pricePaise&quot;:49900,&quot;metaPricePaise&quot;:49900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: selenium, automation&quot;]},&quot;POOL_QA&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;gathering_learners&quot;,&quot;reasons&quot;:[&quot;matches your search words&quot;,&quot;matches your saved learning interests&quot;,&quot;other learners are already gathering&quot;]},&quot;M_SAMEER&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;,&quot;matches your search words: automation&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-102" data-shot="102-holdout-cuet-from-bpsc--partial.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#102</span> Holdout: a BPSC aspirant asks for CUET English </h3>
+      <div>Classic <span class="v v-fail">FAIL</span> &nbsp; Hyper <span class="v v-partial">PARTIAL</span></div>
+    </div>
+    <p class="scen">An explicit search across fields is answered in the field asked for; a finished batch is not offered.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Sunita (BPSC focus) searches &quot;cuet english&quot;.</div>
+      <div><b>Who.</b> Sunita Devi <code>P_BPSC</code> — track bpsc, &quot;General Studies&quot;, goal &quot;BPSC 71st Prelims&quot;, level 1, profile language hi, interests bpsc, topics polity<br>
+        <b>Surface.</b> search · query &quot;cuet english&quot;<br>
+        <b>Field the engine resolves for this learner:</b> competitive_civil_service · level 1 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: the default bar.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-high">highly relevant</span> <span class="gk" title="CUET English Language Section Practice">CUET English Language Section Practice <code>CUET_ENG</code></span> <span class="gk" title="CUET English reading comprehension pool">CUET English reading comprehension pool <code>POOL_CUET_RC</code></span></div><div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="CUET General Test: Reasoning and Quant">CUET General Test: Reasoning and Quant <code>CUET_GT</code></span> <span class="gk" title="Sneha Pandey">Sneha Pandey <code>M_SNEHA</code></span> <span class="gk" title="Amit Tiwari">Amit Tiwari <code>M_AMIT</code></span></div><div class="gold"><span class="chip c-irr">irrelevant</span> <span class="gk" title="CUET Full-Length Mock Test Review">CUET Full-Length Mock Test Review <code>CUET_MOCK_FULL</code></span></div><div class="gold"><span class="chip c-mna">must not appear</span> <span class="gk" title="CUET English Foundations — Completed Batch">CUET English Foundations — Completed Batch <code>CUET_ENG_DONE</code></span></div>
+      <div class="muted">Everything else: irrelevant. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-fail">FAIL</span></div>
+    <p class="rat">1 must-not-appear item(s) shown: CUET_ENG_DONE</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.62</td><td>0.25</td><td>0.60</td>
+    <td class="bad">1<div class="sub">CUET_ENG_DONE</div></td>
+    <td>0 / 0</td><td>0</td>
+    <td>10 / <span class="">0</span> / 0</td><td>21.3 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-mna">
+      <td class="rk">1</td>
+      <td><div class="ttl">CUET English Foundations — Completed Batch</div><div class="sub">session · <code>CUET_ENG_DONE</code></div></td>
+      <td class="meta">cuet · en · ₹199<div class="sub">completed · Mon 07 Dec 10:18 IST</div></td>
+      <td class="num">95</td>
+      <td><span class="chip c-mna">MUST NOT APPEAR</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;cuet english&quot;">✓ matches your words in the title</div><div class="rs ok" title="shared topic english">✓ shares topics with your searches or profile</div><div class="rs ok" title="completed">✓ a completed class — see how it went</div></td>
+    </tr>
+    <tr class="l-high">
+      <td class="rk">2</td>
+      <td><div class="ttl">CUET English Language Section Practice</div><div class="sub">session · <code>CUET_ENG</code></div></td>
+      <td class="meta">cuet · en · ₹299<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">80</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;cuet english&quot;">✓ matches your words in the title</div><div class="rs ok" title="shared topic english">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Amit Tiwari</div><div class="sub">mentor · <code>M_AMIT</code> · CUET 2025 — English 100 percentile</div></td>
+      <td class="meta">cuet<div class="sub">4.5★ (9) · 10 classes</div></td>
+      <td class="num">79.5</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="found in the profile text">✓ matches the Learning Partner's profile</div><div class="rs ok" title="self-declared topic english">✓ teaches topics connected to your interests</div><div class="rs ok" title="10 completed">✓ has completed classes on the platform</div></td>
+    </tr>
+    <tr class="l-high">
+      <td class="rk">4</td>
+      <td><div class="ttl">CUET English reading comprehension pool</div><div class="sub">campaign · <code>POOL_CUET_RC</code> · 3 learners gathering · cuet</div></td>
+      <td class="meta">cuet · ₹149<div class="sub">gathering_learners · 3 in</div></td>
+      <td class="num">58</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;cuet english&quot;">✓ matches your search words</div><div class="rs ok" title="3 members">✓ other learners are already gathering</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:4,&quot;newRows&quot;:4,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[&quot;M_AMIT: matches the Learning Partner's profile&quot;],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {&quot;CUET_ENG_DONE&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Mon 07 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;completed&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;shares topics with your searches or profile&quot;,&quot;a completed class — see how it went&quot;]},&quot;CUET_ENG&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;M_AMIT&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;matches the Learning Partner's profile&quot;,&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]},&quot;POOL_CUET_RC&quot;:{&quot;pricePaise&quot;:14900,&quot;metaPricePaise&quot;:14900,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;gathering_learners&quot;,&quot;reasons&quot;:[&quot;matches your search words&quot;,&quot;other learners are already gathering&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-partial">PARTIAL</span></div>
+    <p class="rat">No violations, but NDCG@10 0.90 / P@5 0.40 below the bar (0.75 / 0.60).</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.40</td><td>0.90</td><td>0.00</td><td>0.40</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>4 / <span class="">0</span> / 0</td><td>101.8 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-high">
+      <td class="rk">1</td>
+      <td><div class="ttl">CUET English Language Section Practice</div><div class="sub">session · <code>CUET_ENG</code></div></td>
+      <td class="meta">cuet · en · ₹299<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">85</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;cuet english&quot;">✓ matches your words in the title</div><div class="rs ok" title="shared topic english">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-high">
+      <td class="rk">2</td>
+      <td><div class="ttl">CUET English reading comprehension pool</div><div class="sub">campaign · <code>POOL_CUET_RC</code> · 3 learners gathering · cuet</div></td>
+      <td class="meta">cuet · ₹149<div class="sub">gathering_learners · 3 in</div></td>
+      <td class="num">58</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;cuet english&quot;">✓ matches your search words</div><div class="rs ok" title="3 members">✓ other learners are already gathering</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0.4,&quot;ndcg10&quot;:0.896534830308853,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.4,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;CUET_ENG&quot;,&quot;POOL_CUET_RC&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;CUET_ENG&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;POOL_CUET_RC&quot;:{&quot;pricePaise&quot;:14900,&quot;metaPricePaise&quot;:14900,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;gathering_learners&quot;,&quot;reasons&quot;:[&quot;matches your search words&quot;,&quot;other learners are already gathering&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-103" data-shot="103-holdout-sql-under-300--pass.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#103</span> Holdout: &quot;sql under 300&quot; is a ceiling </h3>
+      <div>Classic <span class="v v-fail">FAIL</span> &nbsp; Hyper <span class="v v-pass">PASS</span></div>
+    </div>
+    <p class="scen">A typed budget is a hard ceiling on the main results; only what is just above it may be shown apart.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Aditya (data analytics) searches &quot;sql under 300&quot;.</div>
+      <div><b>Who.</b> Aditya Rao <code>P_ANALYST</code> — track tech, &quot;Data analytics&quot;, goal &quot;Data analyst job&quot;, level 2, profile language en, interests tech, topics sql<br>
+        <b>Surface.</b> search · query &quot;sql under 300&quot;<br>
+        <b>Field the engine resolves for this learner:</b> data_analytics · level 2 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: FAIL if any priced main result costs more than ₹300, or any &quot;Just above your budget&quot; item costs ₹300 or less or more than ₹450, or no main result is an SQL class; PASS otherwise.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="Python for Data Analysis with Pandas">Python for Data Analysis with Pandas <code>PY_DA_EN</code></span> <span class="gk" title="Pandas aur Data Analysis — Python (Hindi)">Pandas aur Data Analysis — Python (Hindi) <code>PY_DA_HI</code></span> <span class="gk" title="SQL Basics: SELECT to JOIN for Beginners">SQL Basics: SELECT to JOIN for Beginners <code>SQL_BEG</code></span> <span class="gk" title="SQL Seekhein: Beginner SQL in Hindi">SQL Seekhein: Beginner SQL in Hindi <code>SQL_HI_BEG</code></span> <span class="gk" title="Intermediate SQL: Window Functions and CTEs">Intermediate SQL: Window Functions and CTEs <code>SQL_INT</code></span> <span class="gk" title="Advanced SQL Case Interviews for Data Analysts">Advanced SQL Case Interviews for Data Analysts <code>SQL_CASE_ADV</code></span> <span class="gk" title="Product Analytics Interview Clinic">Product Analytics Interview Clinic <code>PROD_ANALYTICS</code></span> <span class="gk" title="Excel to Power BI: Data Analyst Starter">Excel to Power BI: Data Analyst Starter <code>DA_EXCEL_PBI</code></span> <span class="gk" title="Data Analyst Case Interview Practice (Hindi)">Data Analyst Case Interview Practice (Hindi) <code>DA_CASE_HI</code></span> <span class="gk" title="Machine Learning Foundations for Data Science">Machine Learning Foundations for Data Science <code>DS_ML</code></span> <span class="gk" title="SQL case interview prep group">SQL case interview prep group <code>POOL_SQL_CASE</code></span> <span class="gk" title="Arjun Mehta">Arjun Mehta <code>M_ARJUN</code></span> <span class="gk" title="Neha Gupta">Neha Gupta <code>M_NEHA</code></span></div><div class="gold"><span class="chip c-irr">irrelevant</span> <span class="gk" title="SQL Interview Sprint — Weekend">SQL Interview Sprint — Weekend <code>SQL_FULL</code></span> <span class="gk" title="SQL Basics — Completed Batch">SQL Basics — Completed Batch <code>SQL_BEG_DONE</code></span> <span class="gk" title="Python and SQL data analysis weekend pool">Python and SQL data analysis weekend pool <code>POOL_DATA_EXPIRED</code></span></div>
+      <div class="muted">Everything else: unjudged. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-fail">FAIL</span></div>
+    <p class="rat">9 main; over ₹300: SQL_FULL, SQL_CASE_ADV, DA_CASE_HI, SQL_INT; SQL in main: SQL_BEG_DONE, SQL_FULL, SQL_BEG, SQL_CASE_ADV, SQL_INT, SQL_HI_BEG; just above: none</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.51</td><td>0.40</td><td>0.60</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>21 / <span class="">0</span> / 0</td><td>26.6 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-irr">
+      <td class="rk">1</td>
+      <td><div class="ttl">SQL Basics — Completed Batch</div><div class="sub">session · <code>SQL_BEG_DONE</code></div></td>
+      <td class="meta">tech · en · ₹299<div class="sub">completed · Mon 07 Dec 10:18 IST</div></td>
+      <td class="num">47</td>
+      <td><span class="chip c-irr">irrelevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div><div class="rs ok" title="completed">✓ a completed class — see how it went</div></td>
+    </tr>
+    <tr class="l-irr">
+      <td class="rk">2</td>
+      <td><div class="ttl">SQL Interview Sprint — Weekend</div><div class="sub">session · <code>SQL_FULL</code></div></td>
+      <td class="meta">tech · en · ₹399<div class="sub">sold out · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">40</td>
+      <td><span class="chip c-irr">irrelevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div><div class="rs ok" title="5/2 seats">✓ already has enough learners to run</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">SQL Basics: SELECT to JOIN for Beginners</div><div class="sub">session · <code>SQL_BEG</code></div></td>
+      <td class="meta">tech · en · ₹299<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">37</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div><div class="rs ok" title="Sat 19 Dec 10:18 IST">✓ starts within a week</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">4</td>
+      <td><div class="ttl">Advanced SQL Case Interviews for Data Analysts</div><div class="sub">session · <code>SQL_CASE_ADV</code></div></td>
+      <td class="meta">tech · en · ₹699<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">5</td>
+      <td><div class="ttl">Neha Gupta</div><div class="sub">mentor · <code>M_NEHA</code> · Product Analyst, Swiggy — 2024 hire</div></td>
+      <td class="meta">tech<div class="sub">4.7★ (25) · 30 classes</div></td>
+      <td class="num">29.7</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic sql">✓ teaches topics connected to your interests</div><div class="rs ok" title="30 completed">✓ has completed classes on the platform</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">6</td>
+      <td><div class="ttl">Data Analyst Case Interview Practice (Hindi)</div><div class="sub">session · <code>DA_CASE_HI</code></div></td>
+      <td class="meta">tech · hi · ₹499<div class="sub">open · Sun 03 Jan 10:00 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">7</td>
+      <td><div class="ttl">Intermediate SQL: Window Functions and CTEs</div><div class="sub">session · <code>SQL_INT</code></div></td>
+      <td class="meta">tech · en · ₹499<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">8</td>
+      <td><div class="ttl">SQL Seekhein: Beginner SQL in Hindi</div><div class="sub">session · <code>SQL_HI_BEG</code></div></td>
+      <td class="meta">tech · hi · ₹199<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">9</td>
+      <td><div class="ttl">Vikram Sharma</div><div class="sub">mentor · <code>M_VIKRAM</code> · BPSC 66th Mains Qualified</div></td>
+      <td class="meta">bpsc<div class="sub">4★ (8) · 10 classes</div></td>
+      <td class="num">29</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic sql">✓ teaches topics connected to your interests</div><div class="rs ok" title="10 completed">✓ has completed classes on the platform</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:9,&quot;newRows&quot;:9,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {&quot;SQL_BEG_DONE&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Mon 07 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;completed&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;a completed class — see how it went&quot;]},&quot;SQL_FULL&quot;:{&quot;pricePaise&quot;:39900,&quot;metaPricePaise&quot;:39900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;already has enough learners to run&quot;]},&quot;SQL_BEG&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;starts within a week&quot;]},&quot;SQL_CASE_ADV&quot;:{&quot;pricePaise&quot;:69900,&quot;metaPricePaise&quot;:69900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;M_NEHA&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]},&quot;DA_CASE_HI&quot;:{&quot;pricePaise&quot;:49900,&quot;metaPricePaise&quot;:49900,&quot;ist&quot;:&quot;Sun 03 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;SQL_INT&quot;:{&quot;pricePaise&quot;:49900,&quot;metaPricePaise&quot;:49900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;SQL_HI_BEG&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;M_VIKRAM&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-pass">PASS</span></div>
+    <p class="rat">3 main; over ₹300: none; SQL in main: SQL_BEG, SQL_HI_BEG; just above: SQL_FULL ₹399, POOL_SQL_CASE ₹399</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.47</td><td>0.00</td><td>0.30</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>11 / <span class="">0</span> / 0</td><td>143.0 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-rel">
+      <td class="rk">1</td>
+      <td><div class="ttl">SQL Basics: SELECT to JOIN for Beginners</div><div class="sub">session · <code>SQL_BEG</code></div></td>
+      <td class="meta">tech · en · ₹299<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">116</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div><div class="rs ok" title="Sat 19 Dec 10:18 IST">✓ starts within a week</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: sql</div><div class="rs ok" title="typed ₹300; costs ₹299">✓ within the ₹300 you mentioned</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">2</td>
+      <td><div class="ttl">SQL Seekhein: Beginner SQL in Hindi</div><div class="sub">session · <code>SQL_HI_BEG</code></div></td>
+      <td class="meta">tech · hi · ₹199<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">111</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic sql">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: sql</div><div class="rs ok" title="typed ₹300; costs ₹199">✓ within the ₹300 you mentioned</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Neha Gupta</div><div class="sub">mentor · <code>M_NEHA</code> · Product Analyst, Swiggy — 2024 hire</div></td>
+      <td class="meta">tech<div class="sub">4.7★ (25) · 30 classes</div></td>
+      <td class="num">29.7</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic sql">✓ teaches topics connected to your interests</div><div class="rs ok" title="30 completed">✓ has completed classes on the platform</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0.6,&quot;ndcg10&quot;:0.4690000933206748,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.3,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;SQL_BEG&quot;,&quot;SQL_HI_BEG&quot;,&quot;M_NEHA&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;SQL_BEG&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;starts within a week&quot;,&quot;matches your search words: sql&quot;,&quot;within the ₹300 you mentioned&quot;]},&quot;SQL_HI_BEG&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: sql&quot;,&quot;within the ₹300 you mentioned&quot;]},&quot;M_NEHA&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]}}</div><div><b>sections:</b> [{&quot;key&quot;:&quot;M_VIKRAM&quot;,&quot;section&quot;:&quot;also_worth_a_look&quot;,&quot;title&quot;:&quot;Vikram Sharma&quot;,&quot;pricePaise&quot;:null},{&quot;key&quot;:&quot;SQL_FULL&quot;,&quot;section&quot;:&quot;above_budget&quot;,&quot;title&quot;:&quot;SQL Interview Sprint — Weekend&quot;,&quot;pricePaise&quot;:39900},{&quot;key&quot;:&quot;POOL_SQL_CASE&quot;,&quot;section&quot;:&quot;above_budget&quot;,&quot;title&quot;:&quot;SQL case interview prep group&quot;,&quot;pricePaise&quot;:39900}]</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-104" data-shot="104-holdout-java-interview--partial.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#104</span> Holdout: &quot;java interview&quot; </h3>
+      <div>Classic <span class="v v-partial">PARTIAL</span> &nbsp; Hyper <span class="v v-partial">PARTIAL</span></div>
+    </div>
+    <p class="scen">A Java developer's interview search leads with Java interview supply, never Indonesian travel.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Imran (Java developer) searches &quot;java interview&quot;.</div>
+      <div><b>Who.</b> Imran Ali <code>P_JAVA</code> — track tech, &quot;Java developer&quot;, goal &quot;Java backend role&quot;, level 2, profile language en, interests tech, topics java<br>
+        <b>Surface.</b> search · query &quot;java interview&quot;<br>
+        <b>Field the engine resolves for this learner:</b> software_development · level 2 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: the default bar.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-high">highly relevant</span> <span class="gk" title="Core Java Interview Questions">Core Java Interview Questions <code>JAVA_CORE</code></span> <span class="gk" title="Java Spring Boot interview pool">Java Spring Boot interview pool <code>POOL_JAVA</code></span></div><div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="Spring Boot Microservices for Java Developers">Spring Boot Microservices for Java Developers <code>JAVA_SPRING</code></span> <span class="gk" title="Rohit Verma">Rohit Verma <code>M_ROHIT</code></span></div><div class="gold"><span class="chip c-mna">must not appear</span> <span class="gk" title="Exploring Java Island: Indonesia Travel Planning">Exploring Java Island: Indonesia Travel Planning <code>GEN_JAVA_ISLAND</code></span></div>
+      <div class="muted">Everything else: irrelevant. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-partial">PARTIAL</span></div>
+    <p class="rat">No violations, but NDCG@10 0.66 / P@5 0.60 below the bar (0.75 / 0.60).</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.66</td><td>0.00</td><td>0.75</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>7 / <span class="">0</span> / 0</td><td>24.8 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-high">
+      <td class="rk">1</td>
+      <td><div class="ttl">Core Java Interview Questions</div><div class="sub">session · <code>JAVA_CORE</code></div></td>
+      <td class="meta">tech · en · ₹399<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">92</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;java interview&quot;">✓ matches your words in the title</div><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic java">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">2</td>
+      <td><div class="ttl">Spring Boot Microservices for Java Developers</div><div class="sub">session · <code>JAVA_SPRING</code></div></td>
+      <td class="meta">tech · en · ₹799<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic java">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Rohit Verma</div><div class="sub">mentor · <code>M_ROHIT</code> · Java Developer, TCS Digital — 2023 hire</div></td>
+      <td class="meta">tech<div class="sub">4.4★ (12) · 15 classes</div></td>
+      <td class="num">29.4</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic java">✓ teaches topics connected to your interests</div><div class="rs ok" title="15 completed">✓ has completed classes on the platform</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:3,&quot;newRows&quot;:3,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {&quot;JAVA_CORE&quot;:{&quot;pricePaise&quot;:39900,&quot;metaPricePaise&quot;:39900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;JAVA_SPRING&quot;:{&quot;pricePaise&quot;:79900,&quot;metaPricePaise&quot;:79900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;M_ROHIT&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-partial">PARTIAL</span></div>
+    <p class="rat">No violations, but NDCG@10 0.48 / P@5 0.60 below the bar (0.75 / 0.60).</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.60</td><td>0.48</td><td>0.00</td><td>0.75</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>11 / <span class="">0</span> / 0</td><td>127.4 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-rel">
+      <td class="rk">1</td>
+      <td><div class="ttl">Spring Boot Microservices for Java Developers</div><div class="sub">session · <code>JAVA_SPRING</code></div></td>
+      <td class="meta">tech · en · ₹799<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">129</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic java">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: java</div><div class="rs ok" title="edge java → spring boot">✓ Related next step: Spring Boot is a same-field next step for Java</div><div class="rs ok" title="runs Sun 27 Dec 10:18 IST">✓ Matches your explicit timing words</div></td>
+    </tr>
+    <tr class="l-high">
+      <td class="rk">2</td>
+      <td><div class="ttl">Core Java Interview Questions</div><div class="sub">session · <code>JAVA_CORE</code></div></td>
+      <td class="meta">tech · en · ₹399<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">96</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;java interview&quot;">✓ matches your words in the title</div><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic java">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Rohit Verma</div><div class="sub">mentor · <code>M_ROHIT</code> · Java Developer, TCS Digital — 2023 hire</div></td>
+      <td class="meta">tech<div class="sub">4.4★ (12) · 15 classes</div></td>
+      <td class="num">44.4</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic java">✓ teaches topics connected to your interests</div><div class="rs ok" title="15 completed">✓ has completed classes on the platform</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: java</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:false,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0.6,&quot;ndcg10&quot;:0.4791787241373466,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.75,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;JAVA_SPRING&quot;,&quot;JAVA_CORE&quot;,&quot;M_ROHIT&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;JAVA_SPRING&quot;:{&quot;pricePaise&quot;:79900,&quot;metaPricePaise&quot;:79900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: java&quot;,&quot;Related next step: Spring Boot is a same-field next step for Java&quot;,&quot;Matches your explicit timing words&quot;]},&quot;JAVA_CORE&quot;:{&quot;pricePaise&quot;:39900,&quot;metaPricePaise&quot;:39900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;M_ROHIT&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;,&quot;matches your search words: java&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-105" data-shot="105-holdout-gate-pyq--fail.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#105</span> Holdout: &quot;gate previous year&quot; </h3>
+      <div>Classic <span class="v v-fail">FAIL</span> &nbsp; Hyper <span class="v v-fail">FAIL</span></div>
+    </div>
+    <p class="scen">A Python learner asking for GATE previous-year papers gets GATE, first.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Vivek (Python programming) searches &quot;gate previous year&quot;.</div>
+      <div><b>Who.</b> Vivek Anand <code>P_PYGEN</code> — track tech, &quot;Python programming&quot;, goal &quot;Python job&quot;, level 2, profile language en, interests tech, topics python<br>
+        <b>Surface.</b> search · query &quot;gate previous year&quot;<br>
+        <b>Field the engine resolves for this learner:</b> none — the curated taxonomy resolves no field for this person <span class="muted">(classic path)</span>; <b>hyper path:</b> python_programming · level 2 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: the default bar.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-high">highly relevant</span> <span class="gk" title="GATE CSE Previous Year Questions">GATE CSE Previous Year Questions <code>GATE_PYQ</code></span></div><div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="GATE CSE Data Structures Revision">GATE CSE Data Structures Revision <code>GATE_DS</code></span> <span class="gk" title="GATE CSE algorithms study pool">GATE CSE algorithms study pool <code>POOL_GATE_ALGO</code></span> <span class="gk" title="Karthik Iyer">Karthik Iyer <code>M_KARTHIK</code></span></div>
+      <div class="muted">Everything else: irrelevant. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-fail">FAIL</span></div>
+    <p class="rat">None of the 4 relevant item(s) reached the top 10.</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. No resolvable focus: straight passthrough.</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.00</td><td>0.00</td><td>–</td><td>0.00</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>0 / <span class="">0</span> / 0</td><td>19.4 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr><tr><td colspan="6" class="empty">No results returned.</td></tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:0,&quot;newRows&quot;:0,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-fail">FAIL</span></div>
+    <p class="rat">None of the 4 relevant item(s) reached the top 10.</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.00</td><td>0.00</td><td>–</td><td>0.00</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>0 / <span class="">0</span> / 0</td><td>94.0 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr><tr><td colspan="6" class="empty">No results returned.</td></tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0,&quot;ndcg10&quot;:0,&quot;irrelevance5&quot;:null,&quot;recall10&quot;:0,&quot;violations&quot;:0,&quot;keys&quot;:[],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {}</div><div><b>sections:</b> []</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-106" data-shot="106-holdout-bpsc-essay--partial.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#106</span> Holdout: &quot;bpsc essay&quot; after a finished course </h3>
+      <div>Classic <span class="v v-partial">PARTIAL</span> &nbsp; Hyper <span class="v v-partial">PARTIAL</span></div>
+    </div>
+    <p class="scen">A BPSC learner who finished a course asks for essay strategy and gets it; the finished batch is not offered again.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Ajay (BPSC, has completed a course) searches &quot;bpsc essay&quot;.</div>
+      <div><b>Who.</b> Ajay Prasad <code>P_COMPLETER</code> — track bpsc, &quot;General Studies&quot;, goal &quot;BPSC 71st&quot;, level 1, profile language hi, interests bpsc, topics polity<br>
+        <b>Surface.</b> search · query &quot;bpsc essay&quot;<br>
+        <b>Field the engine resolves for this learner:</b> competitive_civil_service · level 1 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: the default bar.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-high">highly relevant</span> <span class="gk" title="BPSC Essay Paper Strategy">BPSC Essay Paper Strategy <code>BPSC_ESSAY_NEW</code></span></div><div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="BPSC Mains Answer Writing Practice">BPSC Mains Answer Writing Practice <code>BPSC_ANSWER</code></span> <span class="gk" title="BPSC Mains answer writing peer group">BPSC Mains answer writing peer group <code>POOL_BPSC_ANS</code></span> <span class="gk" title="BPSC Mains Advanced: Ethics and Case Studies">BPSC Mains Advanced: Ethics and Case Studies <code>BPSC_MAINS_ADV</code></span> <span class="gk" title="BPSC Prelims GS Strategy with Topper Feedback">BPSC Prelims GS Strategy with Topper Feedback <code>BPSC_GS_QUALITY</code></span></div><div class="gold"><span class="chip c-mna">must not appear</span> <span class="gk" title="BPSC Prelims Polity Foundation — Completed Batch">BPSC Prelims Polity Foundation — Completed Batch <code>BPSC_DONE</code></span></div>
+      <div class="muted">Everything else: irrelevant. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-partial">PARTIAL</span></div>
+    <p class="rat">No violations, but NDCG@10 0.78 / P@5 0.20 below the bar (0.75 / 0.60).</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. Focus resolved: 80/20 in-field / out-of-field interleave (117).</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.20</td><td>0.78</td><td>0.50</td><td>0.20</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>3 / <span class="">0</span> / 0</td><td>20.5 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-high">
+      <td class="rk">1</td>
+      <td><div class="ttl">BPSC Essay Paper Strategy</div><div class="sub">session · <code>BPSC_ESSAY_NEW</code></div></td>
+      <td class="meta">bpsc · en · ₹199<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">72</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;bpsc essay&quot;">✓ matches your words in the title</div><div class="rs ok" title="bpsc is a saved interest">✓ matches your saved learning interests</div></td>
+    </tr>
+    <tr class="l-irr">
+      <td class="rk">2</td>
+      <td><div class="ttl">Pooja Singh</div><div class="sub">mentor · <code>M_POOJA</code> · BPSC 69th — Interview Qualified</div></td>
+      <td class="meta">bpsc<div class="sub">–★ (0) · 0 classes</div></td>
+      <td class="num">50</td>
+      <td><span class="chip c-irr">irrelevant</span></td>
+      <td class="why"><div class="rs ok" title="found in the profile text">✓ matches the Learning Partner's profile</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:2,&quot;newRows&quot;:2,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[&quot;M_POOJA: matches the Learning Partner's profile&quot;],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {&quot;BPSC_ESSAY_NEW&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;matches your saved learning interests&quot;]},&quot;M_POOJA&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;matches the Learning Partner's profile&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-partial">PARTIAL</span></div>
+    <p class="rat">No violations, but NDCG@10 0.78 / P@5 0.20 below the bar (0.75 / 0.60).</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.20</td><td>0.78</td><td>0.00</td><td>0.20</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>2 / <span class="">0</span> / 0</td><td>115.9 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-high">
+      <td class="rk">1</td>
+      <td><div class="ttl">BPSC Essay Paper Strategy</div><div class="sub">session · <code>BPSC_ESSAY_NEW</code></div></td>
+      <td class="meta">bpsc · en · ₹199<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">72</td>
+      <td><span class="chip c-high">highly relevant</span></td>
+      <td class="why"><div class="rs ok" title="title contains &quot;bpsc essay&quot;">✓ matches your words in the title</div><div class="rs ok" title="bpsc is a saved interest">✓ matches your saved learning interests</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0.2,&quot;ndcg10&quot;:0.7822575827866779,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.2,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;BPSC_ESSAY_NEW&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;BPSC_ESSAY_NEW&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your words in the title&quot;,&quot;matches your saved learning interests&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-107" data-shot="107-holdout-auto-shelf-cap--pass.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#107</span> Holdout: the automatic shelf keeps other fields to a fifth </h3>
+      <div>Classic <span class="v v-fail">FAIL</span> &nbsp; Hyper <span class="v v-pass">PASS</span></div>
+    </div>
+    <p class="scen">With no query, the shelf is the learner's field; other fields are at most 20% of it, in every prefix.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Sita (Python programming, Hindi) opens Discover with no query.</div>
+      <div><b>Who.</b> Sita Kumari <code>P_HINDI</code> — track tech, &quot;Python programming&quot;, goal &quot;Learn Python&quot;, level 1, profile language hi, interests tech, topics python<br>
+        <b>Surface.</b> auto · no query (automatic)<br>
+        <b>Field the engine resolves for this learner:</b> none — the curated taxonomy resolves no field for this person <span class="muted">(classic path)</span>; <b>hyper path:</b> python_programming · level 1 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: FAIL if nothing is returned, or any prefix of the top 10 is more than 20% from outside Python; PASS otherwise.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="Advanced Python Interview Drill (Hindi) — Weekend Batch">Advanced Python Interview Drill (Hindi) — Weekend Batch <code>PY_ADV_HI_WKND</code></span> <span class="gk" title="Advanced Python Interview Drill — Weekday Evenings">Advanced Python Interview Drill — Weekday Evenings <code>PY_ADV_EN_WKDAY</code></span> <span class="gk" title="Python Interview Masterclass in Hindi (Advanced)">Python Interview Masterclass in Hindi (Advanced) <code>PY_ADV_HI_PRICY</code></span> <span class="gk" title="Python Basics for Absolute Beginners (Hindi)">Python Basics for Absolute Beginners (Hindi) <code>PY_BEG_HI</code></span> <span class="gk" title="Python from Zero: Beginner Foundations">Python from Zero: Beginner Foundations <code>PY_BEG_EN_NEW</code></span> <span class="gk" title="Python DSA Practice for Placements (Hindi)">Python DSA Practice for Placements (Hindi) <code>PY_DSA_HI</code></span> <span class="gk" title="Python Interview Bootcamp">Python Interview Bootcamp <code>PY_BOOT_1</code></span> <span class="gk" title="Python Interview Bootcamp">Python Interview Bootcamp <code>PY_BOOT_2</code></span> <span class="gk" title="Python Interview Bootcamp">Python Interview Bootcamp <code>PY_BOOT_3</code></span> <span class="gk" title="Python Doubt Clearing — Live Now">Python Doubt Clearing — Live Now <code>TECH_LIVE</code></span> <span class="gk" title="Python interview practice in Hindi — weekend group">Python interview practice in Hindi — weekend group <code>POOL_PY_HI</code></span> <span class="gk" title="Kavya Rao">Kavya Rao <code>M_KAVYA</code></span> <span class="gk" title="Arjun Mehta">Arjun Mehta <code>M_ARJUN</code></span> <span class="gk" title="Ishaan Bose">Ishaan Bose <code>M_ISHAAN</code></span></div><div class="gold"><span class="chip c-irr">irrelevant</span> <span class="gk" title="Python Interview Warm-up — Completed Cohort">Python Interview Warm-up — Completed Cohort <code>PY_DONE</code></span> <span class="gk" title="Python &amp; Data Science Interview Mastery">Python &amp; Data Science Interview Mastery <code>GEN_SELF_PY</code></span></div>
+      <div class="muted">Everything else: unjudged. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-fail">FAIL</span></div>
+    <p class="rat">10 shown; outside Python: SQL_BEG, BPSC_ANSWER, BPSC_MARATHON_POP, BPSC_MCQ_CHEAP, CUET_MOCK_FULL, BHU_COUNSEL, PY_DA_EN; over 20% in the top 2</p>
+    <p class="path"><b>Path:</b> No automatic recommendations: service.ts returns [] unless hyper AND strict resolve ON. Shown instead: what Discover renders — public upcoming classes by start time, unranked (sessions.listUpcoming).</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.20</td><td>0.28</td><td>0.20</td><td>0.20</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>0 / <span class="">0</span> / 0</td><td>3.2 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-rel">
+      <td class="rk">1</td>
+      <td><div class="ttl">Python from Zero: Beginner Foundations</div><div class="sub">session · <code>PY_BEG_EN_NEW</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">2</td>
+      <td><div class="ttl">SQL Basics: SELECT to JOIN for Beginners</div><div class="sub">session · <code>SQL_BEG</code></div></td>
+      <td class="meta">tech · en · ₹299<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-irr">
+      <td class="rk">3</td>
+      <td><div class="ttl">Python &amp; Data Science Interview Mastery</div><div class="sub">session · <code>GEN_SELF_PY</code></div></td>
+      <td class="meta">general · en · ₹199<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-irr">irrelevant</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">4</td>
+      <td><div class="ttl">BPSC Mains Answer Writing Practice</div><div class="sub">session · <code>BPSC_ANSWER</code></div></td>
+      <td class="meta">bpsc · hi · ₹499<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">5</td>
+      <td><div class="ttl">BPSC Complete GS Marathon</div><div class="sub">session · <code>BPSC_MARATHON_POP</code></div></td>
+      <td class="meta">bpsc · hi · Free<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">6</td>
+      <td><div class="ttl">BPSC Prelims 1000 MCQs in One Hour</div><div class="sub">session · <code>BPSC_MCQ_CHEAP</code></div></td>
+      <td class="meta">bpsc · hi · ₹49<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">7</td>
+      <td><div class="ttl">CUET Full-Length Mock Test Review</div><div class="sub">session · <code>CUET_MOCK_FULL</code></div></td>
+      <td class="meta">cuet · en · ₹99<div class="sub">sold out · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">8</td>
+      <td><div class="ttl">BHU Admission Counselling and Course Choice</div><div class="sub">session · <code>BHU_COUNSEL</code></div></td>
+      <td class="meta">bhu_entrance · hi · Free<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">9</td>
+      <td><div class="ttl">Python for Data Analysis with Pandas</div><div class="sub">session · <code>PY_DA_EN</code></div></td>
+      <td class="meta">tech · en · ₹599<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">10</td>
+      <td><div class="ttl">Python Interview Bootcamp</div><div class="sub">session · <code>PY_BOOT_1</code></div></td>
+      <td class="meta">tech · en · ₹349<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">–</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><span class="muted">no reason given</span></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>itemFacts:</b> {&quot;PY_BEG_EN_NEW&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;SQL_BEG&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;GEN_SELF_PY&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;BPSC_ANSWER&quot;:{&quot;pricePaise&quot;:49900,&quot;metaPricePaise&quot;:49900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;BPSC_MARATHON_POP&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;BPSC_MCQ_CHEAP&quot;:{&quot;pricePaise&quot;:4900,&quot;metaPricePaise&quot;:4900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;CUET_MOCK_FULL&quot;:{&quot;pricePaise&quot;:9900,&quot;metaPricePaise&quot;:9900,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;BHU_COUNSEL&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;PY_DA_EN&quot;:{&quot;pricePaise&quot;:59900,&quot;metaPricePaise&quot;:59900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]},&quot;PY_BOOT_1&quot;:{&quot;pricePaise&quot;:34900,&quot;metaPricePaise&quot;:34900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-pass">PASS</span></div>
+    <p class="rat">8 shown; outside Python: none</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_strict [231] → recommend_learning_feed_hyper [231] → recommend_learning_feed [199 + 231], filtered to the learner's field and same-or-next level.</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>1.00</td><td>0.87</td><td>0.00</td><td>0.80</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>36 / <span class="">0</span> / 0</td><td>230.3 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-rel">
+      <td class="rk">1</td>
+      <td><div class="ttl">Python Doubt Clearing — Live Now</div><div class="sub">session · <code>TECH_LIVE</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">live · Thu 17 Dec 10:03 IST</div></td>
+      <td class="num">78</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="live">✓ happening right now</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">2</td>
+      <td><div class="ttl">Python DSA Practice for Placements (Hindi)</div><div class="sub">session · <code>PY_DSA_HI</code></div></td>
+      <td class="meta">tech · hi · ₹299<div class="sub">open · Wed 30 Dec 19:00 IST</div></td>
+      <td class="num">54</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="language hi">✓ runs in your preferred language</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Python Basics for Absolute Beginners (Hindi)</div><div class="sub">session · <code>PY_BEG_HI</code></div></td>
+      <td class="meta">tech · hi · ₹199<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">52</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="language hi">✓ runs in your preferred language</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field · same or next level</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">4</td>
+      <td><div class="ttl">Python interview practice in Hindi — weekend group</div><div class="sub">campaign · <code>POOL_PY_HI</code> · 5 learners gathering · tech</div></td>
+      <td class="meta">tech · ₹299<div class="sub">gathering_learners · 5 in</div></td>
+      <td class="num">21</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="5 members">✓ other learners are already gathering</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">5</td>
+      <td><div class="ttl">Python Interview Bootcamp</div><div class="sub">session · <code>PY_BOOT_1</code></div></td>
+      <td class="meta">tech · en · ₹349<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">46</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="2 other run(s) stored">✓ 2 more upcoming dates of this class</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">6</td>
+      <td><div class="ttl">Python from Zero: Beginner Foundations</div><div class="sub">session · <code>PY_BEG_EN_NEW</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">43</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="Sat 19 Dec 10:18 IST">✓ starts within a week</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field · same or next level</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">7</td>
+      <td><div class="ttl">Kavya Rao</div><div class="sub">mentor · <code>M_KAVYA</code> · SDE-2 (Python backend), Razorpay — 2024 hire</div></td>
+      <td class="meta">tech<div class="sub">4.8★ (30) · 40 classes</div></td>
+      <td class="num">35.8</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic python">✓ teaches topics connected to your interests</div><div class="rs ok" title="40 completed">✓ has completed classes on the platform</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">8</td>
+      <td><div class="ttl">Ishaan Bose</div><div class="sub">mentor · <code>M_ISHAAN</code> · Software Engineer (Python), Zoho — 2025 hire</div></td>
+      <td class="meta">tech<div class="sub">–★ (0) · 0 classes</div></td>
+      <td class="num">26</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic python">✓ teaches topics connected to your interests</div><div class="rs ok" title="each of python is in the goal and in the item">✓ matches your goal: python</div><div class="rs ok" title="field python-dev">✓ Same learning field</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:1,&quot;ndcg10&quot;:0.8701249883466593,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.8,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;TECH_LIVE&quot;,&quot;PY_DSA_HI&quot;,&quot;PY_BEG_HI&quot;,&quot;POOL_PY_HI&quot;,&quot;PY_BOOT_1&quot;,&quot;PY_BEG_EN_NEW&quot;,&quot;M_KAVYA&quot;,&quot;M_ISHAAN&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;TECH_LIVE&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Thu 17 Dec 10:03 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;live&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;happening right now&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field&quot;]},&quot;PY_DSA_HI&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Wed 30 Dec 19:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;runs in your preferred language&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field&quot;]},&quot;PY_BEG_HI&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;runs in your preferred language&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field · same or next level&quot;]},&quot;POOL_PY_HI&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;gathering_learners&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;other learners are already gathering&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field&quot;]},&quot;PY_BOOT_1&quot;:{&quot;pricePaise&quot;:34900,&quot;metaPricePaise&quot;:34900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;2 more upcoming dates of this class&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field&quot;]},&quot;PY_BEG_EN_NEW&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;starts within a week&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field · same or next level&quot;]},&quot;M_KAVYA&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field&quot;]},&quot;M_ISHAAN&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;matches your goal: python&quot;,&quot;Same learning field&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div></div>
+  </section>
+<section class="case" id="case-108" data-shot="108-holdout-weekend-python--pass.png">
+    <p class="internal">Internal test evidence — not a product screen. Learners and partners never see this.</p>
+    <div class="casehead">
+      <h3><span class="cid">#108</span> Holdout: &quot;python on weekend&quot; </h3>
+      <div>Classic <span class="v v-fail">FAIL</span> &nbsp; Hyper <span class="v v-pass">PASS</span></div>
+    </div>
+    <p class="scen">A stated day constraint is honoured: weekend Python classes lead.</p>
+    <div class="grid2">
+      <div><b>Setup.</b> Vivek (Python programming) searches &quot;python on weekend&quot;.</div>
+      <div><b>Who.</b> Vivek Anand <code>P_PYGEN</code> — track tech, &quot;Python programming&quot;, goal &quot;Python job&quot;, level 2, profile language en, interests tech, topics python<br>
+        <b>Surface.</b> search · query &quot;python on weekend&quot;<br>
+        <b>Field the engine resolves for this learner:</b> none — the curated taxonomy resolves no field for this person <span class="muted">(classic path)</span>; <b>hyper path:</b> python_programming · level 2 · from profile_focus</div>
+    </div>
+    <p><b>Pass criterion (fixed before the run).</b> Written 7 Oct, before running: PASS if at least 2 of the top 3 main results are Python classes held on a Saturday or Sunday (IST, from the class's stored time); PARTIAL if 1; FAIL if 0.</p>
+    
+    <div class="golds"><b>Gold set (written before the run):</b>
+      <div class="gold"><span class="chip c-rel">relevant</span> <span class="gk" title="Advanced Python Interview Drill (Hindi) — Weekend Batch">Advanced Python Interview Drill (Hindi) — Weekend Batch <code>PY_ADV_HI_WKND</code></span> <span class="gk" title="Advanced Python Interview Drill — Weekday Evenings">Advanced Python Interview Drill — Weekday Evenings <code>PY_ADV_EN_WKDAY</code></span> <span class="gk" title="Python Interview Masterclass in Hindi (Advanced)">Python Interview Masterclass in Hindi (Advanced) <code>PY_ADV_HI_PRICY</code></span> <span class="gk" title="Python Basics for Absolute Beginners (Hindi)">Python Basics for Absolute Beginners (Hindi) <code>PY_BEG_HI</code></span> <span class="gk" title="Python from Zero: Beginner Foundations">Python from Zero: Beginner Foundations <code>PY_BEG_EN_NEW</code></span> <span class="gk" title="Python DSA Practice for Placements (Hindi)">Python DSA Practice for Placements (Hindi) <code>PY_DSA_HI</code></span> <span class="gk" title="Python Interview Bootcamp">Python Interview Bootcamp <code>PY_BOOT_1</code></span> <span class="gk" title="Python Interview Bootcamp">Python Interview Bootcamp <code>PY_BOOT_2</code></span> <span class="gk" title="Python Interview Bootcamp">Python Interview Bootcamp <code>PY_BOOT_3</code></span> <span class="gk" title="Python Doubt Clearing — Live Now">Python Doubt Clearing — Live Now <code>TECH_LIVE</code></span> <span class="gk" title="Python interview practice in Hindi — weekend group">Python interview practice in Hindi — weekend group <code>POOL_PY_HI</code></span> <span class="gk" title="Kavya Rao">Kavya Rao <code>M_KAVYA</code></span> <span class="gk" title="Arjun Mehta">Arjun Mehta <code>M_ARJUN</code></span> <span class="gk" title="Ishaan Bose">Ishaan Bose <code>M_ISHAAN</code></span></div><div class="gold"><span class="chip c-irr">irrelevant</span> <span class="gk" title="Python Interview Warm-up — Completed Cohort">Python Interview Warm-up — Completed Cohort <code>PY_DONE</code></span> <span class="gk" title="Python &amp; Data Science Interview Mastery">Python &amp; Data Science Interview Mastery <code>GEN_SELF_PY</code></span></div>
+      <div class="muted">Everything else: unjudged. Private, unlisted and dormant-track items are must-not-appear in every case.</div>
+    </div>
+    <div class="modes"><div class="mode">
+    <div class="modehead"><h4>CLASSIC — flags as shipped</h4><span class="v v-fail">FAIL</span></div>
+    <p class="rat">top 3: TECH_LIVE (Thu 17 Dec 10:03 IST), M_KAVYA (—), PY_DONE (Mon 07 Dec 10:18 IST); weekend Python: 0</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → hyper OFF → the 171 clone → recommend_learning_feed [199, with 231's classic fixes (7)(8)]. No resolvable focus: straight passthrough.</p>
+    <div class="flags"><span class="flag off">HyperPersonalRecommendations off</span> <span class="flag off">RecommendationBehaviorSignals off</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag off">RecommendationExplicitConstraints off</span> <span class="flag off">RecommendationIntentTone off</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.80</td><td>0.76</td><td>0.20</td><td>0.70</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>22 / <span class="">0</span> / 0</td><td>12.5 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-rel">
+      <td class="rk">1</td>
+      <td><div class="ttl">Python Doubt Clearing — Live Now</div><div class="sub">session · <code>TECH_LIVE</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">live · Thu 17 Dec 10:03 IST</div></td>
+      <td class="num">72</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="live">✓ happening right now</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">2</td>
+      <td><div class="ttl">Kavya Rao</div><div class="sub">mentor · <code>M_KAVYA</code> · SDE-2 (Python backend), Razorpay — 2024 hire</div></td>
+      <td class="meta">tech<div class="sub">4.8★ (30) · 40 classes</div></td>
+      <td class="num">29.8</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic python">✓ teaches topics connected to your interests</div><div class="rs ok" title="40 completed">✓ has completed classes on the platform</div></td>
+    </tr>
+    <tr class="l-irr">
+      <td class="rk">3</td>
+      <td><div class="ttl">Python Interview Warm-up — Completed Cohort</div><div class="sub">session · <code>PY_DONE</code></div></td>
+      <td class="meta">tech · en · ₹299<div class="sub">completed · Mon 07 Dec 10:18 IST</div></td>
+      <td class="num">47</td>
+      <td><span class="chip c-irr">irrelevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="completed">✓ a completed class — see how it went</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">4</td>
+      <td><div class="ttl">Arjun Mehta</div><div class="sub">mentor · <code>M_ARJUN</code> · Data Analyst, Flipkart — 2023 hire</div></td>
+      <td class="meta">tech<div class="sub">4.6★ (20) · 25 classes</div></td>
+      <td class="num">29.6</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic python">✓ teaches topics connected to your interests</div><div class="rs ok" title="25 completed">✓ has completed classes on the platform</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">5</td>
+      <td><div class="ttl">Python from Zero: Beginner Foundations</div><div class="sub">session · <code>PY_BEG_EN_NEW</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">37</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="Sat 19 Dec 10:18 IST">✓ starts within a week</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">6</td>
+      <td><div class="ttl">Ishaan Bose</div><div class="sub">mentor · <code>M_ISHAAN</code> · Software Engineer (Python), Zoho — 2025 hire</div></td>
+      <td class="meta">tech<div class="sub">–★ (0) · 0 classes</div></td>
+      <td class="num">20</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="self-declared topic python">✓ teaches topics connected to your interests</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">7</td>
+      <td><div class="ttl">Advanced Python Interview Drill (Hindi) — Weekend Batch</div><div class="sub">session · <code>PY_ADV_HI_WKND</code></div></td>
+      <td class="meta">tech · hi · ₹449<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">8</td>
+      <td><div class="ttl">Advanced Python Interview Drill — Weekday Evenings</div><div class="sub">session · <code>PY_ADV_EN_WKDAY</code></div></td>
+      <td class="meta">tech · en · ₹449<div class="sub">open · Wed 30 Dec 19:00 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">9</td>
+      <td><div class="ttl">Machine Learning Foundations for Data Science</div><div class="sub">session · <code>DS_ML</code></div></td>
+      <td class="meta">tech · en · ₹999<div class="sub">open · Sun 31 Jan 10:18 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">10</td>
+      <td><div class="ttl">Pandas aur Data Analysis — Python (Hindi)</div><div class="sub">session · <code>PY_DA_HI</code></div></td>
+      <td class="meta">tech · hi · ₹399<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">32</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>classicBaseProof:</b> {&quot;oldRows&quot;:18,&quot;newRows&quot;:18,&quot;removed&quot;:[],&quot;backfill&quot;:[],&quot;reasonSwaps&quot;:[],&quot;otherDiffs&quot;:[]}</div><div><b>itemFacts:</b> {&quot;TECH_LIVE&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Thu 17 Dec 10:03 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;live&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;happening right now&quot;]},&quot;M_KAVYA&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]},&quot;PY_DONE&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Mon 07 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;completed&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;a completed class — see how it went&quot;]},&quot;M_ARJUN&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;,&quot;has completed classes on the platform&quot;]},&quot;PY_BEG_EN_NEW&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;starts within a week&quot;]},&quot;M_ISHAAN&quot;:{&quot;pricePaise&quot;:null,&quot;metaPricePaise&quot;:null,&quot;ist&quot;:&quot;&quot;,&quot;language&quot;:&quot;&quot;,&quot;status&quot;:&quot;&quot;,&quot;reasons&quot;:[&quot;teaches topics connected to your interests&quot;]},&quot;PY_ADV_HI_WKND&quot;:{&quot;pricePaise&quot;:44900,&quot;metaPricePaise&quot;:44900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;PY_ADV_EN_WKDAY&quot;:{&quot;pricePaise&quot;:44900,&quot;metaPricePaise&quot;:44900,&quot;ist&quot;:&quot;Wed 30 Dec 19:00 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;DS_ML&quot;:{&quot;pricePaise&quot;:99900,&quot;metaPricePaise&quot;:99900,&quot;ist&quot;:&quot;Sun 31 Jan 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]},&quot;PY_DA_HI&quot;:{&quot;pricePaise&quot;:39900,&quot;metaPricePaise&quot;:39900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;]}}</div><div><b>sections:</b> []</div></div>
+  </div><div class="mode">
+    <div class="modehead"><h4>HYPER — hyper-personal, tone and behaviour ON</h4><span class="v v-pass">PASS</span></div>
+    <p class="rat">top 3: PY_ADV_HI_WKND (Sat 02 Jan 10:00 IST), PY_ADV_HI_PRICY (Sun 03 Jan 10:00 IST), TECH_LIVE (Thu 17 Dec 10:03 IST); weekend Python: 2</p>
+    <p class="path"><b>Path:</b> recommend_learning_feed_explore [230 dispatcher] → _explore_hyper [249] → _hyper_r3 [239 + 244/245/249] → recommend_learning_feed_hyper [231] (tone, behaviour and explicit constraints ON) → recommend_learning_feed [199 + 231]. Focus resolved: other fields capped at 20% of the main results in every prefix, the rest under &quot;Also worth a look&quot; (249); an explicit query that names a field leads (231).</p>
+    <div class="flags"><span class="flag on">HyperPersonalRecommendations ON</span> <span class="flag on">RecommendationBehaviorSignals ON</span> <span class="flag on">RecommendationDiversity ON</span> <span class="flag on">RecommendationExplicitConstraints ON</span> <span class="flag on">RecommendationIntentTone ON</span> <span class="flag on">SmartRecommendations ON</span> <span class="flag on">StrictDomainRecommendations ON</span></div>
+    
+    <table class="mt"><tr>
+    <th>P@5</th><th>NDCG@10</th><th>Irrel.@5</th><th>Recall@10</th><th>Violations</th><th>Dupes (exact / same title)</th><th>Ties in top 5</th><th>Reasons ✓ / ✗ / ?</th><th>SQL latency</th></tr>
+    <tr><td>0.80</td><td>0.85</td><td>0.00</td><td>0.80</td>
+    <td class="">0</td>
+    <td>0 / 0</td><td>0</td>
+    <td>40 / <span class="">0</span> / 0</td><td>128.1 ms</td></tr></table>
+    
+    <table class="items"><colgroup><col class="c-rk"><col class="c-item"><col class="c-meta"><col class="c-score"><col class="c-gold"><col></colgroup>
+      <tr><th>#</th><th>Item</th><th>Track · lang · price</th><th>Score</th><th>Gold</th><th>Why shown (✓ verified, ✗ false, ? no checkable claim)</th></tr>
+    <tr class="l-rel">
+      <td class="rk">1</td>
+      <td><div class="ttl">Advanced Python Interview Drill (Hindi) — Weekend Batch</div><div class="sub">session · <code>PY_ADV_HI_WKND</code></div></td>
+      <td class="meta">tech · hi · ₹449<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">137</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sat 02 Jan 10:00 IST">✓ on a weekend, as you asked</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">2</td>
+      <td><div class="ttl">Python Interview Masterclass in Hindi (Advanced)</div><div class="sub">session · <code>PY_ADV_HI_PRICY</code></div></td>
+      <td class="meta">tech · hi · ₹2,499<div class="sub">open · Sun 03 Jan 10:00 IST</div></td>
+      <td class="num">135</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sun 03 Jan 10:00 IST">✓ on a weekend, as you asked</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">3</td>
+      <td><div class="ttl">Python Doubt Clearing — Live Now</div><div class="sub">session · <code>TECH_LIVE</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">live · Thu 17 Dec 10:03 IST</div></td>
+      <td class="num">120</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="live">✓ happening right now</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">4</td>
+      <td><div class="ttl">Advanced Python Interview Drill — Weekday Evenings</div><div class="sub">session · <code>PY_ADV_EN_WKDAY</code></div></td>
+      <td class="meta">tech · en · ₹449<div class="sub">open · Wed 30 Dec 19:00 IST</div></td>
+      <td class="num">113</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">5</td>
+      <td><div class="ttl">Pandas aur Data Analysis — Python (Hindi)</div><div class="sub">session · <code>PY_DA_HI</code></div></td>
+      <td class="meta">tech · hi · ₹399<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">110</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sat 02 Jan 10:00 IST">✓ on a weekend, as you asked</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">6</td>
+      <td><div class="ttl">Python DSA Practice for Placements (Hindi)</div><div class="sub">session · <code>PY_DSA_HI</code></div></td>
+      <td class="meta">tech · hi · ₹299<div class="sub">open · Wed 30 Dec 19:00 IST</div></td>
+      <td class="num">113</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">7</td>
+      <td><div class="ttl">Python Interview Bootcamp</div><div class="sub">session · <code>PY_BOOT_1</code></div></td>
+      <td class="meta">tech · en · ₹349<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">112</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="2 other run(s) stored">✓ 2 more upcoming dates of this class</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sun 27 Dec 10:18 IST">✓ on a weekend, as you asked</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">8</td>
+      <td><div class="ttl">Python Basics for Absolute Beginners (Hindi)</div><div class="sub">session · <code>PY_BEG_HI</code></div></td>
+      <td class="meta">tech · hi · ₹199<div class="sub">open · Sat 02 Jan 10:00 IST</div></td>
+      <td class="num">110</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sat 02 Jan 10:00 IST">✓ on a weekend, as you asked</div></td>
+    </tr>
+    <tr class="l-rel">
+      <td class="rk">9</td>
+      <td><div class="ttl">Python from Zero: Beginner Foundations</div><div class="sub">session · <code>PY_BEG_EN_NEW</code></div></td>
+      <td class="meta">tech · en · Free<div class="sub">open · Sat 19 Dec 10:18 IST</div></td>
+      <td class="num">109</td>
+      <td><span class="chip c-rel">relevant</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="Sat 19 Dec 10:18 IST">✓ starts within a week</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sat 19 Dec 10:18 IST">✓ on a weekend, as you asked</div></td>
+    </tr>
+    <tr class="l-unjudged">
+      <td class="rk">10</td>
+      <td><div class="ttl">Python for Data Analysis with Pandas</div><div class="sub">session · <code>PY_DA_EN</code></div></td>
+      <td class="meta">tech · en · ₹599<div class="sub">open · Sun 27 Dec 10:18 IST</div></td>
+      <td class="num">110</td>
+      <td><span class="chip c-unjudged">unjudged</span></td>
+      <td class="why"><div class="rs ok" title="tech is a saved interest">✓ matches your saved learning interests</div><div class="rs ok" title="shared topic python">✓ shares topics with your searches or profile</div><div class="rs ok" title="1 word(s), each typed (or one or two edits away) and present">✓ matches your search words: python</div><div class="rs ok" title="runs Sun 27 Dec 10:18 IST">✓ on a weekend, as you asked</div></td>
+    </tr></table>
+    
+    <div class="extra"><div><b>toneOff:</b> {&quot;identicalRanking&quot;:true,&quot;falseReasonsToneOff&quot;:0,&quot;falseReasonsToneOn&quot;:0,&quot;p5&quot;:0.8,&quot;ndcg10&quot;:0.8512360941594274,&quot;irrelevance5&quot;:0,&quot;recall10&quot;:0.8,&quot;violations&quot;:0,&quot;keys&quot;:[&quot;PY_ADV_HI_WKND&quot;,&quot;PY_ADV_HI_PRICY&quot;,&quot;TECH_LIVE&quot;,&quot;PY_ADV_EN_WKDAY&quot;,&quot;PY_DA_HI&quot;,&quot;PY_DSA_HI&quot;,&quot;PY_BOOT_1&quot;,&quot;PY_BEG_HI&quot;,&quot;PY_BEG_EN_NEW&quot;,&quot;PY_DA_EN&quot;],&quot;error&quot;:null}</div><div><b>itemFacts:</b> {&quot;PY_ADV_HI_WKND&quot;:{&quot;pricePaise&quot;:44900,&quot;metaPricePaise&quot;:44900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]},&quot;PY_ADV_HI_PRICY&quot;:{&quot;pricePaise&quot;:249900,&quot;metaPricePaise&quot;:249900,&quot;ist&quot;:&quot;Sun 03 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]},&quot;TECH_LIVE&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Thu 17 Dec 10:03 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;live&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;happening right now&quot;,&quot;matches your search words: python&quot;]},&quot;PY_ADV_EN_WKDAY&quot;:{&quot;pricePaise&quot;:44900,&quot;metaPricePaise&quot;:44900,&quot;ist&quot;:&quot;Wed 30 Dec 19:00 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;]},&quot;PY_DA_HI&quot;:{&quot;pricePaise&quot;:39900,&quot;metaPricePaise&quot;:39900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]},&quot;PY_DSA_HI&quot;:{&quot;pricePaise&quot;:29900,&quot;metaPricePaise&quot;:29900,&quot;ist&quot;:&quot;Wed 30 Dec 19:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;]},&quot;PY_BOOT_1&quot;:{&quot;pricePaise&quot;:34900,&quot;metaPricePaise&quot;:34900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;2 more upcoming dates of this class&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]},&quot;PY_BEG_HI&quot;:{&quot;pricePaise&quot;:19900,&quot;metaPricePaise&quot;:19900,&quot;ist&quot;:&quot;Sat 02 Jan 10:00 IST&quot;,&quot;language&quot;:&quot;hi&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]},&quot;PY_BEG_EN_NEW&quot;:{&quot;pricePaise&quot;:0,&quot;metaPricePaise&quot;:0,&quot;ist&quot;:&quot;Sat 19 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;starts within a week&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]},&quot;PY_DA_EN&quot;:{&quot;pricePaise&quot;:59900,&quot;metaPricePaise&quot;:59900,&quot;ist&quot;:&quot;Sun 27 Dec 10:18 IST&quot;,&quot;language&quot;:&quot;en&quot;,&quot;status&quot;:&quot;scheduled&quot;,&quot;reasons&quot;:[&quot;matches your saved learning interests&quot;,&quot;shares topics with your searches or profile&quot;,&quot;matches your search words: python&quot;,&quot;on a weekend, as you asked&quot;]}}</div><div><b>sections:</b> [{&quot;key&quot;:&quot;DS_ML&quot;,&quot;section&quot;:&quot;also_worth_a_look&quot;,&quot;title&quot;:&quot;Machine Learning Foundations for Data Science&quot;,&quot;pricePaise&quot;:99900},{&quot;key&quot;:&quot;GEN_SELF_PY&quot;,&quot;section&quot;:&quot;also_worth_a_look&quot;,&quot;title&quot;:&quot;Python &amp; Data Science Interview Mastery&quot;,&quot;pricePaise&quot;:19900},{&quot;key&quot;:&quot;M_ARJUN&quot;,&quot;section&quot;:&quot;also_worth_a_look&quot;,&quot;title&quot;:&quot;Arjun Mehta&quot;,&quot;pricePaise&quot;:null}]</div></div>
+  </div></div>
+  </section>
+</main></body></html>

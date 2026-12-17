@@ -1,0 +1,362 @@
+[
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "2",
+    "title": "Unpaid learner cannot call",
+    "check": "Meera holds a RESERVED (unpaid) seat via the real enrol API: no call button on the class page, targets eligible=false, POST /api/calls 403 seat_not_confirmed, and no call reaches the partner. OFF: 403 FEATURE_DISABLED.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"unpaid, refunded, withdrawn and suspended learners are refused\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "9",
+    "title": "Refunded learner loses calling",
+    "check": "Ravi on class 0002 (seat released/withdrawn) -> 403 seat_not_confirmed; on 0004 (cancelled, order refunded) -> 403; a CONFIRMED seat whose order was refunded -> seat_refunded (PGlite).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"unpaid, refunded, withdrawn and suspended learners are refused\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "10",
+    "title": "Blocked/reported user → call rejected",
+    "check": "Priya blocks Anita through the real safety API: Priya's call is 403 unavailable, Anita's list no longer offers Priya and Anita's call to her is refused; unblocking restores it. An OPEN or UPHELD report (either direction) refuses the same way and a ring accepted after a report fails 'ineligible' (PGlite, 240; a dismissed report lifts it).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"refuses the reporter and the reported\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "14",
+    "title": "Call APIs never return another user's phone",
+    "check": "Every /api/calls* response collected during the run (dozens, all states, both sides) carries no phone field and no stored or phone-shaped number.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "16",
+    "title": "Provider webhook storage minimised",
+    "check": "During a live call the callee's poll carries the offer; once the call ends, polls by either side carry no signals at all (SDP/ICE, which hold IP addresses, are deleted at the end); call_events keeps transitions only.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "17",
+    "title": "Learner cannot query the mentor's phone via call tables",
+    "check": "No call table has a phone-shaped column (PGlite information_schema); RLS lets only the two participants read a call; a third person gets 404 on the call over HTTP.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"no call table has a phone-shaped column\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "19",
+    "title": "Call requested → status requested",
+    "check": "POST /api/calls answers 201 with status requested and the first transition recorded.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"requested → ringing → accepted → connected → ended\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "23",
+    "title": "Normal end → ended_at and duration recorded",
+    "check": "After a measured stretch connected, hang-up records ended with endedAt and a durationSeconds within the measured window.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"requested → ringing → accepted → connected → ended\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "24",
+    "title": "Missed call → missed, no fake duration",
+    "check": "Sunil rings Sanjay whose app is open; nobody answers; after the 45 s ring window the call is 'missed' with durationSeconds and connectedAt null.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"unanswered calls expire\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "27",
+    "title": "Webhook arrives twice → idempotent",
+    "check": "Duplicates are idempotent: a second hang-up answers alreadyEnded, a second 'connected' report adds no transition, a second start returns the same call.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "28",
+    "title": "Webhooks out of order → final state not rolled back",
+    "check": "After the call ends, a late accept, 'connected' report and answer signal leave it ended and add no transition.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "33",
+    "title": "Daily allowance enforced",
+    "check": "With caller_daily_limit lowered to 3, the 4th call by one caller — to a different callee — is refused daily_limit (PGlite); the shipped value is 30.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"refuses the next call once a caller has used the day's allowance\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "39",
+    "title": "Rollback flag removes new-call creation only",
+    "check": "During a live call the flag goes OFF: a new start answers 403, the existing call still ends (200), and class page, search and checkout still render.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"switching the flag off refuses NEW calls\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "55",
+    "title": "Calling history does not override learning interest",
+    "check": "Ravi's recommendations are identical before and after a real connected call with Anita.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"nothing outside the calls feature names a call table\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "60",
+    "title": "Recommendation code ignores the call table",
+    "check": "Static scan: no file outside the call feature names a call table; a whole call changes no recommendation table (PGlite, every public table counted).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"nothing outside the calls feature names a call table\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "61",
+    "title": "LeadOps sales-call logging unaffected",
+    "check": "A whole call changes no LeadOps table (PGlite, every public table counted); the LeadOps API answers identically OFF vs ON (its own gate).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "62",
+    "title": "Marketplace calls stored separately from sales outreach",
+    "check": "Calls live in their own five tables; static scan shows no LeadOps or sales code reads them and no call code imports LeadOps.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"nothing outside the calls feature names a call table\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "63",
+    "title": "Growth employee gets no private-call access",
+    "check": "Staff and a sales-only cookie get nothing from the call API (401/404); RLS limits call rows to participants.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a third person reads no call, signal or event\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "64",
+    "title": "Participant calls do not change lead scores",
+    "check": "A whole call leaves every lead and scoring table unchanged (PGlite).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "65",
+    "title": "Acquisition source intact after a call",
+    "check": "A whole call leaves acquisition/attribution tables (promote visits, attribution, lead sources) unchanged (PGlite).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "66",
+    "title": "Call added as a funnel event without overwriting source",
+    "check": "A whole call writes no funnel or product event and changes no attribution table (PGlite).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "67",
+    "title": "LeadOps opt-out independent of learner communication",
+    "check": "Calls never read LeadOps suppression (static), and a call changes no LeadOps table (PGlite).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "68",
+    "title": "Sales history and class communication distinguishable",
+    "check": "Calls write no CRM table; class communication lives only in call_* tables (PGlite + static).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "71",
+    "title": "Call access only after authoritative paid state",
+    "check": "A reserved (unpaid) seat is refused; a confirmed paid seat calls; the PGlite mutation check proves the test would catch the rule being dropped.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"dropping the confirmed-seat condition lets an unpaid learner call\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "73",
+    "title": "Refund changes communication entitlement",
+    "check": "A refunded order (with the class cancelled) and a confirmed seat with a refunded order (PGlite) are both refused.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"unpaid, refunded, withdrawn and suspended learners are refused\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "74",
+    "title": "Calling cannot modify financial state",
+    "check": "A whole call changes no payment, refund, order or ledger table (PGlite).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "91",
+    "title": "Calls not recorded by default",
+    "check": "No MediaRecorder/captureStream in the call client and audio-only getUserMedia (static); during a real call the browser makes no request but /api/calls*, and the connected panel says 'Not recorded'.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"records nothing, and asks for the microphone only\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "93",
+    "title": "Recording stored with audit evidence when consented",
+    "check": "None.",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "not-applicable",
+    "note": "Not applicable: calls are never recorded (owner decision), so no recording link or consent evidence can exist to store."
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "94",
+    "title": "Recording access control",
+    "check": "None.",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "not-applicable",
+    "note": "Not applicable: no recordings exist to protect; access to call data itself is case 17/18."
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "95",
+    "title": "Recording retention/deletion",
+    "check": "Retention: a call's signalling is deleted the moment it ends and only transitions are kept (same evidence as 16).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "96",
+    "title": "Participant deletion request handles recordings",
+    "check": "Deleting an account removes its call sessions, signals and events (PGlite, on delete cascade).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"call sessions, signals and events go with the person\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "97",
+    "title": "Recording provider down → call continues",
+    "check": "None.",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "not-applicable",
+    "note": "Not applicable: there is no recording provider whose outage a call could survive."
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "102",
+    "title": "Provider timeout → clean abort and retry",
+    "check": "POST /api/calls aborted at the network: a clear message, the button usable again, and a retry succeeds; an accepted call that never connects fails after the 60 s connect timeout with 'Couldn't connect — try the class Q&A instead'.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"accepted but never connected fails after the connect timeout\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "103",
+    "title": "1,000 concurrent call records → queries healthy",
+    "check": "1,000 call records in PGlite: the rate-limit, incoming and per-person queries each run under 50 ms and the counts use call_sessions_by_callee / by_caller; the real RPCs answer within 1.5 s.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"rate-limit, incoming and target queries stay fast\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "108",
+    "title": "Replay: old call token cannot create another call",
+    "check": "Replaying an ended call's id (accept, connected, answer) cannot revive it or create another call.",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"a whole call changes no table outside the call feature\""
+  },
+  {
+    "suite": "S5-masked-calling-122",
+    "id": "114",
+    "title": "Rate limit not bypassed with multiple accounts/devices",
+    "check": "Devices: six parallel starts from two signed-in devices of one account make one call, and a second device is refused the same pair_limit. Accounts: Priya, Sunil and Ravi ring Sanjay; with 240 the 11th ring in an hour is refused callee_limit whoever places it (PGlite proves it with the limit lowered; the probe reports how many rings this server accepted).",
+    "statusOff": "n/a",
+    "statusOn": "FAIL",
+    "result": "fail",
+    "note": "FAILED: ✗ PGlite test not in the report: \"three accounts of one class ring one partner up to the per-callee hour\""
+  }
+]

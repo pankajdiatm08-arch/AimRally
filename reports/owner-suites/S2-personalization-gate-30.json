@@ -1,0 +1,302 @@
+[
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A1",
+    "title": "Admin OFF → Settings shows no personalisation toggle",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A2",
+    "title": "Admin OFF → no banner on Discover",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A3",
+    "title": "Admin OFF → no banner on Search",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A4",
+    "title": "Admin ON, never set → toggle visible, default OFF",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A5",
+    "title": "Admin ON, never set → opt-in banner on Discover",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A6",
+    "title": "Admin ON → learner turns ON → reload Discover/Search, still ON",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A7",
+    "title": "Learner ON → admin turns OFF → toggle hidden, classic only",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "A8",
+    "title": "Admin ON, learner ON → learner turns OFF → classic, no error",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "B9",
+    "title": "Toggle ON, navigate away, return → still ON",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "B10",
+    "title": "Toggle OFF, hard refresh → still OFF",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "B11",
+    "title": "Toggle ON on mobile Settings → persists, Discover reflects it without re-login",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "B12",
+    "title": "Two tabs: OFF in tab A, refresh tab B → B shows OFF",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "C13",
+    "title": "Admin OFF → Discover loads, existing non-hyper ranking, no crash",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "C14",
+    "title": "Admin ON, learner OFF → same as classic",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "C15",
+    "title": "Admin ON, learner ON, focus BPSC → BPSC appears earlier",
+    "check": "Admin ON + learner ON with a BPSC focus: the hyper automatic feed leads with BPSC (eval #3, #57), and a changed focus wins over stale history (#5)",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 recommendation evaluation (real Postgres, 2026-12-17T04:48:06.842Z): #3 PASS, #57 PASS, #5 PASS. The admin/learner gate itself is executed over HTTP by A4–A8 and E22–E24 here."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "C16",
+    "title": "Admin ON, learner ON, dismissed vertical → suppressed later",
+    "check": "a dismissed subject is held down later (eval #6 'wrong subject', #20 dismissal beats accidental opens), and released when the learner searches it by name (#63)",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 recommendation evaluation (real Postgres, 2026-12-17T04:48:06.842Z): #6 PASS, #20 PASS, #63 PASS. The admin/learner gate itself is executed over HTTP by A4–A8 and E22–E24 here."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "C17",
+    "title": "Hyper path forced to error → falls back to classic",
+    "check": "the REAL ranking module (src/lib/recommendations/personalized.ts) with the personalised call made to throw and to hang serves exactly the classic results, flagged as a fallback (eval #39); also src/lib/recommendations/personalized.test.ts",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 recommendation evaluation (real Postgres, 2026-12-17T04:48:06.842Z): #39 PASS. The admin/learner gate itself is executed over HTTP by A4–A8 and E22–E24 here."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "D18",
+    "title": "Exact title from another domain still in results",
+    "check": "exact-title lookup with personalization on",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "owned-elsewhere",
+    "note": "Owned by the search agent (migration 234, the exact-title defect). This run: not reached."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "D19",
+    "title": "Focus Python, search 'interview' → Python above unrelated",
+    "check": "a focused learner's in-field results lead an 'interview' search with a bounded slice of exploration (eval #26)",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 recommendation evaluation (real Postgres, 2026-12-17T04:48:06.842Z): #26 PASS, #11 PASS. The admin/learner gate itself is executed over HTTP by A4–A8 and E22–E24 here."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "D20",
+    "title": "Admin ON, learner OFF, same search → no personal bias, stable",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "D21",
+    "title": "Admin OFF, search with language/track filters → filters apply",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "E22",
+    "title": "Banner → 'Not now' → dismissed, not shown on every navigation",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "E23",
+    "title": "Banner → 'Turn on' → ON, banner gone, Settings shows ON",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "E24",
+    "title": "Learner ON → no repeated 'Turn on' nag",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "F25",
+    "title": "Join/pay unchanged by personalisation flags",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "F26",
+    "title": "Live room waiting → no personalisation UI, room flow unchanged",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "F27",
+    "title": "Partner account → no learner toggle, publish works",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "F28",
+    "title": "Empty inventory for focus → honest empty state, no spinner/error",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "F29",
+    "title": "'Why recommended' reasons match real signals",
+    "check": "every 'why' reason in the top 10 is checked against stored facts — zero false reasons (eval #33, #34)",
+    "statusOff": "n/a",
+    "statusOn": "pass",
+    "result": "pass",
+    "note": "Executed by the S1 recommendation evaluation (real Postgres, 2026-12-17T04:48:06.842Z): #33 PASS, #34 PASS. The admin/learner gate itself is executed over HTTP by A4–A8 and E22–E24 here."
+  },
+  {
+    "suite": "S2-personalization-gate-30",
+    "id": "F30",
+    "title": "Logged out → no toggle, classic behaviour only",
+    "check": "not executed",
+    "statusOff": "n/a",
+    "statusOn": "n/a",
+    "result": "fail",
+    "note": "Not reached: the probe stopped (nothing is answering at http://127.0.0.1:3200/api/health (fetch failed))."
+  }
+]

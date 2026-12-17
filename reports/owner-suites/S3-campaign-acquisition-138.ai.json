@@ -1,0 +1,112 @@
+[
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "73",
+    "title": "AI re-ranking cannot add an ineligible candidate (mandatory)",
+    "check": "vitest:aiUnderstanding241.test.ts::the expansion reaches the ranker, and nothing finished, expired, private or dormant comes back",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "An AI-suggested concept (stored by remember_query_expansion) reaches the real ranker on Postgres, and no finished, expired, roster, unlisted or dormant-track item comes back; the positive control is present."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "74",
+    "title": "AI likes a sold-out/private class → still excluded",
+    "check": "vitest:aiUnderstanding241.test.ts::no sold-out class comes back through the expansion (244 · S3 #74) ; vitest:aiUnderstanding241.test.ts::the expansion reaches the ranker, and nothing finished, expired, private or dormant comes back",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "Fixed by migration 244 (bug ledger row 35): a suggestion never brings in a sold-out class; private ones were already excluded. What the learner TYPES still finds a full class by its own words."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "77",
+    "title": "Model disagreement → first-party facts decide",
+    "check": "vitest:engine.test.ts::poisoned extra keys are stripped by the schema — from the answer AND from what is cached ; vitest:aiUnderstanding241.test.ts::the expansion reaches the ranker, and nothing finished, expired, private or dormant comes back ; vitest:aiUnderstanding241.test.ts::no sold-out class comes back through the expansion (244 · S3 #74)",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "Whatever a model says, it can only add concepts or nudge a score; eligibility (seats, privacy, expiry, roster, track) is decided by first-party data in Postgres. There is no multi-model consensus by design (the owner asked to take only pr_sentinel's way of reaching free AI; a consensus doubles free-quota use)."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "78",
+    "title": "Shared model error not accepted",
+    "check": "vitest:aiUnderstanding241.test.ts::no sold-out class comes back through the expansion (244 · S3 #74) ; vitest:aiUnderstanding241.test.ts::the expansion reaches the ranker, and nothing finished, expired, private or dormant comes back ; vitest:engine.test.ts::poisoned extra keys are stripped by the schema — from the answer AND from what is cached",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "A wrong suggestion — even one every model made — cannot surface an item the first-party rules exclude. There is no multi-model consensus by design (the owner asked to take only pr_sentinel's way of reaching free AI; a consensus doubles free-quota use)."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "79",
+    "title": "AI timeout → base ranking without blocking",
+    "check": "vitest:engine.test.ts::a provider that never answers times out at deps.deadlines and the caller gets null ; vitest:engine.test.ts::no backoff is slept past the task's deadline",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "Search waits at most 4 s for the AI; at the deadline structured() returns null and the caller uses the database-vocabulary path."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "81",
+    "title": "Low AI confidence → fallback or clarification",
+    "check": "vitest:engine.test.ts::confidence below 0.5 is null — and still cached, so the unclear question is not asked again ; vitest:engine.test.ts::confidence of exactly 0.5 is an answer",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "An answer below confidence 0.5 is treated as no answer (null) and the deterministic path is used."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "128",
+    "title": "AI provider quota exhausted → fallback",
+    "check": "vitest:engine.test.ts::Gemini's per-day free-tier 429 opens the quota circuit for at least an hour, then it closes ; vitest:engine.test.ts::a per-minute quota error with a long hint opens for the hint, never less than a minute ; vitest:providers.test.ts::the per-day free-tier body is a hard quota ; vitest:engine.test.ts::a spent budget is null, recorded, and sends nothing",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "pass",
+    "note": "A hard-quota answer opens that provider's breaker (pr_sentinel's classifier, ported); the chain moves on, and with every provider out the caller gets null and the database vocabulary decides."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "83",
+    "title": "Current syllabus from an authoritative source",
+    "check": "vitest:engine.test.ts::flag off: null with ZERO store calls and zero requests",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "updated",
+    "note": "UPDATED (owner allowed): no external facts are ingested and the AI's output is never displayed as a fact — it only adds search concepts or nudges a demand score. A syllabus, date or price shown on a class is the partner's own first-party data. Checked: the layer's only callers (src/lib/recommendations/expandQuery.ts, src/lib/demandSignals/aiAssist.ts) render no AI text; demand-signal reasons from AI are labelled 'AI:'."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "85",
+    "title": "Conflicting sources → authoritative/fresher preferred",
+    "check": "vitest:engine.test.ts::flag off: null with ZERO store calls and zero requests",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "updated",
+    "note": "UPDATED: there is one source of truth for every displayed fact — the first-party record — so sources cannot conflict on screen. AI output never overrides a stored fact (see #77/#78)."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "86",
+    "title": "Stale source outranked by fresh authoritative one",
+    "check": "vitest:aiUnderstanding241.test.ts::a stale hit is taken back, low-confidence answers are kept, and fallbacks are counted by reason",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "updated",
+    "note": "UPDATED: no external facts are ingested. The only stored AI material — cached answers — expires (max age) and a stale cache hit is taken back and asked again (tested on Postgres)."
+  },
+  {
+    "suite": "S3-campaign-acquisition-138",
+    "id": "87",
+    "title": "No trustworthy source → uncertainty labelled",
+    "check": "vitest:engine.test.ts::confidence below 0.5 is null — and still cached, so the unclear question is not asked again",
+    "statusOff": "PASS",
+    "statusOn": "PASS",
+    "result": "updated",
+    "note": "UPDATED: an unsure AI answer is discarded rather than shown; the demand board labels an undetected language 'Language uncertain' and AI-derived reasons 'AI:'. No fact is ever asserted from an untrustworthy source."
+  }
+]
