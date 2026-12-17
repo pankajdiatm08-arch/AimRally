@@ -106,13 +106,13 @@ const TEMPLATES: Record<NotificationEventType, TemplateFn> = {
     subject: "Your learning pool is ready",
     body:
       `"${str(p.campaignTitle, "Your class")}" has enough people to run (${learners(p.learnerCount)}). ` +
-      `It is now open to verified ${terms.partnersLower}.`,
+      `It is now open to eligible ${terms.partnersLower}.`,
   }),
   qualified_pool_available: (p) => ({
     subject: "A learning pool matching your expertise is ready",
     body:
       `"${str(p.campaignTitle, "A learning pool")}" now has ${learners(p.learnerCount)} and is looking for a ` +
-      `verified ${terms.partnerLower}. Open it to see whether you can offer or take it on. ` +
+      `an eligible ${terms.partnerLower}. Open it to see whether you can offer or take it on. ` +
       `No learner contact details are shared here.`,
   }),
   /**
@@ -196,7 +196,7 @@ const TEMPLATES: Record<NotificationEventType, TemplateFn> = {
 
   // ── Mentor verification ─────────────────────────────────────────────
   verification_approved: (p) => ({
-    subject: `You are a verified ${terms.partnerLower}`,
+    subject: `You are eligible as a ${terms.partnerLower}`,
     body:
       `Your verification was approved. Your public title is "${str(p.verifiedTitle, "your approved title")}" ` +
       `and cannot be edited. You can publish classes and take on learning pools. ` +
@@ -213,7 +213,7 @@ const TEMPLATES: Record<NotificationEventType, TemplateFn> = {
   // ── Session lifecycle ───────────────────────────────────────────────
   mentor_accepted: (p) => ({
     subject: "A mentor accepted your learning pool",
-    body: `${str(p.mentorName, "A verified mentor")} accepted "${str(p.sessionTitle, "your class")}". Complete payment to confirm your seat.`,
+    body: `${str(p.mentorName, "A Learning Partner")} accepted "${str(p.sessionTitle, "your class")}". Complete payment to confirm your seat.`,
   }),
   payment_due: (p) => ({
     subject: "Payment required to confirm your seat",

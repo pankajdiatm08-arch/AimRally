@@ -414,7 +414,7 @@ export default async function Discover({
                   word, so this is a sourcing fix, not a copy change. Kept on
                   one line — see the whitespace trap note above. */}
               <h2 className="section-title">Gathering</h2>
-              <p className="mb-3 mt-1 text-sm text-muted-foreground">Pools {runtimeTerms.learnersLower} started. Each opens to a verified {runtimeTerms.partnerLower} once enough people join.</p>
+              <p className="mb-3 mt-1 text-sm text-muted-foreground">Pools {runtimeTerms.learnersLower} started. Each opens to an eligible {runtimeTerms.partnerLower} once enough people join.</p>
               {/* Same list treatment below `sm` as the grid above — the two
                   sections are one column on a phone and must not differ. */}
               <div className="list-compact grid gap-3 sm:grid-cols-2">
