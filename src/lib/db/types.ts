@@ -319,6 +319,10 @@ export type Campaign = {
    * Absent (null/undefined) means "not readable here", never "learner".
    */
   origin?: CampaignOrigin | null;
+  /** 311. Private control identities; never included in public catalogue projections. */
+  campaignOwnerId?: string | null;
+  teachingLeadId?: string | null;
+  mentorSlots?: number;
 };
 
 export type CampaignOrigin = "learner" | "mentor";

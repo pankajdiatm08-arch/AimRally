@@ -185,7 +185,7 @@ export default async function SeriesCheckoutPage({
         icon={Repeat}
         eyebrow="Series checkout"
         title={series.title}
-        description={<>{series.cadence.charAt(0).toUpperCase() + series.cadence.slice(1)} series, with {remaining.length} of {series.occurrences} classes still to run.</>}
+        description={<>{series.cadence.charAt(0).toUpperCase() + series.cadence.slice(1)} series, with {remaining.length} of {series.occurrences} classes still to run. You will complete one payment step per unpaid class.</>}
       />
       {/*
         ⚠️  "STILL TO RUN", NOT "REMAINING" (the band's description above) —
@@ -282,8 +282,10 @@ export default async function SeriesCheckoutPage({
             button.
       */}
       <p className="mt-3 text-center text-xs text-foreground">
-        You will confirm each class separately. If a class does not run, that
-        class is refunded in full.
+        One click starts payment for the listed classes, but each class is a
+        separate order and payment step. If a class does not run, that class
+        is refunded in full; simply missing a delivered class is not a
+        non-delivery refund.
         {trustEnabled && (
           <>
             {" "}

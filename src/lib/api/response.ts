@@ -253,6 +253,8 @@ export function humanise(code: string) {
     case "INVITE_LIMIT_REACHED": return "You have sent too many invites today. Try again tomorrow.";
     case "ALREADY_JOINED": return "You have already joined this campaign.";
     case "CAMPAIGN_CLOSED": return "This campaign is no longer accepting learners.";
+    case "NO_ELIGIBLE_OWNER":
+      return "Another learner must pay for a seat before you can hand over this pool.";
     // ── 265. Who teaches a pool. Each says what is still possible. ──────
     case "OWN_POOL":
       return "You are in this pool as a learner, so another partner teaches it. To teach it yourself, leave the pool first.";

@@ -85,6 +85,7 @@ export default function NewCampaignForm({ verticals, defaultTitle, defaultVertic
   const [free, setFree] = useState(false);
   const [priceRupees, setPriceRupees] = useState("1000");
   const [floorLearners, setFloorLearners] = useState(5);
+  const [mentorSlots, setMentorSlots] = useState(1);
   const [expiresInDays, setExpiresInDays] = useState(30);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -108,6 +109,7 @@ export default function NewCampaignForm({ verticals, defaultTitle, defaultVertic
           perLearnerPaise,
           viabilityPaise,
           floorLearners,
+          mentorSlots,
           expiresInDays,
         }),
       });
@@ -254,6 +256,15 @@ export default function NewCampaignForm({ verticals, defaultTitle, defaultVertic
               value={expiresInDays}
               onChange={(e) => setExpiresInDays(Number(e.target.value) || 30)} />
           </div>
+          <div>
+              <label className="label" htmlFor="mentorSlots">Learning Partner slots</label>
+            <input id="mentorSlots" className="input" type="number" min={1} max={10}
+              value={mentorSlots}
+              onChange={(e) => setMentorSlots(Number(e.target.value) || 1)} />
+            <p className="mt-1 text-sm text-muted-foreground">
+              Choose how many Learning Partners this request needs. You can ask for more before delivery starts.
+            </p>
+          </div>
         </div>
 
         {/* A preview of the pool page's own seat row, drawn from the number
@@ -272,7 +283,7 @@ export default function NewCampaignForm({ verticals, defaultTitle, defaultVertic
             floor={floorLearners}
           />
           <p className="mt-2 text-sm text-foreground">
-            You take the first seat. The rest fill as people join.
+            Your seat is included. The remaining seats fill as people join.
           </p>
         </div>
 

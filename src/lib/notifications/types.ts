@@ -25,6 +25,7 @@ export type NotificationEventType =
   | "pool_offer_received"
   | "pool_offer_chosen"
   | "pool_offer_closed"
+  | "campaign_control_offer"
   // ── Mentor verification ─────────────────────────────────────────────
   | "verification_approved"
   | "verification_rejected"
@@ -118,6 +119,7 @@ export const EVENT_CATEGORY: Record<NotificationEventType, NotificationCategory>
   pool_offer_received: "transactional",
   pool_offer_chosen: "transactional",
   pool_offer_closed: "transactional",
+  campaign_control_offer: "transactional",
   verification_approved: "transactional",
   verification_rejected: "transactional",
   session_reviewed: "transactional",

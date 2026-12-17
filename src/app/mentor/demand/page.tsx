@@ -275,11 +275,20 @@ export default async function MentorDemandPage() {
                   <Link href={`/campaigns/${c.id}`} className="font-semibold hover:text-primary">
                     {c.title}
                   </Link>
-                  <span className="text-sm font-bold">
-                    {c.perLearnerPaise === 0
-                      ? "Free"
-                      : `${rupees(c.perLearnerPaise)} each`}
-                  </span>
+                  <div className="flex items-center gap-3">
+                    <span className="text-sm font-bold">
+                      {c.perLearnerPaise === 0
+                        ? "Free"
+                        : `${rupees(c.perLearnerPaise)} each`}
+                    </span>
+                    <Link
+                      href={`/campaigns/${c.id}#offer-to-teach`}
+                      className="btn-primary btn-sm"
+                      aria-label={`Apply to teach ${c.title}`}
+                    >
+                      Apply
+                    </Link>
+                  </div>
                 </div>
                 {/* Spaced items, not a "·" run (9 Oct capture review). The
                     "N learners committed" and "₹X pooled" wording is read by

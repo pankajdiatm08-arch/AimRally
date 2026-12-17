@@ -32,6 +32,7 @@ import { changeRequestHref } from "@/lib/support/changeRequest";
 import CampaignCreatorReachCard from "@/components/campaigns/CampaignCreatorReachCard";
 import CampaignViewBeacon from "@/components/campaigns/CampaignViewBeacon";
 import { campaignCreatorInsightsOn } from "@/lib/campaigns/creatorInsights";
+import CampaignControlPanel from "./CampaignControlPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -104,8 +105,13 @@ export default async function CampaignPage({
   const campaignVerticalLabel = verticalLabel(config.verticals, campaign.verticalKey);
 
   const identity = await getIdentity();
+  // Control identities are fetched only for an authenticated viewer. The
+  // public summary intentionally never exposes them.
+  const controlRow = identity ? await data.campaigns.get(id).catch(() => null) : null;
+  const campaignOwnerId = controlRow?.campaignOwnerId ?? campaign.originatorId;
+  const teachingLeadId = controlRow?.teachingLeadId ?? campaign.mentorId;
   const joined = identity ? await data.campaigns.isMember(id, identity.userId) : false;
-  const isOriginator = identity?.userId === campaign.originatorId;
+  const isOriginator = identity?.userId === campaignOwnerId;
   // This is a marketplace-wide privacy feature, not a role-targeted surface.
   // The helper reads the root flag globally so a dual-role person cannot make
   // their own campaign's Insights card appear or disappear by switching role.
@@ -129,6 +135,11 @@ export default async function CampaignPage({
     ? await data.sessions.listForMentor(campaign.mentorId, { publicOnly: true })
     : [];
   const session = sessions.find((s) => s.campaignId === campaign.id) ?? null;
+  const pendingControlOffer = identity
+    ? (await data.campaigns.controlOffers(campaign.id).catch(() => [])).map((offer) => ({
+      id: String(offer.id), transferKind: String(offer.transfer_kind ?? "owner"), expiresAt: String(offer.expires_at ?? ""),
+    }))[0] ?? null
+    : null;
 
   const free = campaign.perLearnerPaise === 0;
   const shareRemaining = Math.max(0, campaign.floorLearners - campaign.learnerCount);
@@ -148,7 +159,7 @@ export default async function CampaignPage({
    *     has passed verification in every track.
    */
   const isMentor = Boolean(identity?.activeRoles.includes("mentor"));
-  const isAssignedMentor = Boolean(identity && campaign.mentorId === identity.userId);
+  const isAssignedMentor = Boolean(identity && teachingLeadId === identity.userId);
 
   // A paid pool member is intentionally unpaid while the pool is forming.
   // Once the partner confirms the class, 265 gives that member a reserved
@@ -524,6 +535,16 @@ export default async function CampaignPage({
           deadlinePassed={partnerView.deadlinePassed}
         />
       )}
+
+      {config.flags.enableCampaignOwnershipTransfer === true || config.flags.enableCampaignMentorReplacement === true || config.flags.enableCampaignExtensions === true ? (
+        <CampaignControlPanel
+          campaignId={campaign.id}
+          canOptOut={config.flags.enableCampaignOwnershipTransfer === true && Boolean(identity && (isOriginator || isAssignedMentor)) && !session}
+          canRequestReplacement={config.flags.enableCampaignMentorReplacement === true && Boolean(identity && (isOriginator || isAssignedMentor)) && !session}
+          canExtend={config.flags.enableCampaignExtensions === true && Boolean(identity && isOriginator) && campaign.status === "expired" && !session}
+          pendingOffer={pendingControlOffer}
+        />
+      ) : null}
 
       {faq && <PoolFaq endpoint={`/api/campaigns/${campaign.id}/faq`} initial={faq} />}
 

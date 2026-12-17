@@ -24,10 +24,12 @@
  */
 import { randomUUID } from "crypto";
 import { mockStore, type MockStore, type Row } from "./store";
-import { S_FULL, S_PAID_UPCOMING } from "./ids";
+import { S_FULL } from "./ids";
 import { DataError } from "../types";
 
-export type LearnerState = "none" | "enrolled_paid" | "waitlisted" | "refunded";
+const TEST_LAB_SESSION_ID = "testlab000000000000000000000001";
+
+export type LearnerState = "none" | "enrolled_paid" | "unpaid" | "waitlisted" | "refunded" | "expired";
 export type MentorState = "none" | "pending" | "verified" | "verified_kyc";
 
 export type CreatePersonaInput = {
@@ -42,9 +44,38 @@ function nowIso(): string {
   return new Date().toISOString();
 }
 
+function ensureTestLabSession(store: MockStore): string {
+  const now = Date.now();
+  const existing = store.rows("sessions").find((row) => row.id === TEST_LAB_SESSION_ID);
+  if (existing) {
+    // The Test Lab is an interactive local fixture, so it must be runnable
+    // immediately. Keep its production-like room/payment rules, but move the
+    // synthetic class into today's live window whenever a persona is created.
+    existing.scheduled_at = new Date(now - 5 * 60_000).toISOString();
+    existing.status = "live";
+    existing.updated_at = nowIso();
+    store.persist("sessions");
+    return TEST_LAB_SESSION_ID;
+  }
+  store.rows("sessions").push({
+    id: TEST_LAB_SESSION_ID, campaign_id: null, mentor_id: "00000000-0000-0000-0000-000000000002",
+    title: "Test Lab — payment state fixture", vertical_key: "bpsc",
+    description: "Synthetic local fixture. No real payment or payout is connected.",
+    price_paise: 99900, mode: "video", language: "en",
+    scheduled_at: new Date(now - 5 * 60_000).toISOString(), duration_minutes: 60,
+    timezone: "Asia/Kolkata", floor_learners: 1, capacity: 20, status: "confirmed",
+    meeting_link: null, completed_at: null, cancelled_reason: null,
+    created_at: nowIso(), updated_at: nowIso(), series_id: null, series_index: null,
+    engagement_kind: null, advisory_request_id: null, experience_type: null, visibility: "public",
+  } satisfies Row);
+  store.persist("sessions");
+  return TEST_LAB_SESSION_ID;
+}
+
 /** Learner-side attachment. Returns where it makes sense to land afterwards. */
 function attachLearnerState(store: MockStore, userId: string, state: LearnerState): string | null {
   if (state === "none") return null;
+  const sessionId = ensureTestLabSession(store);
 
   if (state === "waitlisted") {
     const position = store.rows("session_waitlist")
@@ -57,25 +88,34 @@ function attachLearnerState(store: MockStore, userId: string, state: LearnerStat
     return `/sessions/${S_FULL}`;
   }
 
-  // enrolled_paid and refunded both start the same way: a reserved seat and
-  // a held order, exactly what a real checkout produces.
+  // These rows deliberately mirror the production state machine, but remain
+  // inside the mock store. No gateway webhook or payment ledger is bypassed.
+  const isPaid = state === "enrolled_paid";
+  const isUnpaid = state === "unpaid";
+  const isExpired = state === "expired";
+  const isRefunded = state === "refunded";
+  const now = Date.now();
+  const reservedUntil = isUnpaid ? new Date(now + 60 * 60_000).toISOString()
+    : isExpired ? new Date(now - 60 * 60_000).toISOString() : null;
   store.rows("session_participants").push({
-    session_id: S_PAID_UPCOMING, user_id: userId, seat_status: "confirmed",
-    attended: false, joined_at: null, enrolled_at: nowIso(),
+    session_id: sessionId, user_id: userId,
+    seat_status: isPaid ? "confirmed" : isExpired || isRefunded ? "released" : "reserved",
+    reserved_until: reservedUntil, attended: false, joined_at: null, enrolled_at: nowIso(),
   } satisfies Row);
   store.persist("session_participants");
 
-  const session = store.rows("sessions").find((s) => s.id === S_PAID_UPCOMING);
+  const session = store.rows("sessions").find((s) => s.id === sessionId);
   const pricePaise = Number(session?.price_paise ?? 50000);
   const orderId = randomUUID();
   store.rows("payment_orders").push({
-    id: orderId, session_id: S_PAID_UPCOMING, campaign_id: null,
+    id: orderId, session_id: sessionId, campaign_id: null,
     learner_id: userId, mentor_id: session?.mentor_id ?? null, payer_user_id: userId,
     gateway_order_id: `testlab_${orderId.slice(0, 8)}`, gateway: "mock",
     amount_paise: pricePaise, platform_fee_paise: 0, mentor_amount_paise: pricePaise,
-    status: state === "refunded" ? "refunded" : "paid_held",
+    status: state === "refunded" ? "refunded" : isPaid ? "paid_held" : isExpired ? "cancelled" : "created",
     refunded_paise: state === "refunded" ? pricePaise : 0,
-    paid_at: nowIso(), released_at: null, created_at: nowIso(), updated_at: nowIso(),
+    paid_at: isPaid || state === "refunded" ? nowIso() : null,
+    released_at: isExpired || isRefunded ? nowIso() : null, created_at: nowIso(), updated_at: nowIso(),
   } satisfies Row);
   store.persist("payment_orders");
 
@@ -90,7 +130,7 @@ function attachLearnerState(store: MockStore, userId: string, state: LearnerStat
     return "/orders";
   }
 
-  return `/sessions/${S_PAID_UPCOMING}`;
+  return `/sessions/${sessionId}`;
 }
 
 /** Mentor-side attachment. Returns where it makes sense to land afterwards. */
@@ -157,6 +197,7 @@ export function createTestPersona(
 
   store.rows("profiles").push({
     id: userId, username: normalizedUsername, full_name: input.fullName.trim(),
+    test_lab_state: input.learnerState,
     email: `${normalizedUsername}@testlab.mock.local`, phone: null, phone_verified: false,
     preferred_language: "en", timezone: "Asia/Kolkata",
     active_role: wantsMentor && mentorVerified ? "mentor" : "learner",
@@ -231,9 +272,21 @@ export function listTestPersonas(store: MockStore = mockStore): TestPersonaSumma
     const circle = store.rows("learning_circle_profiles").find((row) => row.user_id === userId && row.enabled === true);
     const advisory = store.rows("advisory_requests").find((row) => row.learner_id === userId);
 
-    const learnerState: LearnerState = waitlist ? "waitlisted"
+    const explicitState = String(profile.test_lab_state ?? "");
+    // Older persisted Test Lab rows predate `profiles.test_lab_state`. Derive
+    // their visible state from the same seat/order state machine instead of
+    // showing every participant with an order as paid. This is display-only
+    // fixture metadata; it does not grant room access or change payment rows.
+    const learnerState: LearnerState = ["unpaid", "expired"].includes(explicitState)
+      ? explicitState as LearnerState
+      : waitlist ? "waitlisted"
       : order?.status === "refunded" ? "refunded"
-      : participant && order ? "enrolled_paid"
+      : participant?.seat_status === "reserved" || ["created", "pending"].includes(String(order?.status ?? ""))
+        ? "unpaid"
+      : participant?.seat_status === "released" && ["cancelled", "expired"].includes(String(order?.status ?? ""))
+        ? "expired"
+      : participant?.seat_status === "confirmed" && ["paid", "paid_held", "captured"].includes(String(order?.status ?? ""))
+        ? "enrolled_paid"
       : "none";
     const mentorState: MentorState = mentor?.verified_title
       ? mentor.kyc_status === "verified" ? "verified_kyc" : "verified"
@@ -243,7 +296,9 @@ export function listTestPersonas(store: MockStore = mockStore): TestPersonaSumma
     const reason = memberships.map((row) => String(row.status_reason ?? ""))
       .find((value) => value.startsWith("Review scenario:"));
     const scenario = reason?.slice("Review scenario:".length).trim()
-      || (circle ? "Learning-circle matching"
+      || (explicitState === "unpaid" ? "Synthetic unpaid seat — payment still required"
+        : explicitState === "expired" ? "Synthetic expired hold — seat released"
+        : circle ? "Learning-circle matching"
         : question ? "Pre-join Q&A"
         : advisory ? "Career advisory"
         : "Test Lab persona");

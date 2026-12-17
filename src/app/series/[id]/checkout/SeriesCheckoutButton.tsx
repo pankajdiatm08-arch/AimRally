@@ -259,7 +259,9 @@ export default function SeriesCheckoutButton({
            *     It reaches 1 whenever a resumed series has exactly one class
            *     still owed, which is the ordinary end of every series.
            */
-          : `Pay ${amountLabel} for ${count} class${count === 1 ? "" : "es"}`}
+          : count === 1
+            ? `Pay ${amountLabel} for 1 class`
+            : `Start payment · ${amountLabel} for ${count} classes`}
       </button>
 
       {/*

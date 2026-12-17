@@ -172,6 +172,22 @@ export async function callRpc(
       return adminSetFlagUserOverrides(store, params, uid);
     case "admin_set_flag_rollout":
       return adminSetFlagRollout(store, params, uid);
+    case "admin_campaign_control_settings":
+      return adminCampaignControlSettings(store, uid);
+    case "admin_set_campaign_control_settings":
+      return adminSetCampaignControlSettings(store, params, uid);
+    case "extend_campaign":
+      return extendCampaignMock(store, params, uid);
+    case "transfer_campaign_control":
+      return transferCampaignControlMock(store, params, uid);
+    case "request_campaign_mentor_replacement":
+      return requestCampaignMentorReplacementMock(store, params, uid);
+    case "opt_out_campaign_control":
+      return optOutCampaignControlMock(store, params, uid);
+    case "my_campaign_control_offers":
+      return myCampaignControlOffersMock(store, params, uid);
+    case "respond_campaign_control_offer":
+      return respondCampaignControlOfferMock(store, params, uid);
     case "release_expired_reservations":
       return releaseExpiredReservations(store, uid);
     case "queue_unseated_refunds":
@@ -1591,6 +1607,212 @@ function adminSetFlag(store: MockStore, params: Record<string, unknown>, uid: st
   store.persist("audit_log");
 
   return ok({ scope, key, enabled });
+}
+
+/** 312. Mock parity for the platform-scoped campaign control settings RPCs. */
+function adminCampaignControlSettings(store: MockStore, uid: string | null): RpcResult {
+  const denied = requireScope(store, uid, "platform");
+  if (denied) return denied;
+  const row = store.rows("campaign_control_settings").find((r) => Number(r.id) === 1);
+  return ok(row ?? {
+    id: 1, enabled: false, max_mentor_slots: 3, max_replacement_requests: 3,
+    max_extensions: 2, extension_days: 14, updated_by: null, updated_at: nowIso(),
+  });
+}
+
+function adminSetCampaignControlSettings(
+  store: MockStore, params: Record<string, unknown>, uid: string | null,
+): RpcResult {
+  const denied = requireScope(store, uid, "platform");
+  if (denied) return denied;
+  const reason = String(params.p_reason ?? "").trim();
+  const slots = Number(params.p_max_mentor_slots);
+  const replacements = Number(params.p_max_replacement_requests);
+  const extensions = Number(params.p_max_extensions);
+  const days = Number(params.p_extension_days);
+  if (reason.length < 10) return fail("REASON_REQUIRED");
+  if (!Number.isInteger(slots) || slots < 1 || slots > 10
+    || !Number.isInteger(replacements) || replacements < 0 || replacements > 20
+    || !Number.isInteger(extensions) || extensions < 0 || extensions > 10
+    || !Number.isInteger(days) || days < 1 || days > 90) {
+    return fail("INVALID_CAMPAIGN_CONTROL_SETTINGS");
+  }
+  const row = store.rows("campaign_control_settings").find((r) => Number(r.id) === 1)
+    ?? { id: 1 };
+  Object.assign(row, {
+    enabled: false, max_mentor_slots: slots, max_replacement_requests: replacements,
+    max_extensions: extensions, extension_days: days, updated_by: uid, updated_at: nowIso(),
+  });
+  if (!store.rows("campaign_control_settings").includes(row)) store.rows("campaign_control_settings").push(row);
+  store.persist("campaign_control_settings");
+  store.rows("audit_log").push({
+    id: store.autoId(), actor_id: uid, actor_role: "admin",
+    action: "campaign_control_settings_updated", entity_type: "platform",
+    entity_id: "00000000-0000-0000-0000-000000000000", reason,
+    metadata: { max_mentor_slots: slots, max_replacement_requests: replacements,
+      max_extensions: extensions, extension_days: days }, created_at: nowIso(),
+  });
+  store.persist("audit_log");
+  return ok(row);
+}
+
+function extendCampaignMock(store: MockStore, params: Record<string, unknown>, uid: string | null): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  const campaignId = String(params.p_campaign_id ?? "");
+  const reason = String(params.p_reason ?? "").trim();
+  if (reason.length < 10) return fail("REASON_REQUIRED");
+  const flags = featureFlagsForCurrentUser(store, { p_role: null }, uid);
+  const flag = Array.isArray(flags.data)
+    ? flags.data.find((r) => (r as Record<string, unknown>).key === "enableCampaignExtensions")
+    : null;
+  if (!flag || (flag as Record<string, unknown>).enabled !== true) return fail("FEATURE_DISABLED");
+  const campaign = store.rows("campaigns").find((r) => String(r.id) === campaignId);
+  if (!campaign) return fail("NOT_FOUND");
+  if (!isAdmin(store, uid) && String(campaign.originator_id) !== uid) return fail("FORBIDDEN");
+  if (String(campaign.status) !== "expired") return fail("CAMPAIGN_NOT_EXPIRED");
+  const settings = store.rows("campaign_control_settings").find((r) => Number(r.id) === 1) ?? {};
+  const count = Number(campaign.extension_count ?? 0);
+  const max = Number(settings.max_extensions ?? 2);
+  if (count >= max) return fail("EXTENSION_LIMIT");
+  const days = Number(settings.extension_days ?? 14);
+  const expires = new Date(Date.now() + days * 86_400_000).toISOString();
+  campaign.status = "gathering_learners";
+  campaign.expires_at = expires;
+  campaign.extension_count = count + 1;
+  campaign.updated_at = nowIso();
+  store.persist("campaigns");
+  writeAudit(store, { actor_id: uid, actor_role: "admin", action: "campaign.extended",
+    entity_type: "campaign", entity_id: campaignId, reason,
+    metadata: { extension_count: count + 1, expires_at: expires }, created_at: nowIso() });
+  return ok({ campaign_id: campaignId, expires_at: expires, extension_count: count + 1 });
+}
+
+function campaignControlFlagOn(store: MockStore, key: string, uid: string): boolean {
+  const result = featureFlagsForCurrentUser(store, { p_role: null }, uid);
+  const row = Array.isArray(result.data)
+    ? result.data.find((item) => (item as Row).key === key) as Row | undefined
+    : undefined;
+  return row?.enabled === true;
+}
+
+function transferCampaignControlMock(store: MockStore, params: Record<string, unknown>, uid: string | null): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  if (!campaignControlFlagOn(store, "enableCampaignOwnershipTransfer", uid)) return fail("FEATURE_DISABLED");
+  const campaignId = String(params.p_campaign_id ?? "");
+  const target = String(params.p_to_user_id ?? "");
+  const kind = String(params.p_kind ?? "");
+  const reason = String(params.p_reason ?? "").trim();
+  const campaign = store.rows("campaigns").find((row) => String(row.id) === campaignId);
+  if (!campaign) return fail("NOT_FOUND");
+  if (!isAdmin(store, uid) && String(campaign.campaign_owner_id ?? campaign.originator_id) !== uid) return fail("FORBIDDEN");
+  if (!['owner', 'teaching_lead'].includes(kind)) return fail("INVALID_CONTROL_KIND");
+  if (reason.length < 10) return fail("REASON_REQUIRED");
+  if (kind === "owner" && !isAdmin(store, uid)
+    && !store.rows("campaign_members").some((row) => String(row.campaign_id) === campaignId && String(row.user_id) === target)) {
+    return fail("TARGET_NOT_A_MEMBER");
+  }
+  const from = kind === "owner" ? String(campaign.campaign_owner_id ?? campaign.originator_id) : String(campaign.teaching_lead_id ?? campaign.mentor_id ?? "");
+  if (kind === "owner") campaign.campaign_owner_id = target;
+  else { campaign.teaching_lead_id = target; campaign.mentor_id = target; }
+  campaign.updated_at = nowIso();
+  store.persist("campaigns");
+  store.rows("campaign_control_transfers").push({ id: randomUUID(), campaign_id: campaignId, from_user_id: from, to_user_id: target, transfer_kind: kind, reason, created_by: uid, created_at: nowIso() });
+  store.persist("campaign_control_transfers");
+  writeAudit(store, { actor_id: uid, actor_role: "admin", action: `campaign.${kind}_transferred`, entity_type: "campaign", entity_id: campaignId, reason, metadata: { to_user_id: target }, created_at: nowIso() });
+  return ok({ campaign_id: campaignId, kind, to_user_id: target });
+}
+
+function requestCampaignMentorReplacementMock(store: MockStore, params: Record<string, unknown>, uid: string | null): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  if (!campaignControlFlagOn(store, "enableCampaignMentorReplacement", uid)) return fail("FEATURE_DISABLED");
+  const campaignId = String(params.p_campaign_id ?? "");
+  const slots = Number(params.p_requested_slots);
+  const reason = String(params.p_reason ?? "").trim();
+  const campaign = store.rows("campaigns").find((row) => String(row.id) === campaignId);
+  if (!campaign) return fail("NOT_FOUND");
+  if (!isAdmin(store, uid) && String(campaign.campaign_owner_id ?? campaign.originator_id) !== uid && String(campaign.teaching_lead_id ?? campaign.mentor_id) !== uid) return fail("FORBIDDEN");
+  const settings = store.rows("campaign_control_settings").find((row) => Number(row.id) === 1) ?? {};
+  if (!Number.isInteger(slots) || slots < 1 || slots > Number(settings.max_mentor_slots ?? 3)) return fail("MENTOR_SLOT_LIMIT");
+  if (reason.length < 10) return fail("REASON_REQUIRED");
+  const count = store.rows("campaign_mentor_replacement_requests").filter((row) => String(row.campaign_id) === campaignId && ['open', 'fulfilled'].includes(String(row.status))).length;
+  if (count >= Number(settings.max_replacement_requests ?? 3)) return fail("REPLACEMENT_LIMIT");
+  const id = randomUUID();
+  store.rows("campaign_mentor_replacement_requests").push({ id, campaign_id: campaignId, requested_by: uid, replacing_user_id: campaign.teaching_lead_id ?? campaign.mentor_id ?? null, requested_slots: slots, reason, status: "open", created_at: nowIso(), resolved_at: null });
+  store.persist("campaign_mentor_replacement_requests");
+  campaign.mentor_id = null; campaign.teaching_lead_id = null; campaign.status = "open_to_mentors"; campaign.updated_at = nowIso();
+  store.persist("campaigns");
+  return ok({ id, campaign_id: campaignId, requested_slots: slots });
+}
+
+function optOutCampaignControlMock(store: MockStore, params: Record<string, unknown>, uid: string | null): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  if (!campaignControlFlagOn(store, "enableCampaignOwnershipTransfer", uid)) return fail("FEATURE_DISABLED");
+  const campaignId = String(params.p_campaign_id ?? "");
+  const reason = String(params.p_reason ?? "").trim();
+  const campaign = store.rows("campaigns").find((row) => String(row.id) === campaignId);
+  if (!campaign) return fail("NOT_FOUND");
+  if (reason.length < 10) return fail("REASON_REQUIRED");
+  const owner = String(campaign.campaign_owner_id ?? campaign.originator_id ?? "");
+  const lead = String(campaign.teaching_lead_id ?? campaign.mentor_id ?? "");
+  if (uid === lead) {
+    const nextMentor = store.rows("campaign_partner_offers")
+      .filter((row) => String(row.campaign_id) === campaignId && ["accepted", "chosen", "selected"].includes(String(row.status)) && String(row.partner_id) !== uid)
+      .sort((a, b) => String(a.created_at).localeCompare(String(b.created_at)))[0];
+    campaign.teaching_lead_id = null; campaign.mentor_id = null; campaign.status = "open_to_mentors";
+    if (String(campaign.campaign_owner_id ?? "") === uid) campaign.campaign_owner_id = null;
+    store.persist("campaigns");
+    if (!nextMentor) return ok({ campaign_id: campaignId, offer_id: null, transferred_to: null, awaiting_acceptance: false });
+    return createCampaignControlOffer(store, campaign, uid, String(nextMentor.partner_id), "teaching_lead", reason);
+  }
+  if (uid !== owner && !isAdmin(store, uid)) return fail("FORBIDDEN");
+  const next = store.rows("payment_orders")
+    .filter((row) => String(row.campaign_id) === campaignId && ['paid_held', 'released'].includes(String(row.status)) && String(row.learner_id) !== uid)
+    .sort((a, b) => String(a.paid_at ?? a.created_at).localeCompare(String(b.paid_at ?? b.created_at)))[0];
+  const nextOwner = next ? String(next.learner_id) : null;
+  campaign.campaign_owner_id = null;
+  campaign.updated_at = nowIso();
+  store.persist("campaigns");
+  if (!nextOwner) return ok({ campaign_id: campaignId, offer_id: null, transferred_to: null, awaiting_acceptance: false });
+  return createCampaignControlOffer(store, campaign, uid, nextOwner, "owner", reason);
+}
+
+function createCampaignControlOffer(store: MockStore, campaign: Row, fromUserId: string, toUserId: string, kind: string, reason: string): RpcResult {
+  const id = randomUUID();
+  const expiresAt = new Date(Date.now() + 24 * 60 * 60_000).toISOString();
+  store.rows("campaign_control_offers").push({ id, campaign_id: campaign.id, from_user_id: fromUserId, to_user_id: toUserId, transfer_kind: kind, reason, status: "pending", expires_at: expiresAt, created_at: nowIso(), responded_at: null });
+  store.persist("campaign_control_offers");
+  const nextId = Number(store.rows("notification_log").reduce((n, row) => Math.max(n, Number(row.id) || 0), 0)) + 1;
+  store.rows("notification_log").push({ id: nextId, user_id: toUserId, event_type: "campaign_control_offer", entity_id: String(campaign.id), channel: "in_app", status: "pending", payload: { campaignId: campaign.id, offerId: id, transferKind: kind, expiresAt }, failure_reason: null, read_at: null, sent_at: null, dismissed_at: null, created_at: nowIso(), updated_at: nowIso() });
+  store.persist("notification_log");
+  return ok({ campaign_id: campaign.id, offer_id: id, transferred_to: toUserId, awaiting_acceptance: true, expires_at: expiresAt });
+}
+
+function myCampaignControlOffersMock(store: MockStore, params: Record<string, unknown>, uid: string | null): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  const campaignId = String(params.p_campaign_id ?? "");
+  return ok(store.rows("campaign_control_offers").filter((row) => String(row.campaign_id) === campaignId && String(row.to_user_id) === uid && String(row.status) === "pending" && Date.parse(String(row.expires_at)) > Date.now()));
+}
+
+function respondCampaignControlOfferMock(store: MockStore, params: Record<string, unknown>, uid: string | null): RpcResult {
+  if (!uid) return fail("UNAUTHENTICATED");
+  const offerId = String(params.p_offer_id ?? "");
+  const decision = String(params.p_decision ?? "");
+  if (!["accept", "decline"].includes(decision)) return fail("INVALID_DECISION");
+  const offer = store.rows("campaign_control_offers").find((row) => String(row.id) === offerId && String(row.to_user_id) === uid && String(row.status) === "pending");
+  if (!offer) return fail("OFFER_NOT_FOUND");
+  if (Date.parse(String(offer.expires_at)) <= Date.now()) { offer.status = "expired"; store.persist("campaign_control_offers"); return fail("OFFER_EXPIRED"); }
+  const campaign = store.rows("campaigns").find((row) => String(row.id) === String(offer.campaign_id));
+  if (!campaign) return fail("NOT_FOUND");
+  offer.status = decision === "accept" ? "accepted" : "declined"; offer.responded_at = nowIso();
+  store.persist("campaign_control_offers");
+  if (decision === "accept") {
+    if (String(offer.transfer_kind) === "owner") campaign.campaign_owner_id = uid;
+    else { campaign.teaching_lead_id = uid; campaign.mentor_id = uid; campaign.status = "mentor_accepted"; }
+    campaign.updated_at = nowIso(); store.persist("campaigns");
+    store.rows("campaign_control_transfers").push({ id: randomUUID(), campaign_id: campaign.id, from_user_id: offer.from_user_id, to_user_id: uid, transfer_kind: offer.transfer_kind, reason: offer.reason, created_by: uid, created_at: nowIso() });
+    store.persist("campaign_control_transfers");
+  }
+  return ok({ campaign_id: campaign.id, offer_id: offer.id, status: offer.status, transferred_to: decision === "accept" ? uid : null });
 }
 
 

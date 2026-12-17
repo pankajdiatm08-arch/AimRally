@@ -60,7 +60,7 @@ export default function PoolStagePanel({
 
   return (
     <section className={`card border p-5 ${tone} ${className}`} aria-label="Pool status">
-      <p className="eyebrow">Where this is</p>
+      <p className="eyebrow">Pool status</p>
       <h2 className="mt-1 text-xl font-bold leading-tight">{stage.headline}</h2>
       {showSeats && (
         <SeatFill

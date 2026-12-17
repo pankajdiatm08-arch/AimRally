@@ -169,4 +169,17 @@ describe("feature_flags seed data", () => {
       expect(row!.enabled).toBe(false);
     }
   });
+
+  it("ships campaign-control flags disabled until their end-to-end paths are enabled", () => {
+    for (const key of [
+      "enableCampaignOwnershipTransfer",
+      "enableCampaignMentorReplacement",
+      "enableCampaignExtensions",
+    ]) {
+      const row = rows.find((r) => r.key === key);
+      expect(row, `${key} missing from the seed`).toBeDefined();
+      expect(row!.rollout, `${key} must ship off`).toBe("none");
+      expect(row!.enabled).toBe(false);
+    }
+  });
 });

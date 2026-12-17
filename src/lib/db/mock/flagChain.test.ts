@@ -197,4 +197,16 @@ describe("parent flags suppress children (164)", () => {
     expect(flags.get("enablePayments")?.source).toBe("master");
     expect(flags.get("enableSomethingOff")?.enabled).toBe(false);
   });
+
+  it("honours listed include and exclude overrides without letting an excluded user in", async () => {
+    store.rows("feature_flags").push({ ...flag("enableCampaignOwnershipTransfer", false), rollout: "listed" });
+    store.rows("feature_flag_user_overrides").push(
+      { flag_key: "enableCampaignOwnershipTransfer", user_id: LEARNER, enabled: true, reason: "pilot" },
+      { flag_key: "enableCampaignOwnershipTransfer", user_id: ADMIN, enabled: false, reason: "excluded" },
+    );
+
+    expect((await resolve(LEARNER)).get("enableCampaignOwnershipTransfer")?.enabled).toBe(true);
+    expect((await resolve(ADMIN)).get("enableCampaignOwnershipTransfer")?.enabled).toBe(false);
+    expect((await resolve(null)).get("enableCampaignOwnershipTransfer")?.enabled).toBe(false);
+  });
 });

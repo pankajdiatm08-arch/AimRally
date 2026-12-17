@@ -68,4 +68,37 @@ describe("Test Lab persona factory", () => {
     expect(store.rows("learner_profiles").some((row) => row.user_id === result.userId)).toBe(false);
     expect(result.redirectTo).toBe("/mentor");
   });
+
+  it.each([
+    ["enrolled_paid", "confirmed", "paid_held"],
+    ["unpaid", "reserved", "created"],
+    ["refunded", "released", "refunded"],
+    ["expired", "released", "cancelled"],
+  ] as const)("creates an isolated %s payment fixture without gateway side effects", (state, seatStatus, orderStatus) => {
+    const store = new MockStore();
+    const result = create(store, { username: `fixture-${state}`, learnerState: state });
+    const seat = store.rows("session_participants").find((row) => row.user_id === result.userId)!;
+    const order = store.rows("payment_orders").find((row) => row.learner_id === result.userId)!;
+
+    expect(seat.seat_status).toBe(seatStatus);
+    expect(order.status).toBe(orderStatus);
+    expect(order.gateway).toBe("mock");
+    expect(order.gateway_payment_id).toBeUndefined();
+    if (state === "unpaid") expect(seat.reserved_until).toBeTruthy();
+    if (state === "expired") expect(new Date(String(seat.reserved_until)).getTime()).toBeLessThan(Date.now());
+  });
+
+  it("derives legacy saved payment personas from seat and order state", async () => {
+    const store = new MockStore();
+    create(store, { username: "legacy-unpaid", learnerState: "unpaid" });
+    create(store, { username: "legacy-expired", learnerState: "expired" });
+
+    // Simulate rows written before the explicit Test Lab state column existed.
+    for (const profile of store.rows("profiles")) delete profile.test_lab_state;
+
+    const { listTestPersonas } = await import("./testLab");
+    const byName = new Map(listTestPersonas(store).map((p) => [p.username, p.learnerState]));
+    expect(byName.get("legacy-unpaid")).toBe("unpaid");
+    expect(byName.get("legacy-expired")).toBe("expired");
+  });
 });

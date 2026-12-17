@@ -186,6 +186,13 @@ const TEMPLATES: Record<NotificationEventType, TemplateFn> = {
           `The group behind ${quotedOr(p.campaignTitle, "a learning pool")} chose another ` +
           `${terms.partnerLower} to teach it. Thank you for offering — nothing else is needed from you.`,
       },
+  campaign_control_offer: (p) => ({
+    subject: `Action needed: accept control of ${quotedOr(p.campaignTitle, "a learning pool")}`,
+    body:
+      `${str(p.fromName, "The previous owner or mentor")} nominated you to take over ` +
+      `${quotedOr(p.campaignTitle, "a learning pool")}. Accept to receive the campaign ` +
+      `editing and delivery controls, or decline to pass the offer on.`,
+  }),
 
   // ── Mentor verification ─────────────────────────────────────────────
   verification_approved: (p) => ({

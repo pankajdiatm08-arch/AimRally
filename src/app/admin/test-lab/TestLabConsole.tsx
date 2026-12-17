@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useTerms } from "@/components/terminology/TerminologyProvider";
 
 type Role = "learner" | "mentor" | "dual";
-type LearnerState = "none" | "enrolled_paid" | "waitlisted" | "refunded";
+type LearnerState = "none" | "enrolled_paid" | "unpaid" | "waitlisted" | "refunded" | "expired";
 type MentorState = "none" | "pending" | "verified" | "verified_kyc";
 type PersonaSummary = {
   userId: string; username: string; fullName: string; roles: string[]; activeRole: string;
@@ -14,8 +14,10 @@ type PersonaSummary = {
 const LEARNER_STATES: { value: LearnerState; label: string; hint: string }[] = [
   { value: "none", label: "Freshly registered", hint: "No classes, no orders — the first-run case" },
   { value: "enrolled_paid", label: "Enrolled and paid", hint: "A confirmed seat and a held order, ready to test attendance/rating" },
+  { value: "unpaid", label: "Unpaid seat", hint: "A live reservation with no captured payment; live-room access must be refused" },
   { value: "waitlisted", label: "Waitlisted", hint: "On the waitlist for a class that is genuinely full" },
   { value: "refunded", label: "Has a refund", hint: "A processed refund on a past order, ready to test the payments page" },
+  { value: "expired", label: "Expired hold", hint: "A lapsed unpaid reservation whose seat has been released" },
 ];
 const MENTOR_STATES: { value: MentorState; label: string; hint: string }[] = [
   { value: "none", label: "Registered, unverified", hint: "Cannot publish yet" },
@@ -116,9 +118,9 @@ export default function TestLabConsole({ enabled, initialPersonas }: { enabled: 
         <p className="eyebrow">Platform operations</p>
         <h1 className="mt-2 text-3xl font-bold">Test Lab</h1>
         <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-          Create a new identity in a chosen state — no manual sign-up, no manual
-          enrolment. Attached to the same fixture classes the seeded personas use,
-          so a waitlisted persona is waitlisted on a class that is genuinely full.
+          Create a synthetic identity in a chosen state — no manual sign-up, no manual
+          enrolment. Payment-state personas use a fresh local fixture; waitlisted
+          personas use a class that is genuinely full.
         </p>
       </div>
 
@@ -204,7 +206,10 @@ export default function TestLabConsole({ enabled, initialPersonas }: { enabled: 
           {created && (
             <div className="rounded-xl border border-success/30 bg-success/10 p-4">
               <p className="text-sm font-semibold text-success">
-                Created. <code className="text-xs">{created.userId}</code>
+                Test persona created
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Synthetic ID: <code>{created.userId}</code>
               </p>
               <button
                 className="btn-primary mt-3 text-sm"

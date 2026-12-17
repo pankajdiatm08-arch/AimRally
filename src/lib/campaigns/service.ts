@@ -101,6 +101,7 @@ export async function createCampaign(input: {
   viabilityPaise: number;
   floorLearners: number;
   expiresInDays: number;
+  mentorSlots?: number;
   /**
    * 265. The creator's active role at creation: a partner gathering a group
    * is `mentor`, everyone else `learner`. The database refuses `mentor` from
@@ -129,6 +130,7 @@ export async function createCampaign(input: {
     perLearnerPaise: input.perLearnerPaise,
     viabilityPaise: input.viabilityPaise,
     floorLearners: input.floorLearners,
+    mentorSlots: input.mentorSlots ?? 1,
     expiresAt: addDays(now, input.expiresInDays),
     createdAt: now.toISOString(),
     origin: input.origin ?? "learner",
@@ -171,6 +173,42 @@ export async function createCampaign(input: {
   });
 
   return openToMentorsIfViable(summary);
+}
+
+/** 311. Control transfer is fail-closed and enforced again by the database RPC. */
+export async function optOutCampaignControl(input: {
+  campaignId: string;
+  reason: string;
+}): Promise<Record<string, unknown>> {
+  if (!(await isEnabled("enableCampaignOwnershipTransfer"))) {
+    throw new DataError("FEATURE_DISABLED");
+  }
+  if (input.reason.trim().length < 10) throw new DataError("VALIDATION_FAILED", "Give a reason of at least 10 characters.");
+  return store().campaigns.optOutControl(input.campaignId, input.reason.trim());
+}
+
+/** 311. A replacement request never grants payment custody or exposes shares. */
+export async function requestCampaignMentorReplacement(input: {
+  campaignId: string;
+  requestedSlots: number;
+  reason: string;
+}): Promise<Record<string, unknown>> {
+  if (!(await isEnabled("enableCampaignMentorReplacement"))) {
+    throw new DataError("FEATURE_DISABLED");
+  }
+  if (input.reason.trim().length < 10) throw new DataError("VALIDATION_FAILED", "Give a reason of at least 10 characters.");
+  return store().campaigns.requestMentorReplacement(input.campaignId, input.requestedSlots, input.reason.trim());
+}
+
+export async function extendCampaign(input: { campaignId: string; reason: string }): Promise<Record<string, unknown>> {
+  if (!(await isEnabled("enableCampaignExtensions"))) throw new DataError("FEATURE_DISABLED");
+  if (input.reason.trim().length < 10) throw new DataError("VALIDATION_FAILED", "Give a reason of at least 10 characters.");
+  return store().campaigns.extendCampaign(input.campaignId, input.reason.trim());
+}
+
+export async function respondCampaignControlOffer(input: { offerId: string; decision: "accept" | "decline" }): Promise<Record<string, unknown>> {
+  if (!(await isEnabled("enableCampaignOwnershipTransfer"))) throw new DataError("FEATURE_DISABLED");
+  return store().campaigns.respondControlOffer(input.offerId, input.decision);
 }
 
 export async function createInvite(input: {

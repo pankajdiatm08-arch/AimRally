@@ -231,6 +231,10 @@ export default {
         ]
       : [];
     const join = (...parts) => parts.flat().filter(Boolean).join(" ");
+    // Webpack's development React-refresh runtime uses eval for source maps.
+    // Keep this strictly development-only; production must retain the tighter
+    // CSP without unsafe-eval.
+    const devScriptEval = !isProd ? "'unsafe-eval'" : "";
 
     const csp = [
       "default-src 'self'",
@@ -260,7 +264,8 @@ export default {
        */
       join(
         "script-src 'self' 'unsafe-inline'",
-        "https://checkout.razorpay.com https://cdn.razorpay.com https://*.razorpay.com https://sdk.cashfree.com",
+        devScriptEval,
+        "https://checkout.razorpay.com https://cdn.razorpay.com https://*.razorpay.com https://sdk.cashfree.com https://va.vercel-scripts.com",
         rtkScript
       ),
       "style-src 'self' 'unsafe-inline'",
@@ -272,7 +277,7 @@ export default {
       // the worst place to discover an allowlist is too narrow.
       join(
         "connect-src 'self' https://formsubmit.co https://*.supabase.co wss://*.supabase.co",
-        "https://api.razorpay.com https://lumberjack.razorpay.com https://*.razorpay.com https://sdk.cashfree.com https://api.cashfree.com https://sandbox.cashfree.com",
+        "https://api.razorpay.com https://lumberjack.razorpay.com https://*.razorpay.com https://sdk.cashfree.com https://api.cashfree.com https://sandbox.cashfree.com https://va.vercel-scripts.com",
         rtkConnect,
         liveKitConnect,
         zegoConnect

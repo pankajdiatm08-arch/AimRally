@@ -53,6 +53,8 @@ export const CODE_STATUS: Record<string, number> = {
   INVITE_EXPIRED: 410,
   INVITE_LIMIT_REACHED: 429,
   ALREADY_JOINED: 409,
+  /** A control handoff cannot proceed until a paid successor exists. */
+  NO_ELIGIBLE_OWNER: 409,
   CAMPAIGN_CLOSED: 409,
 
   // ── Who teaches a pool (migration 265) ──────────────────────────────

@@ -105,12 +105,12 @@ export default function CampaignActions({
             </p>
           ) : (
             <div className="card p-5">
-              <p className="font-bold">Reserve your seat</p>
+              <p className="font-bold">Join the learning pool</p>
               <p className="mt-1 text-sm text-muted-foreground">
-                Join this pool directly from the shared link. Payment is requested only after a partner confirms the class.
+                Join directly from this link. Payment is requested only after a Learning Partner confirms the class.
               </p>
               <button type="button" className="btn-accent mt-3" disabled={busy} onClick={() => void join()}>
-                {busy ? "Reserving…" : "Join this pool"}
+                {busy ? "Joining…" : "Join pool"}
               </button>
               {error && <p role="alert" className="mt-2 text-sm font-semibold text-destructive">{error}</p>}
             </div>

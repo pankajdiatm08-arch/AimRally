@@ -250,7 +250,7 @@ export const devPersonaSchema = z.object({
   username: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._-]{2,39}$/),
   fullName: z.string().min(2).max(120),
   role: z.enum(["learner", "mentor", "dual"]),
-  learnerState: z.enum(["none", "enrolled_paid", "waitlisted", "refunded"]).default("none"),
+  learnerState: z.enum(["none", "enrolled_paid", "unpaid", "waitlisted", "refunded", "expired"]).default("none"),
   mentorState: z.enum(["none", "pending", "verified", "verified_kyc"]).default("none"),
 });
 
@@ -278,6 +278,7 @@ export const createCampaignSchema = z
     viabilityPaise: paise,
     floorLearners: z.number().int().min(1).max(100).default(3),
     expiresInDays: z.number().int().min(1).max(90).default(30),
+    mentorSlots: z.number().int().min(1).max(10).default(1),
   })
   .refine(
     (v) => v.perLearnerPaise === 0 || v.viabilityPaise > 0,

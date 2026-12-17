@@ -54,6 +54,7 @@ export async function POST(req: Request) {
       viabilityPaise: d.viabilityPaise,
       floorLearners: d.floorLearners,
       expiresInDays: d.expiresInDays,
+      mentorSlots: d.mentorSlots,
       // 265. Who started it, from the role they are acting in. The database
       // refuses `mentor` from anybody without an active partner role.
       origin: identity.activeRole === "mentor" ? "mentor" : "learner",

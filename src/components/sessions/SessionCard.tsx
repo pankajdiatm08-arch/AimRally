@@ -5,7 +5,7 @@ import DomainArtwork, { domainStyle, inferDomainFamily } from "@/components/disc
 import { classState, CLASS_STATE_LABEL } from "@/lib/sessions/classState";
 import type { SessionSummary } from "@/lib/db";
 import type { CardParts } from "@/lib/sessions/cardParts";
-import PartnerLine, { hasPartner, type CardPartner } from "./PartnerLine";
+import PartnerLine, { type CardPartner } from "./PartnerLine";
 import PartsStrip from "./PartsStrip";
 import SeatFill from "./SeatFill";
 
@@ -242,7 +242,11 @@ export default function SessionCard({
   const state = stateOf(session);
   // Keyed by the session: a class is rendered once per grid, and Live Track
   // uses its own prefix, so the id stays unique on a page showing both.
-  const partnerId = hasPartner(partner) ? `card-partner-${session.id}` : undefined;
+  // Keep this predicate server-safe. `PartnerLine` is a client component, so
+  // its exported helper cannot be called while rendering this server card.
+  const partnerId = partner && (partner.name || partner.verifiedTitle)
+    ? `card-partner-${session.id}`
+    : undefined;
 
   // Highest priority first — see BADGE_BUDGET above.
   const badges: ReactNode[] = [];

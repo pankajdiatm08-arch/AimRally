@@ -195,6 +195,10 @@ export type CampaignRow = {
   visibility?: SessionVisibility;
   /** 014. 'learner' | 'mentor'. Optional: older mock CSVs have no column. */
   origin?: string | null;
+  extension_count?: number;
+  campaign_owner_id?: string | null;
+  teaching_lead_id?: string | null;
+  mentor_slots?: number;
 };
 
 export type CampaignMemberRow = {

@@ -52,6 +52,10 @@ const TABLES = [
   "notification_preferences",
   "notification_settings",
   "campaigns",
+  "campaign_control_settings",
+  "campaign_control_transfers",
+  "campaign_control_offers",
+  "campaign_mentor_replacement_requests",
   "campaign_members",
   "campaign_invites",
   "campaign_waiting_resources",
@@ -478,6 +482,26 @@ export const TABLE_SCHEMAS: Record<TableName, ColumnSchema[]> = {
     // 014 + 265. Who started it: 'learner' or 'mentor'. Declared, or
     // `persist()` would drop the value the app now writes.
     col("origin"),
+    col("extension_count", "number"),
+    col("campaign_owner_id"), col("teaching_lead_id"), col("mentor_slots", "number"),
+  ],
+  campaign_control_settings: [
+    col("id", "number"), col("enabled", "boolean"), col("max_mentor_slots", "number"),
+    col("max_replacement_requests", "number"), col("max_extensions", "number"),
+    col("extension_days", "number"), col("updated_by"), col("updated_at"),
+  ],
+  campaign_control_transfers: [
+    col("id"), col("campaign_id"), col("from_user_id"), col("to_user_id"),
+    col("transfer_kind"), col("reason"), col("created_by"), col("created_at"),
+  ],
+  campaign_control_offers: [
+    col("id"), col("campaign_id"), col("from_user_id"), col("to_user_id"),
+    col("transfer_kind"), col("reason"), col("status"), col("expires_at"),
+    col("created_at"), col("responded_at"),
+  ],
+  campaign_mentor_replacement_requests: [
+    col("id"), col("campaign_id"), col("requested_by"), col("replacing_user_id"),
+    col("requested_slots", "number"), col("reason"), col("status"), col("created_at"), col("resolved_at"),
   ],
   campaign_partner_offers: [
     col("id"), col("campaign_id"), col("partner_id"), col("outline"), col("status"),
@@ -2277,6 +2301,9 @@ const SEED_DATA: Record<TableName, Row[]> = {
     // because a pool has two sides, so the audiences are an explicit `false`
     // that does not apply — 241's model.
     { key: "enablePoolPartnerChoice", enabled: false, rollout: "none", description: "The person who started a learning pool chooses who teaches it. Verified partners offer to teach an open pool with their plan, the creator can invite a partner by username, and the creator picks one offer - which locks the price exactly as accepting does. Off, the first verified partner to accept takes the pool, as before. Read for the whole platform, because a pool has two sides: the audience switches do not apply.", updated_by: null, updated_at: SEED_TIME, label: "The pool's creator chooses its partner", category: "learning", risk_level: "medium", lifecycle: "beta", learner_enabled: false, mentor_enabled: false, anonymous_enabled: false, is_guardrail: false, is_connected: true },
+    { key: "enableCampaignOwnershipTransfer", enabled: false, rollout: "none", description: "Allow audited campaign ownership and teaching-lead transfer before delivery starts.", updated_by: null, updated_at: SEED_TIME, label: "Campaign ownership transfer", category: "learning", risk_level: "high", lifecycle: "beta", learner_enabled: false, mentor_enabled: false, anonymous_enabled: false, is_guardrail: true, is_connected: true },
+    { key: "enableCampaignMentorReplacement", enabled: false, rollout: "none", description: "Allow controlled mentor replacement requests before a class starts.", updated_by: null, updated_at: SEED_TIME, label: "Campaign mentor replacement", category: "learning", risk_level: "high", lifecycle: "beta", learner_enabled: false, mentor_enabled: false, anonymous_enabled: false, is_guardrail: true, is_connected: true },
+    { key: "enableCampaignExtensions", enabled: false, rollout: "none", description: "Allow eligible campaign owners to extend an unfilled campaign within admin limits.", updated_by: null, updated_at: SEED_TIME, label: "Campaign extensions", category: "learning", risk_level: "medium", lifecycle: "beta", learner_enabled: false, mentor_enabled: false, anonymous_enabled: false, is_guardrail: true, is_connected: true },
     // 241. Three switches, all shipping off (`rollout: "none"`), audiences an
     // explicit `false`: src/lib/ai/flags.ts reads them PLATFORM-WIDE, as the
     // sweeps read a flag, so audiences do not apply. The two children are
@@ -2386,6 +2413,13 @@ const SEED_DATA: Record<TableName, Row[]> = {
     { id: 1, retention_days: 5, max_per_user: 5, updated_by: null, updated_at: SEED_TIME },
   ],
   campaigns: [],
+  campaign_control_settings: [
+    { id: 1, enabled: false, max_mentor_slots: 3, max_replacement_requests: 3,
+      max_extensions: 2, extension_days: 14, updated_by: null, updated_at: SEED_TIME },
+  ],
+  campaign_control_transfers: [],
+  campaign_control_offers: [],
+  campaign_mentor_replacement_requests: [],
   campaign_members: [],
   campaign_invites: [],
   // 265. Empty: offers exist only once the switch is on and a partner offers.

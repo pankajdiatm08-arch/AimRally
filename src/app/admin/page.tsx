@@ -90,6 +90,9 @@ export default async function AdminIndexPage() {
         {total} staff screens. Each one checks its own scope and will tell you if you are
         missing it — nothing here is hidden based on who you are.
       </p>
+      <Link href="/admin/campaign-controls" className="btn-ghost mt-4 inline-flex text-sm">
+        Campaign controls
+      </Link>
 
       <AdminConsoleDirectory
         groups={groups}

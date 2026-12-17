@@ -40,6 +40,9 @@ const toCampaign = (r: CampaignRow): Campaign => ({
   // 014's column is NOT NULL DEFAULT 'learner', so a row without it (an
   // older mock CSV) is a learner's request — the default, not a guess.
   origin: r.origin === "mentor" ? "mentor" : "learner",
+  campaignOwnerId: r.campaign_owner_id ?? null,
+  teachingLeadId: r.teaching_lead_id ?? null,
+  mentorSlots: r.mentor_slots,
 });
 
 const str = (v: unknown): string => (v == null ? "" : String(v));
@@ -345,7 +348,7 @@ export function campaignsRepo(client: ClientGetter) {
 
   async function getRow(campaignId: string): Promise<Campaign | null> {
     const sb = await client();
-    const { data } = await sb.from("campaigns").select("*").eq("id", campaignId).maybeSingle();
+    const { data } = await sb.from("campaigns").select("id,originator_id,title,vertical_key,description,per_learner_paise,viability_paise,floor_learners,status,mentor_id,mentor_outline,expires_at,created_at,visibility,origin").eq("id", campaignId).maybeSingle();
     const row = asRow<CampaignRow>(data);
     return row ? toCampaign(row) : null;
   }
@@ -360,6 +363,7 @@ export function campaignsRepo(client: ClientGetter) {
       perLearnerPaise: number;
       viabilityPaise: number;
       floorLearners: number;
+      mentorSlots?: number;
       expiresAt: string;
       createdAt: string;
       /** 265. From the creator's active role. The database refuses `mentor` from a non-partner. */
@@ -378,6 +382,7 @@ export function campaignsRepo(client: ClientGetter) {
         per_learner_paise: input.perLearnerPaise,
         viability_paise: input.viabilityPaise,
         floor_learners: input.floorLearners,
+        mentor_slots: input.mentorSlots ?? 1,
         status: "gathering_learners",
         expires_at: input.expiresAt,
         origin: input.origin ?? "learner",
@@ -568,7 +573,10 @@ export function campaignsRepo(client: ClientGetter) {
       if (tracks.length === 0) return [];
       let query = sb
         .from("campaigns")
-        .select("*")
+        // Public discovery must remain an allow-list projection. In particular,
+        // never expose campaign_owner_id/teaching_lead_id or other control
+        // fields added by campaign-control migrations to anonymous readers.
+        .select("id,originator_id,title,vertical_key,description,per_learner_paise,viability_paise,floor_learners,status,mentor_id,mentor_outline,expires_at,created_at,visibility,origin")
         .eq("status", status)
         .eq("visibility", "public")
         .in("vertical_key", tracks);
@@ -699,6 +707,76 @@ export function campaignsRepo(client: ClientGetter) {
       });
       assertOk(error);
       return String(data) as CampaignStatus;
+    },
+
+    async optOutControl(campaignId: string, reason: string): Promise<Record<string, unknown>> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("opt_out_campaign_control", {
+        p_campaign_id: campaignId,
+        p_reason: reason,
+      });
+      assertOk(error);
+      return (data ?? {}) as Record<string, unknown>;
+    },
+
+    async controlOffers(campaignId: string): Promise<Record<string, unknown>[]> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("my_campaign_control_offers", { p_campaign_id: campaignId });
+      assertOk(error);
+      return Array.isArray(data) ? data as Record<string, unknown>[] : [];
+    },
+
+    async respondControlOffer(offerId: string, decision: "accept" | "decline"): Promise<Record<string, unknown>> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("respond_campaign_control_offer", { p_offer_id: offerId, p_decision: decision });
+      assertOk(error);
+      return (data ?? {}) as Record<string, unknown>;
+    },
+
+    async requestMentorReplacement(
+      campaignId: string, requestedSlots: number, reason: string,
+    ): Promise<Record<string, unknown>> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("request_campaign_mentor_replacement", {
+        p_campaign_id: campaignId,
+        p_requested_slots: requestedSlots,
+        p_reason: reason,
+      });
+      assertOk(error);
+      return (data ?? {}) as Record<string, unknown>;
+    },
+
+    async extendCampaign(campaignId: string, reason: string): Promise<Record<string, unknown>> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("extend_campaign", { p_campaign_id: campaignId, p_reason: reason });
+      assertOk(error);
+      return (data ?? {}) as Record<string, unknown>;
+    },
+
+    async controlSettings(): Promise<Record<string, unknown>> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("admin_campaign_control_settings");
+      assertOk(error);
+      return (data ?? {}) as Record<string, unknown>;
+    },
+
+    async updateControlSettings(input: {
+      maxMentorSlots: number;
+      maxReplacementRequests: number;
+      maxExtensions: number;
+      extensionDays: number;
+      reason: string;
+    }): Promise<Record<string, unknown>> {
+      const sb = await client();
+      const { data, error } = await sb.rpc("admin_set_campaign_control_settings", {
+        p_max_mentor_slots: input.maxMentorSlots,
+        p_max_replacement_requests: input.maxReplacementRequests,
+        p_max_extensions: input.maxExtensions,
+        p_extension_days: input.extensionDays,
+        p_reason: input.reason,
+      });
+      assertOk(error);
+      return (data ?? {}) as Record<string, unknown>;
     },
 
     /**

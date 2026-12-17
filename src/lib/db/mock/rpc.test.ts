@@ -330,6 +330,42 @@ describe("disputes", () => {
   });
 });
 
+describe("acceptance-gated campaign control handoff", () => {
+  const campaignId = "00000000-0000-0000-0000-0000000007c1";
+  beforeEach(() => {
+    seed();
+    turnFlagOn("enableCampaignOwnershipTransfer");
+    store.rows("campaigns").push({ id: campaignId, originator_id: L1, campaign_owner_id: L1, teaching_lead_id: null, mentor_id: null, status: "gathering_learners", title: "Control handoff", updated_at: new Date().toISOString() });
+    store.rows("campaign_members").push({ campaign_id: campaignId, user_id: L1 }, { campaign_id: campaignId, user_id: L2 });
+    store.rows("payment_orders").push({ id: "00000000-0000-0000-0000-0000000007c2", campaign_id: campaignId, learner_id: L2, status: "paid_held", paid_at: ago(2), created_at: ago(2) });
+  });
+
+  it("does not transfer learner ownership until the paid learner accepts", async () => {
+    const left = await rpc("opt_out_campaign_control", { p_campaign_id: campaignId, p_reason: "I can no longer coordinate this pool." }, L1);
+    expect(left.error).toBeNull();
+    expect(store.rows("campaigns").find((r) => r.id === campaignId)?.campaign_owner_id).toBeNull();
+    const offer = store.rows("campaign_control_offers")[0]!;
+    expect(offer.to_user_id).toBe(L2);
+    const accepted = await rpc("respond_campaign_control_offer", { p_offer_id: offer.id, p_decision: "accept" }, L2);
+    expect(accepted.error).toBeNull();
+    expect(store.rows("campaigns").find((r) => r.id === campaignId)?.campaign_owner_id).toBe(L2);
+  });
+
+  it("removes a mentor lead immediately and offers accepted co-mentor control", async () => {
+    turnFlagOn("enableCampaignMentorReplacement");
+    store.rows("campaigns").find((r) => r.id === campaignId)!.teaching_lead_id = MENTOR;
+    store.rows("campaigns").find((r) => r.id === campaignId)!.mentor_id = MENTOR;
+    store.rows("campaign_partner_offers").push({ id: "offer", campaign_id: campaignId, partner_id: MENTOR3, status: "accepted", created_at: ago(1) });
+    const left = await rpc("opt_out_campaign_control", { p_campaign_id: campaignId, p_reason: "I need to step away from teaching." }, MENTOR);
+    expect(left.error).toBeNull();
+    expect(store.rows("campaigns").find((r) => r.id === campaignId)?.teaching_lead_id).toBeNull();
+    const offer = store.rows("campaign_control_offers")[0]!;
+    const accepted = await rpc("respond_campaign_control_offer", { p_offer_id: offer.id, p_decision: "accept" }, MENTOR3);
+    expect(accepted.error).toBeNull();
+    expect(store.rows("campaigns").find((r) => r.id === campaignId)?.teaching_lead_id).toBe(MENTOR3);
+  });
+});
+
 /**
  * ═══════════════════════════════════════════════════════════════════════
  *  255 — A MILESTONE CANNOT BE DELIVERED BEFORE ITS CLASS RUNS
