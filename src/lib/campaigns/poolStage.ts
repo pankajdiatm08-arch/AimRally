@@ -111,8 +111,8 @@ export function poolStage(input: PoolStageInput): PoolStageView {
       done: input.viable,
     },
     {
-      label: "A verified partner is taking it on",
-      pending: "Waiting for a verified partner to take it on",
+      label: "A Learning Partner is taking it on",
+      pending: "Waiting for a Learning Partner to accept",
       done: hasPartner,
     },
     {
@@ -165,7 +165,7 @@ export function poolStage(input: PoolStageInput): PoolStageView {
         headline: `${input.learnerCount} learners ready`,
         // Deliberately not "we are looking for a mentor" — that sounds like
         // nothing is happening. It states the actual pending event.
-        nextStep: "Enough people have joined. Verified partners can now take it on." };
+        nextStep: "Enough people have joined. A Learning Partner can now review and accept it." };
 
     case "gathering":
     default:

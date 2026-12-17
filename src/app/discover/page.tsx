@@ -236,7 +236,8 @@ export default async function Discover({
   // collapsed series is still that many classes.
   const resultSummary =
     `${visibleSessions.length} ${visibleSessions.length === 1 ? runtimeTerms.classLower : runtimeTerms.classesLower} and ` +
-    `${visibleCampaigns.length} ${visibleCampaigns.length === 1 ? runtimeTerms.poolLower : runtimeTerms.poolsLower} shown`;
+    `Showing ${visibleSessions.length} ${visibleSessions.length === 1 ? runtimeTerms.classLower : runtimeTerms.classesLower} and ` +
+    `${visibleCampaigns.length} ${visibleCampaigns.length === 1 ? runtimeTerms.poolLower : runtimeTerms.poolsLower}`;
 
   // ⚠️  K1. "Nothing published at all" and "your filter excluded it" are
   //     different situations needing different copy. Telling a learner on a

@@ -249,7 +249,7 @@ export default function CampaignCard({ campaign, verticalLabel }: { campaign: Ca
         meetsFloor={matched}
         label={
           <>
-            {gate.joined} {gate.joined === 1 ? terms.learnerLower : terms.learnersLower} committed
+            {gate.joined} {gate.joined === 1 ? terms.learnerLower : terms.learnersLower} joined
             {/* "Ready" after "committed" is read by probe-owner-search-suites S8 B8. */}
             {campaign.viable && <span className="ml-2 font-semibold text-forming-deep">Ready</span>}
           </>

@@ -225,7 +225,7 @@ export default async function CampaignPage({
   const originLabel = await data.campaigns.get(campaign.id)
     .then((row) => row?.origin === "mentor"
       ? `started by a ${terms.partnerLower}`
-      : row?.origin === "learner" ? "learner requested" : null)
+      : row?.origin === "learner" ? "requested by learners" : null)
     .catch(() => null);
 
   // 265: the creator's side — offers, the choice, and invitations.
@@ -435,7 +435,7 @@ export default async function CampaignPage({
           note={
             poolIsOver
               ? "not charged"
-              : free ? "no payment step" : "same for everyone"
+              : free ? "no payment step" : "per learner"
           }
         />
         {/*

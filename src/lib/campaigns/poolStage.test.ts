@@ -37,7 +37,7 @@ describe("poolStage tells one story, in order", () => {
     expect(v.headline).toBe("8 learners ready");
     // Never "we are looking for a mentor" — that sounds like nothing is
     // happening to somebody who has just committed money.
-    expect(v.nextStep).toMatch(/can now take it on/);
+    expect(v.nextStep).toMatch(/can now review and accept it/);
   });
 
   it("matched: names who accepted", () => {
