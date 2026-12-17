@@ -46,10 +46,14 @@ export default async function ProfileSettingsPage({
   const identity = await getIdentity();
   const isPartner = identity?.activeRoles.includes("mentor") ?? false;
   const params = await searchParams;
-  const campaignReturnPath = params.setup === "username"
-    && await isEnabled("enableCampaignRequestAuthReturn")
-    ? campaignRequestReturnPath(params.next)
-    : null;
+  const setupReturnPath = params.setup === "username" && params.next === "/join/mentor"
+    ? "/join/mentor"
+    : params.setup === "username" && params.next === "/join/learner"
+      ? "/join/learner"
+      : params.setup === "username"
+        && await isEnabled("enableCampaignRequestAuthReturn")
+        ? campaignRequestReturnPath(params.next)
+        : null;
 
   return (
     /*
@@ -69,7 +73,7 @@ export default async function ProfileSettingsPage({
         description="How you appear to others, how they find you, and what you are learning right now."
       />
       <PhotoEditor />
-      <ProfileFocusEditor campaignReturnPath={campaignReturnPath} />
+      <ProfileFocusEditor campaignReturnPath={setupReturnPath} />
       {/* Untitled, and `empty:hidden` because PersonalizationSetting renders
           nothing at all while its admin switch is off — an empty tinted box
           would be a hole in the page. */}

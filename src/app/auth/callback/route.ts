@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { completeSignIn, endSession, safeNext } from "@/lib/auth/session";
-import { needsProfileSetup, PROFILE_SETUP_PATH } from "@/lib/auth/profileSetup";
+import { needsProfileSetup } from "@/lib/auth/profileSetup";
 import { campaignRequestAuthDestinationForUser } from "@/lib/auth/campaignRequestReturn";
 import { serviceStore } from "@/lib/db";
 
@@ -89,8 +89,7 @@ export async function GET(req: Request) {
       if (q.get("type") !== "recovery") {
         const profile = await serviceStore().identity.getProfile(outcome.userId);
         if (needsProfileSetup(profile)) {
-          const setup = new URL(PROFILE_SETUP_PATH, url.origin);
-          setup.searchParams.set("setup", "username");
+          const setup = new URL("/onboarding/role", url.origin);
           if (destination !== "/") setup.searchParams.set("next", destination);
           return NextResponse.redirect(setup);
         }

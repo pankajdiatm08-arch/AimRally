@@ -25,6 +25,7 @@ export default async function SignupPage({
   searchParams: Promise<{ next?: string }>;
 }) {
   const { next } = await searchParams;
+  const passwordEnabled = await isEnabled("enableEmailPasswordLogin");
   const requestedCampaignPath = campaignRequestReturnPath(next);
   const preserveCampaignRequest = requestedCampaignPath !== null
     && await isEnabled("enableCampaignRequestAuthReturn");
@@ -114,7 +115,7 @@ export default async function SignupPage({
         </PageHeader>
         <div className="min-w-0">
           <SectionPanel tone="brand">
-            <SignupForm campaignReturnPath={campaignReturnPath} />
+            <SignupForm campaignReturnPath={campaignReturnPath} passwordEnabled={passwordEnabled} />
           </SectionPanel>
         </div>
       </div>

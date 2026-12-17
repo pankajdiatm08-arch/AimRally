@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { brand } from "@/config/brand";
+import { MIN_PASSWORD_LENGTH, sendMagicLink, signUpWithPassword } from "@/lib/auth/browser";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";
 import FormError from "@/components/common/FormError";
 
@@ -38,10 +39,11 @@ import FormError from "@/components/common/FormError";
  *     LinkedIn uses between "create account" and "build your profile".
  */
 export default function SignupForm({
-  campaignReturnPath = null,
+  campaignReturnPath = null, passwordEnabled = false,
 }: {
   /** A server-vetted pool request to resume after account creation. */
   campaignReturnPath?: string | null;
+  passwordEnabled?: boolean;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -50,6 +52,11 @@ export default function SignupForm({
   const [fullName, setFullName] = useState("");
   const [username, setUsername] = useState("");
   const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [method, setMethod] = useState<"phone" | "email" | "password">("phone");
+  const [password, setPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [emailSent, setEmailSent] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
@@ -101,11 +108,13 @@ export default function SignupForm({
    *     verification — it never replaces the learner. The copy says so rather
    *     than implying a choice of account type that does not exist.
    */
-  const intentFromUrl = campaignReturnPath
+  const intentFromUrl: "learn" | "teach" | null = campaignReturnPath
     ? "learn"
-    : params.get("next")?.startsWith("/join/mentor") ? "teach" : "learn";
-  const [intent, setIntent] = useState<"learn" | "teach">(intentFromUrl);
-  const next = campaignReturnPath ?? (intent === "teach" ? "/join/mentor" : "/join/learner");
+    : params.get("next")?.startsWith("/join/mentor")
+      ? "teach"
+      : params.get("next")?.startsWith("/join/learner") ? "learn" : null;
+  const [intent, setIntent] = useState<"learn" | "teach" | null>(intentFromUrl);
+  const next = campaignReturnPath ?? (intent === "teach" ? "/join/mentor" : intent === "learn" ? "/join/learner" : null);
   const loginHref = campaignReturnPath ? `/login?next=${encodeURIComponent(campaignReturnPath)}` : "/login";
   const phoneLoginHref = campaignReturnPath ? `/login/phone?next=${encodeURIComponent(campaignReturnPath)}` : "/login/phone";
 
@@ -120,6 +129,8 @@ export default function SignupForm({
    */
   const usernameInvalid = username.trim().length > 0 && !usernameOk;
   const phoneOk = phone.trim().length >= 8;
+  const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
+  const passwordOk = password.length >= MIN_PASSWORD_LENGTH && password === passwordConfirmation;
 
   async function sendCode() {
     if (inFlight.current) return;
@@ -128,6 +139,19 @@ export default function SignupForm({
     setErr("");
     setHasAccount(false);
     try {
+      if (method === "password") {
+        const result = await signUpWithPassword(email.trim(), password, passwordEnabled, next ?? "/join/learner");
+        if (result.error) setErr(result.error);
+        else if (result.needsEmailConfirmation) setEmailSent(true);
+        else window.location.href = next ?? "/join/learner";
+        return;
+      }
+      if (method === "email") {
+        const message = await sendMagicLink(email.trim(), next ?? "/join/learner");
+        if (message) setErr(message);
+        else setEmailSent(true);
+        return;
+      }
       const res = await fetch("/api/auth/phone-signup/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -208,7 +232,7 @@ export default function SignupForm({
             </div>
           ) : (
           <fieldset className="mt-4">
-            <legend className="label">What brings you here?</legend>
+            <legend className="label">What brings you here? <span className="text-destructive">*</span></legend>
             <div className="mt-1 grid grid-cols-2 gap-2">
               {([
                 { value: "learn" as const, label: "I want to learn" },
@@ -240,7 +264,9 @@ export default function SignupForm({
             <p className="mt-1.5 text-sm text-muted-foreground">
               {intent === "teach"
                 ? "Once your account exists, we take you to set up teaching. You can still learn here too."
-                : "You can offer to teach later without making a second account."}
+                : intent === "learn"
+                  ? "You can offer to teach later without making a second account."
+                  : "Choose one to continue. You can add the other role later without making a second account."}
             </p>
           </fieldset>
           )}
@@ -294,33 +320,57 @@ export default function SignupForm({
             )}
           </div>
 
-          <div className="mt-4">
-            <label className="label" htmlFor="signup-phone">Your mobile number</label>
-            <input
-              id="signup-phone"
-              className="input"
-              inputMode="tel"
-              autoComplete="tel"
-              /* Cannot be allocated in India, unlike a 9xxxx example, which
-                 may well belong to a real person. Same convention as
-                 `PhoneSignInForm`, `JoinMentorForm` and `RecoverForm`. */
-              placeholder="+91 00000 00000"
-              value={phone}
-              onChange={(e) => { setPhone(e.target.value); setHasAccount(false); }}
-            />
-            <p className="mt-1 text-sm text-muted-foreground">
-              We send a 6-digit code to confirm it. You will sign in with it
-              later.
-            </p>
-          </div>
+          <fieldset className="mt-4">
+            <legend className="label">How should we confirm you?</legend>
+            <div className="mt-1 grid grid-cols-2 gap-2">
+              {([
+                { value: "phone" as const, label: "Mobile number" },
+                { value: "email" as const, label: "Email link" },
+                ...(passwordEnabled ? [{ value: "password" as const, label: "Email + password" }] : []),
+              ]).map((o) => (
+                <button key={o.value} type="button" aria-pressed={method === o.value}
+                  onClick={() => { setMethod(o.value); setEmailSent(false); setErr(""); }}
+                  className={`min-h-[2.75rem] rounded-xl border px-3 py-2 text-sm font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${method === o.value ? "border-primary bg-accent text-accent-foreground" : "border-input bg-card text-foreground hover:border-primary"}`}>
+                  {o.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
 
-          <button
-            className="btn-primary mt-5 w-full"
-            onClick={() => void sendCode()}
-            disabled={busy || !nameOk || !usernameOk || !phoneOk}
-          >
-            {busy ? "Sending…" : "Send me a code"}
-          </button>
+          {method === "phone" ? (
+            <div className="mt-4">
+              <label className="label" htmlFor="signup-phone">Your mobile number</label>
+              <input id="signup-phone" className="input" inputMode="tel" autoComplete="tel"
+                placeholder="+91 00000 00000" value={phone}
+                onChange={(e) => { setPhone(e.target.value); setHasAccount(false); }} />
+              <p className="mt-1 text-sm text-muted-foreground">We send a 6-digit code to confirm it. You will sign in with it later.</p>
+            </div>
+          ) : (
+            <div className="mt-4">
+              <label className="label" htmlFor="signup-email">Your email address</label>
+              <input id="signup-email" className="input" type="email" autoComplete="email"
+                placeholder="you@example.com" value={email}
+                onChange={(e) => { setEmail(e.target.value); setEmailSent(false); }} />
+              <p className="mt-1 text-sm text-muted-foreground">{method === "password" ? "Use this email to sign in with your password later." : "We email you a secure sign-in link. You can use it to return to AimRally later."}</p>
+            </div>
+          )}
+
+          {method === "password" && (
+            <div className="mt-4 space-y-4">
+              <div><label className="label" htmlFor="signup-password">Password</label><input id="signup-password" className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} /></div>
+              <div><label className="label" htmlFor="signup-password-confirm">Confirm password</label><input id="signup-password-confirm" className="input" type="password" autoComplete="new-password" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} /></div>
+              <p className="text-sm text-muted-foreground">Your password is handled by Supabase Auth and is never stored in AimRally tables.</p>
+            </div>
+          )}
+
+          {emailSent ? (
+            <p role="status" className="notice-info mt-5">Check your email for a secure sign-in link. After you open it, choose your setup path.</p>
+          ) : (
+            <button className="btn-primary mt-5 w-full" onClick={() => void sendCode()}
+              disabled={busy || !intent || !nameOk || !usernameOk || (method === "phone" ? !phoneOk : !emailOk || (method === "password" && !passwordOk))}>
+              {busy ? "Sending…" : method === "phone" ? "Send me a code" : method === "password" ? "Create account" : "Email me a sign-in link"}
+            </button>
+          )}
 
           {hasAccount && (
             <div role="alert" className="notice-info mt-4 p-4">
