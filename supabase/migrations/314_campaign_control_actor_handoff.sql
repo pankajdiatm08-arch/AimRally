@@ -1,6 +1,7 @@
 -- 314 — complete control handoff invariants for the campaign-control flow.
 -- This migration only tightens the existing 311–313 model; it does not add a
 -- second flag or a second ownership system.
+
 -- A former originator/mentor must not retain write access after handoff.
 drop policy if exists campaigns_owner_update on public.campaigns;
 create policy campaigns_owner_update on public.campaigns
