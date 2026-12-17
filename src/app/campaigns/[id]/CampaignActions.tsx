@@ -56,7 +56,7 @@ export default function CampaignActions({
             Join as learner
           </a>
           <a href={`/login?next=${encodeURIComponent(`/campaigns/${campaignId}#offer-to-teach`)}`} className="btn-ghost inline-flex">
-            Review as Learning Partner
+            Take this pool on
           </a>
         </div>
       </div>
@@ -126,7 +126,7 @@ export default function CampaignActions({
               </button>
               {mentorReviewAvailable && (
                 <a href="#offer-to-teach" className="btn-ghost ml-2 mt-3 inline-flex">
-                  Review as Learning Partner
+                  Take this pool on
                 </a>
               )}
               {error && <p role="alert" className="mt-2 text-sm font-semibold text-destructive">{error}</p>}
