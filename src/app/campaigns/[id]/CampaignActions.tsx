@@ -9,7 +9,7 @@ import InviteLinkMint from "./InviteLinkMint";
 import type { CampaignStatus } from "@/lib/db";
 
 export default function CampaignActions({
-  campaignId, status, joined, canInvite, signedIn, hasSession,
+  campaignId, status, joined, canInvite, signedIn, hasSession, payNowHref,
 }: {
   campaignId: string;
   status: CampaignStatus;
@@ -17,6 +17,8 @@ export default function CampaignActions({
   canInvite: boolean;
   signedIn: boolean;
   hasSession: boolean;
+  /** Existing paid pool member still has a reserved, unpaid seat. */
+  payNowHref?: string | null;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -80,7 +82,17 @@ export default function CampaignActions({
             Now typed, so a misspelt status fails to compile. "Full" was also
             wrong: an accepted pool is closed to new members, not full.
       */}
-      {hasSession ? null : status === "mentor_accepted" ? (
+      {hasSession ? (
+        payNowHref ? (
+          <div className="card border-primary/30 bg-primary/5 p-5">
+            <p className="font-bold">Your class is ready</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Complete payment to keep your seat. Your partner has already confirmed the class.
+            </p>
+            <a href={payNowHref} className="btn-primary mt-3 inline-flex">Pay now</a>
+          </div>
+        ) : null
+      ) : status === "mentor_accepted" ? (
         <p className="rounded-xl border border-success/30 bg-success/10 p-4 text-sm font-semibold text-success">
           {joined ? "You’re in. " : ""}A {terms.partnerLower} is taking this pool on — no more{" "}
           {terms.learnersLower} can join.

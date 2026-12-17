@@ -150,6 +150,22 @@ export default async function CampaignPage({
   const isMentor = Boolean(identity?.activeRoles.includes("mentor"));
   const isAssignedMentor = Boolean(identity && campaign.mentorId === identity.userId);
 
+  // A paid pool member is intentionally unpaid while the pool is forming.
+  // Once the partner confirms the class, 265 gives that member a reserved
+  // seat and a payment window. Keep the payment handoff visible on this page
+  // instead of forcing the learner to find it one screen deeper.
+  const poolMemberHold = identity && session && joined && !isAssignedMentor
+    ? await data.sessions.myHold(session.id, identity.userId).catch(() => null)
+    : null;
+  const poolMemberOrder = identity && session && joined && !isAssignedMentor
+    ? await data.payments.orderForSession(session.id, identity.userId).catch(() => null)
+    : null;
+  const payableOrderStates = new Set(["created", "attempted", "failed"]);
+  const payNowHref = session && !free && poolMemberHold?.seatStatus === "reserved"
+    && (!poolMemberOrder || payableOrderStates.has(poolMemberOrder.status))
+    ? `/sessions/${session.id}/checkout`
+    : null;
+
   /*
    * ⚠️  265: THE PAGE ASKS THE DATABASE WHO MAY TEACH THIS POOL.
    *
@@ -441,6 +457,7 @@ export default async function CampaignPage({
         canInvite={joined || isOriginator}
         signedIn={Boolean(identity)}
         hasSession={Boolean(session)}
+        payNowHref={payNowHref}
       />
 
       {campaignInsightsEnabled && isOriginator && (
