@@ -99,6 +99,7 @@ export const EVENT_TONE: Record<NotificationEventType, NotificationTone> = {
   // chosen is not something that went wrong for the reader.
   pool_partner_invited: "neutral",
   pool_offer_closed: "neutral",
+  campaign_control_offer: "neutral",
   session_reviewed: "neutral",
   session_rescheduled: "neutral",
   join_request_received: "neutral",
