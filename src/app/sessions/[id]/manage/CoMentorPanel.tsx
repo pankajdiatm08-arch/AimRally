@@ -177,7 +177,7 @@ export default function CoMentorPanel({
       tone="brand"
       icon={Handshake}
       title="Co-teaching"
-      description={<>A second verified {terms.partnerLower} shares the class and a fixed share of every learner&apos;s payment. You keep {pct(leadShareBps)}.</>}
+      description={<>A second eligible {terms.partnerLower} shares the class and a fixed share of every learner&apos;s payment. You keep {pct(leadShareBps)}.</>}
     >
     <div className="card p-5">
       {pending.length > 0 && (

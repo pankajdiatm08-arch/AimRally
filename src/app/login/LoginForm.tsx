@@ -514,8 +514,8 @@ export default function LoginForm({
           </p>
         )}
         <p>
-          New accounts start as a learner. {terms.partners} are verified before
-          their sessions go live.
+            New accounts start as a learner. {terms.partners} may need to complete
+            the required checks before their sessions go live.
         </p>
       </div>
       </div>

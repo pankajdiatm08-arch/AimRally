@@ -153,7 +153,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     {query.trim() ? (
     <header className="search-hero overflow-hidden p-5 text-primary-foreground sm:px-8 sm:py-6">
       <h1 className="text-xl font-bold tracking-tight sm:text-3xl">Results for “{query.trim().slice(0, 80)}”</h1>
-      <p className="mt-1 text-sm text-primary-foreground/85">Classes, learning pools and verified {runtimeTerms.partnersLower} that match your need.</p>
+      <p className="mt-1 text-sm text-primary-foreground/85">Classes, learning pools and Learning Partners that match your need.</p>
     </header>
     ) : (
     <header className="search-hero overflow-hidden p-5 text-primary-foreground sm:p-9">
@@ -161,7 +161,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       <p className="text-sm font-medium text-primary-foreground/85">Search one learning need, see the whole network</p>
       <h1 className="mt-2 max-w-3xl text-2xl font-bold tracking-tight sm:mt-3 sm:text-5xl">
         <span className="sm:hidden">Find the right person, pool or class.</span>
-        <span className="hidden sm:inline">Classes, learner pools, verified {runtimeTerms.partnersLower} and privacy-safe peers.</span>
+        <span className="hidden sm:inline">Classes, learner pools, Learning Partners and privacy-safe peers.</span>
       </h1>
       <p className="mt-3 hidden max-w-3xl text-sm leading-relaxed text-primary-foreground/80 sm:mt-4 sm:block sm:text-base">Results use your words, track, language and anything you chose to share. Each one says why it appears.</p>
     </header>

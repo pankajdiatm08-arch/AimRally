@@ -52,7 +52,7 @@ export default async function VocationalPage() {
         eyebrow="Practical job readiness"
         title="Learn the workflow, safety habits and communication around real field roles."
         className="mb-0"
-        description={<>Learn in small live groups from a verified {runtimeTerms.partnerLower}, with checklists, demonstrations and role play. Completion records are learning evidence, not a government licence or trade certificate unless an accredited institution explicitly provides one.</>}
+        description={<>Learn in small live groups from an eligible {runtimeTerms.partnerLower}, with checklists, demonstrations and role play. Completion records are learning evidence, not a government licence or trade certificate unless an accredited institution explicitly provides one.</>}
         actions={<><Link href="/campaigns/new" className="btn-inverse">Request a practical-skills class</Link><Link href="/discover" className="btn-inverse-ghost">Browse forming classes</Link></>}
       />
       <SectionPanel tone="brand" icon={Wrench} title="Available tracks">

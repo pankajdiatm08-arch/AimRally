@@ -54,7 +54,7 @@ export default async function AdvisoryPage() {
               <p className="text-sm text-muted-foreground">No advisory requests yet.</p>
               <h3 className="mt-1 text-lg font-bold">Get one-to-one guidance before a big decision</h3>
               <p className="mt-1 max-w-2xl text-sm leading-relaxed text-foreground">
-                Talk privately with a verified {runtimeTerms.partnerLower} who has already made the move you are weighing, and come away knowing your next step. Nobody is asked to share confidential work.
+                Talk privately with an eligible {runtimeTerms.partnerLower} who has already made the move you are weighing, and come away with clearer next steps. Nobody is asked to share confidential work.
               </p>
               <p className="mt-3 max-w-2xl rounded-xl border border-primary/25 bg-accent p-3 text-sm text-accent-foreground">
                 <span className="font-semibold">For example:</span> &ldquo;I am choosing between two exam tracks. Which one fits the job I want?&rdquo;

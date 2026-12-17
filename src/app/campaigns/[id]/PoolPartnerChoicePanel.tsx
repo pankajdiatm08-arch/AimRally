@@ -110,7 +110,7 @@ export default function PoolPartnerChoicePanel({
     >
       {open.length === 0 ? (
         <div className="card p-4 text-sm">
-          No offers yet. Verified {partnerLabel}s in {verticalLabel} can offer to teach it, and you
+          No offers yet. Eligible {partnerLabel}s in {verticalLabel} can offer to teach it, and you
           can invite one by username below.
         </div>
       ) : (

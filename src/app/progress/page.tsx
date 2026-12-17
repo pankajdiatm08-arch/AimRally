@@ -332,7 +332,7 @@ export default async function ProgressPage() {
               stated basis invites the reader to imagine a cleverer one
               than exists. */}
           <p className="mt-1 text-sm text-muted-foreground">
-            More {trackLabels.join(" and ")} classes with verified {runtimeTerms.partnersLower}, because that is
+            More {trackLabels.join(" and ")} classes with Learning Partners, because that is
             what you have been studying.
           </p>
           <div className="mt-3 space-y-3">

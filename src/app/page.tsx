@@ -236,7 +236,7 @@ export default async function Home() {
               : fieldPref
                 // A chosen field with nothing scheduled says so â€” it is
                 // never padded with another field's classes (252).
-                ? `No ${fieldPref.classesLabel.toLowerCase()} are scheduled yet. Start a ${runtimeTerms.poolLower} and verified ${runtimeTerms.partnersLower} can take it on once enough people join â€” or choose another field above.`
+                ? `No ${fieldPref.classesLabel.toLowerCase()} are scheduled yet. Start a ${runtimeTerms.poolLower} and eligible ${runtimeTerms.partnersLower} can take it on once enough people join â€” or choose another field above.`
                 : `Nothing is scheduled yet. Start a ${runtimeTerms.poolLower} to get a class going.`}
           </p>
           <Link href={learnerAutomaticSurface ? "/search" : fieldPref ? "/campaigns/new" : "/join/learner"} className="btn-primary mt-4 inline-flex">
@@ -456,9 +456,9 @@ export default async function Home() {
             {circlesEnabled && <div className="card p-5"><h3 className="font-semibold">Nearby learning circles</h3><p className="mt-2 text-sm text-muted-foreground">Private adult matching by shared topic, language, city band and availability—without GPS, public swipes or contact reveal.</p><Link href="/circles" className="btn-ghost mt-4 inline-flex text-sm">Find a circle</Link></div>}
             {vocationalEnabled && <div className="card p-5"><h3 className="font-semibold">Practical job-readiness tracks</h3><p className="mt-2 text-sm text-muted-foreground">Solar, fitter, field-service and gig-worker learning built around safety, workflow and communication—not empty certification promises.</p><Link href="/vocational" className="btn-ghost mt-4 inline-flex text-sm">Explore practical skills</Link></div>}
             {trustEnabled && <div className="card p-5"><h3 className="font-semibold">Trust before payment</h3><p className="mt-2 text-sm text-muted-foreground">How we verify {runtimeTerms.partnersLower}, protect your payment and keep your data private.</p><Link href="/trust" className="btn-ghost mt-4 inline-flex text-sm">Read the trust centre</Link></div>}
-            {credentialsEnabled && <div className="card p-5"><h3 className="font-semibold">Portable learner credibility</h3><p className="mt-2 text-sm text-muted-foreground">Exam results, education, work and badges in one place, each labelled self-declared, external, endorsed or verified.</p><Link href="/credentials" className="btn-ghost mt-4 inline-flex text-sm">Build your credential wallet</Link></div>}
-            {recommendationsEnabled && <div className="card p-5"><h3 className="font-semibold">One search, useful next steps</h3><p className="mt-2 text-sm text-muted-foreground">Classes, learner pools, verified {runtimeTerms.partnersLower} and peers who opted in, each with a plain reason it appears.</p><Link href="/search" className="btn-ghost mt-4 inline-flex text-sm">Search the learning network</Link></div>}
-            {offlineConsultingEnabled && <div className="card p-5"><h3 className="font-semibold">Meet in a city with costs agreed first</h3><p className="mt-2 text-sm text-muted-foreground">Invite a verified {runtimeTerms.partnerLower} for a dated public-venue engagement and itemise professional fee, travel, stay, venue, tools, consumables and contingency before acceptance.</p><Link href="/offline-consulting" className="btn-ghost mt-4 inline-flex text-sm">Plan offline consulting</Link></div>}
+            {credentialsEnabled && <div className="card p-5"><h3 className="font-semibold">Portable learner credibility</h3><p className="mt-2 text-sm text-muted-foreground">Exam results, education, work and badges in one place, each labelled self-declared, external, endorsed or checked.</p><Link href="/credentials" className="btn-ghost mt-4 inline-flex text-sm">Build your credential wallet</Link></div>}
+            {recommendationsEnabled && <div className="card p-5"><h3 className="font-semibold">One search, useful next steps</h3><p className="mt-2 text-sm text-muted-foreground">Classes, learner pools, Learning Partners and peers who opted in, each with a plain reason it appears.</p><Link href="/search" className="btn-ghost mt-4 inline-flex text-sm">Search the learning network</Link></div>}
+            {offlineConsultingEnabled && <div className="card p-5"><h3 className="font-semibold">Meet in a city with costs agreed first</h3><p className="mt-2 text-sm text-muted-foreground">Invite an eligible {runtimeTerms.partnerLower} for a dated public-venue engagement and itemise professional fee, travel, stay, venue, tools, consumables and contingency before acceptance.</p><Link href="/offline-consulting" className="btn-ghost mt-4 inline-flex text-sm">Plan offline consulting</Link></div>}
             {assessmentsEnabled && <div className="card p-5"><h3 className="font-semibold">Private tests, optional public proof</h3><p className="mt-2 text-sm text-muted-foreground">Take one-off, daily or weekly objective tests. Scores stay private unless the learner chooses to publish one result and optional attendance context.</p><Link href="/assessments" className="btn-ghost mt-4 inline-flex text-sm">Open tests and results</Link></div>}
           </div>
         </section>
@@ -471,7 +471,7 @@ export default async function Home() {
         <section data-about-to-start="">
           <p className="eyebrow">About to start</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            {runtimeTerms.pools} a few people short of opening to a verified {runtimeTerms.partnerLower}.
+            {runtimeTerms.pools} a few people short of opening to an eligible {runtimeTerms.partnerLower}.
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {aboutToStart.map((c) => <CampaignCard key={c.id} campaign={c} verticalLabel={verticalLabel(verticals, c.verticalKey)} />)}
@@ -498,7 +498,7 @@ export default async function Home() {
             <p className="eyebrow">Personal career guidance</p>
             <h2 className="mt-2 text-xl font-bold">Prepare for a new role without sharing confidential project information</h2>
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
-              Ask a verified {runtimeTerms.advisorLower} about onboarding readiness, interviews, portfolios or career decisions. Requests are framed around transferable skills, public context and work you own.
+              Ask an eligible {runtimeTerms.advisorLower} about onboarding readiness, interviews, portfolios or career decisions. Requests are framed around transferable skills, public context and work you own.
             </p>
           </div>
           <Link href="/advisory/new" className="btn-primary whitespace-nowrap">Ask an {runtimeTerms.advisor}</Link>
@@ -574,7 +574,7 @@ export default async function Home() {
           <h3 className="mt-2 font-bold">Build a track record, then reach a ready group</h3>
           <p className="mt-2 text-sm text-muted-foreground">
             Publish a free class to build
-            a track record, then take on paid pools that already have learners. Evidence you share is checked and shown on your profile.
+            a track record, then take on paid pools that already have learners. Evidence you share can be shown on your profile with its context.
           </p>
           {/* Same reasoning as the learner card above — and this is the one
               that would have suffered most from a bare `/signup`, since the

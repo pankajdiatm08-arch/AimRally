@@ -378,7 +378,7 @@ export default async function Discover({
                   created" (8 Oct review: the dotted label is a generated-UI
                   tell). Same two facts; the origin reads as a sentence. */}
               <h2 className="section-title">Join now</h2>
-              <p className="mb-3 mt-1 text-sm text-muted-foreground">Classes verified {runtimeTerms.partnersLower} have published.</p>
+              <p className="mb-3 mt-1 text-sm text-muted-foreground">Classes Learning Partners have published.</p>
               {/*
                 ⚠️  `list-compact` — SEE globals.css. BELOW `sm` THIS GRID
                     BECOMES A LIST; ABOVE IT NOTHING CHANGES AT ALL.
