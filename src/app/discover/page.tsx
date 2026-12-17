@@ -349,7 +349,7 @@ export default async function Discover({
             <div className="card p-5" data-field-empty="">
               <h2 className="section-title">Nothing in {fieldPref.label} yet</h2>
               <p className="mt-1 text-sm text-muted-foreground">
-                No {fieldPref.classesLabel.toLowerCase()} or {runtimeTerms.poolsLower} are open right now. Start a {runtimeTerms.poolLower} and verified {runtimeTerms.partnersLower} can take it on once enough people join.
+                No {fieldPref.classesLabel.toLowerCase()} or {runtimeTerms.poolsLower} are open right now. Start a {runtimeTerms.poolLower} and eligible {runtimeTerms.partnersLower} can take it on once enough people join.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href="/campaigns/new" className="btn-primary">Start a learning pool</Link>

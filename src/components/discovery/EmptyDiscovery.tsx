@@ -90,7 +90,7 @@ export default function EmptyDiscovery({
           <h3 className="font-semibold">Start a group</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             Say what you want to learn and invite people who want the same.
-            Once enough join, a verified {terms.partnerLower} can take it on.
+            Once enough join, an eligible {terms.partnerLower} can take it on.
           </p>
           {signedIn ? (
             <Link href="/campaigns/new" className="btn-primary mt-3 inline-flex">

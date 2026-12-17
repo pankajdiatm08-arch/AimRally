@@ -263,7 +263,7 @@ export function humanise(code: string) {
     case "CREATOR_CHOOSES_PARTNER":
       return "The person who started this pool chooses who teaches it. Offer to teach it instead, with your plan.";
     case "PARTNER_NOT_ELIGIBLE":
-      return "That person is not a verified partner for this pool's track yet. Check the username, or invite someone else.";
+      return "That person is not eligible to teach this pool's track yet. Check the username, or invite someone else.";
     case "CAMPAIGN_FIELD_PROTECTED":
       return "That change has to go through the pool's own controls. Nothing was changed.";
     case "SENSITIVE_CONTEXT":

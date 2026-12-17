@@ -116,7 +116,7 @@ export default function PoolPartnerChoicePanel({
       ) : (
         <ul className="space-y-3">
           {open.map((offer) => {
-            const name = offer.partnerName ?? `A verified ${partnerLabel}`;
+            const name = offer.partnerName ?? `An eligible ${partnerLabel}`;
             return (
               <li key={offer.id} className="card p-4">
                 <div className="flex items-start gap-3">

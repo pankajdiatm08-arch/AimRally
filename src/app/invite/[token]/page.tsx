@@ -233,7 +233,7 @@ export default async function InvitePage({
           <div className="card p-4 sm:p-5">
             {/* Kept whole: nothing is charged now, and the price is locked. */}
             <p className="text-sm text-foreground">
-              Nothing is charged now. You pay only once a verified {terms.partnerLower} takes it on,
+              Nothing is charged now. You pay only once an eligible {terms.partnerLower} takes it on,
               and the price is locked at {rupees(campaign.perLearnerPaise)} for everyone,
               including anyone who joins later.
             </p>

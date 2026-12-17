@@ -127,7 +127,7 @@ const TEMPLATES: Record<NotificationEventType, TemplateFn> = {
   mentor_accepted_campaign: (p) => ({
     subject: `A ${terms.partnerLower} will teach your learning pool`,
     body:
-      `${str(p.mentorName, `A verified ${terms.partnerLower}`)} will teach "${str(p.campaignTitle, "your learning pool")}". ` +
+      `${str(p.mentorName, "A Learning Partner")} will teach "${str(p.campaignTitle, "your learning pool")}". ` +
       `Your price is locked at ${rupees(p.perLearnerPaise)}, the same for everyone, including later joiners. ` +
       `Nothing to pay yet. When the class is scheduled, you will get the date and time to pay.`,
   }),
@@ -161,7 +161,7 @@ const TEMPLATES: Record<NotificationEventType, TemplateFn> = {
   pool_offer_received: (p) => ({
     subject: `A ${terms.partnerLower} offered to teach your learning pool`,
     body:
-      `${str(p.partnerName, `A verified ${terms.partnerLower}`)} offered to teach ` +
+      `${str(p.partnerName, "A Learning Partner")} offered to teach ` +
       `${quotedOr(p.campaignTitle, "your learning pool")}. Read their plan on the pool's page and ` +
       `choose who teaches it before its deadline.`,
   }),
