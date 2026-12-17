@@ -9,7 +9,7 @@ import InviteLinkMint from "./InviteLinkMint";
 import type { CampaignStatus } from "@/lib/db";
 
 export default function CampaignActions({
-  campaignId, status, joined, canInvite, signedIn, hasSession, payNowHref,
+  campaignId, status, joined, canInvite, signedIn, hasSession, payNowHref, mentorReviewAvailable,
 }: {
   campaignId: string;
   status: CampaignStatus;
@@ -19,6 +19,8 @@ export default function CampaignActions({
   hasSession: boolean;
   /** Existing paid pool member still has a reserved, unpaid seat. */
   payNowHref?: string | null;
+  /** The signed-in viewer can see the partner review/offer controls below. */
+  mentorReviewAvailable?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -45,16 +47,18 @@ export default function CampaignActions({
   if (!signedIn) {
     return (
       <div className="card mt-6 p-4 text-sm">
-        <p className="font-semibold">Sign in to join this learning pool or review it as a Learning Partner.</p>
+        <p className="font-semibold">Join as a learner or review this pool as a Learning Partner.</p>
         <p className="mt-1 text-muted-foreground">
           Learners can join or invite peers. Eligible Learning Partners can review the pool and accept it when it is ready.
         </p>
-        <a
-          href={`/login?next=${encodeURIComponent(`/campaigns/${campaignId}`)}`}
-          className="btn-primary mt-3 inline-flex"
-        >
-          Sign in to continue
-        </a>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a href={`/login?next=${encodeURIComponent(`/campaigns/${campaignId}`)}`} className="btn-primary inline-flex">
+            Join as learner
+          </a>
+          <a href={`/login?next=${encodeURIComponent(`/campaigns/${campaignId}#offer-to-teach`)}`} className="btn-ghost inline-flex">
+            Review as Learning Partner
+          </a>
+        </div>
       </div>
     );
   }
@@ -120,6 +124,11 @@ export default function CampaignActions({
               <button type="button" className="btn-accent mt-3" disabled={busy} onClick={() => void join()}>
                 {busy ? "Joining…" : "Join pool"}
               </button>
+              {mentorReviewAvailable && (
+                <a href="#offer-to-teach" className="btn-ghost ml-2 mt-3 inline-flex">
+                  Review as Learning Partner
+                </a>
+              )}
               {error && <p role="alert" className="mt-2 text-sm font-semibold text-destructive">{error}</p>}
             </div>
           )}

@@ -469,6 +469,7 @@ export default async function CampaignPage({
         signedIn={Boolean(identity)}
         hasSession={Boolean(session)}
         payNowHref={payNowHref}
+        mentorReviewAvailable={eligibleToAccept}
       />
 
       {campaignInsightsEnabled && isOriginator && (
