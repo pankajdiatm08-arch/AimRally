@@ -365,9 +365,9 @@ export default function LoginForm({
             </p>
           ) : (
             <>
-              <label className="label" htmlFor="email">Email</label>
-              <input id="email" type="email" className="input" placeholder="you@example.com"
-                autoComplete="email"
+              <label className="label" htmlFor="email">Email or username</label>
+              <input id="email" type="text" className="input" placeholder="you@example.com or username"
+                autoComplete="username"
                 ref={emailRef} onChange={(e) => setEmail(e.target.value)} />
 
               {passwordEnabled && (
@@ -408,7 +408,7 @@ export default function LoginForm({
               <button
                 className={passwordEnabled ? "btn-ghost w-full justify-center" : "btn-primary mt-4 w-full"}
                 onClick={send}
-                disabled={busy || passwordBusy || !email}
+                disabled={busy || passwordBusy || !email || !email.includes("@")}
               >
                 {busy ? "Sending…" : "Email me a sign-in link"}
               </button>

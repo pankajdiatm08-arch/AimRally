@@ -123,7 +123,7 @@ const PASSWORD_LOGIN_DISABLED = "Signing in with a password is not available rig
  * navigates itself.
  */
 export async function signInWithPassword(
-  email: string,
+  identifier: string,
   password: string,
   enabled: boolean
 ): Promise<string | null> {
@@ -131,8 +131,22 @@ export async function signInWithPassword(
   if (!AUTH_CONFIGURED) {
     return "Add Supabase keys to .env.local to enable sign-in.";
   }
+  if (!identifier.includes("@")) {
+    const response = await fetch("/api/auth/password-signin", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify({ identifier, password }),
+    });
+    if (!response.ok) {
+      const body = await response.json().catch(() => null) as { error?: unknown } | null;
+      return typeof body?.error === "string" ? body.error : "That email or username and password do not match an account.";
+    }
+    return null;
+  }
+
   const sb = createBrowserClient(SUPABASE_URL!, ANON!);
-  const { error } = await sb.auth.signInWithPassword({ email, password });
+  const { error } = await sb.auth.signInWithPassword({ email: identifier, password });
 
   // ⚠️  ONE MESSAGE FOR "NO SUCH ACCOUNT" AND "WRONG PASSWORD". Supabase
   //     already answers both with `invalid_credentials`; keep it that way
