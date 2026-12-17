@@ -6,6 +6,8 @@ import SectionPanel from "@/components/layout/SectionPanel";
 import { requireAuth } from "@/lib/auth/guards";
 import { store } from "@/lib/db";
 import { OTP_DRY_RUN } from "@/lib/otp/provider";
+import { isEnabled } from "@/lib/config/flags";
+import { firebaseClientConfig } from "@/lib/otp/firebaseClient";
 import PhoneVerifyForm from "./PhoneVerifyForm";
 
 export const metadata = { title: "Verify your phone" };
@@ -37,6 +39,8 @@ export default async function PhoneSettings({
   }
 
   const profile = await store().identity.getProfile(guard.identity.userId);
+  const firebaseEnabled = await isEnabled("enableFirebasePhoneVerification");
+  const firebaseConfigured = firebaseClientConfig() !== null;
   const params = await searchParams;
   const next = params.next === "/join/mentor" ? params.next : undefined;
 
@@ -69,7 +73,13 @@ export default async function PhoneSettings({
         </SectionPanel>
       ) : (
         <SectionPanel tone="brand" icon={Smartphone} title="Verify your number">
-          <PhoneVerifyForm initialPhone={profile?.phone ?? ""} dryRun={OTP_DRY_RUN} next={next} />
+          <PhoneVerifyForm
+            initialPhone={profile?.phone ?? ""}
+            dryRun={OTP_DRY_RUN}
+            next={next}
+            firebaseEnabled={firebaseEnabled}
+            firebaseConfigured={firebaseConfigured}
+          />
         </SectionPanel>
       )}
     </div>

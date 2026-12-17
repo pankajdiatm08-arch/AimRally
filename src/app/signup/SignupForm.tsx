@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { Eye, EyeOff } from "lucide-react";
 import { brand } from "@/config/brand";
 import { MIN_PASSWORD_LENGTH, sendMagicLink, signUpWithPassword } from "@/lib/auth/browser";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";
@@ -56,6 +57,8 @@ export default function SignupForm({
   const [method, setMethod] = useState<"phone" | "email" | "password">("phone");
   const [password, setPassword] = useState("");
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showPasswordConfirmation, setShowPasswordConfirmation] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -357,9 +360,24 @@ export default function SignupForm({
 
           {method === "password" && (
             <div className="mt-4 space-y-4">
-              <div><label className="label" htmlFor="signup-password">Password</label><input id="signup-password" className="input" type="password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} /></div>
-              <div><label className="label" htmlFor="signup-password-confirm">Confirm password</label><input id="signup-password-confirm" className="input" type="password" autoComplete="new-password" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} /></div>
-              <p className="text-sm text-muted-foreground">Your password is handled by Supabase Auth and is never stored in AimRally tables.</p>
+              <div>
+                <label className="label" htmlFor="signup-password">Password</label>
+                <div className="relative mt-1">
+                  <input id="signup-password" className="input pr-11" type={showPassword ? "text" : "password"} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} />
+                  <button type="button" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted-foreground hover:text-foreground" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)}>
+                    {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label className="label" htmlFor="signup-password-confirm">Confirm password</label>
+                <div className="relative mt-1">
+                  <input id="signup-password-confirm" className="input pr-11" type={showPasswordConfirmation ? "text" : "password"} autoComplete="new-password" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} />
+                  <button type="button" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted-foreground hover:text-foreground" aria-label={showPasswordConfirmation ? "Hide password confirmation" : "Show password confirmation"} onClick={() => setShowPasswordConfirmation((value) => !value)}>
+                    {showPasswordConfirmation ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+                  </button>
+                </div>
+              </div>
             </div>
           )}
 

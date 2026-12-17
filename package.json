@@ -202,6 +202,8 @@
     "@zegocloud/zego-uikit-prebuilt": "^2.18.5",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "firebase": "^11.0.0",
+    "firebase-admin": "^13.0.0",
     "livekit-client": "^2.26.2",
     "livekit-server-sdk": "^2.20.1",
     "lucide-react": "^1.28.0",
