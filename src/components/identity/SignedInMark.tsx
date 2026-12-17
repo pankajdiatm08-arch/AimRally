@@ -24,6 +24,7 @@
  *  answers the question.
  */
 import { brand } from "@/config/brand";
+import Link from "next/link";
 
 /**
  * One or two letters from a display name.
@@ -55,11 +56,8 @@ export default function SignedInMark({
   const first = firstNameOf(fullName);
 
   return (
-    <span className="flex items-center gap-2">
-      <span
-        className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-[13px] font-bold tracking-tight text-primary-foreground"
-        aria-hidden
-      >
+    <Link href="/settings/profile" className="flex items-center gap-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40" aria-label="Open your profile">
+      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-primary text-[13px] font-bold tracking-tight text-primary-foreground" aria-hidden>
         {initials}
       </span>
       {first && (
@@ -71,6 +69,6 @@ export default function SignedInMark({
       {/* The visible text is decorative duplication of the name; screen
           readers get one clear statement instead of "A Q, Hi Anita". */}
       <span className="sr-only">Signed in as {fullName ?? "your account"}</span>
-    </span>
+    </Link>
   );
 }

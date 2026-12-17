@@ -36,6 +36,6 @@ export default async function JoinMentorPage() {
   // it again on this form neither verifies nor saves it, so send an
   // unverified person to the one existing verification workflow before they
   // invest time in an application we must refuse.
-  if (profile && !profile.phoneVerified) redirect("/settings/phone");
+  if (profile && !profile.phoneVerified) redirect("/settings/phone?next=%2Fjoin%2Fmentor");
   return <JoinMentorForm initialName={profile?.fullName ?? ""} mode={await store().partnerOnboarding.mode()} />;
 }

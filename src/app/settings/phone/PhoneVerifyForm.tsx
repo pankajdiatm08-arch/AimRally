@@ -6,10 +6,11 @@ import OtpCodeInput from "@/components/auth/OtpCodeInput";
 import FormError from "@/components/common/FormError";
 
 export default function PhoneVerifyForm({
-  initialPhone, dryRun,
+  initialPhone, dryRun, next,
 }: {
   initialPhone: string;
   dryRun: boolean;
+  next?: string;
 }) {
   const router = useRouter();
   const [phone, setPhone] = useState(initialPhone);
@@ -46,6 +47,7 @@ export default function PhoneVerifyForm({
       });
       const json = await res.json();
       if (!json.ok) { setError(json.error.message); return; }
+      router.push(next ?? "/settings/phone");
       router.refresh();
     } finally { setBusy(false); }
   }

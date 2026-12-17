@@ -18,7 +18,11 @@ export const dynamic = "force-dynamic";
  * anywhere set it — the gate existed and the key did not. This page is the
  * key.
  */
-export default async function PhoneSettings() {
+export default async function PhoneSettings({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string }>;
+}) {
   const runtimeTerms = await getRuntimeTerms();
   const guard = await requireAuth();
 
@@ -33,6 +37,8 @@ export default async function PhoneSettings() {
   }
 
   const profile = await store().identity.getProfile(guard.identity.userId);
+  const params = await searchParams;
+  const next = params.next === "/join/mentor" ? params.next : undefined;
 
   return (
     <div className="mx-auto max-w-md py-6">
@@ -56,14 +62,14 @@ export default async function PhoneSettings() {
               Verified
             </p>
             <p className="mt-2 text-base font-semibold text-foreground">{profile.phone}</p>
-            <Link href="/join/mentor" className="btn-primary mt-4 inline-flex">
+            <Link href={next ?? "/join/mentor"} className="btn-primary mt-4 inline-flex">
               Apply as a {runtimeTerms.partner}
             </Link>
           </div>
         </SectionPanel>
       ) : (
         <SectionPanel tone="brand" icon={Smartphone} title="Verify your number">
-          <PhoneVerifyForm initialPhone={profile?.phone ?? ""} dryRun={OTP_DRY_RUN} />
+          <PhoneVerifyForm initialPhone={profile?.phone ?? ""} dryRun={OTP_DRY_RUN} next={next} />
         </SectionPanel>
       )}
     </div>

@@ -230,7 +230,7 @@ export function humanise(code: string) {
     case "VERTICAL_DORMANT": return "That vertical is not currently available.";
     case "PHONE_ALREADY_USED": return "That phone number is already verified on another account.";
     case "PHONE_VERIFICATION_REQUIRED":
-      return "Verify your phone number before applying as a mentor.";
+      return "Verify your phone number before applying as a Learning Partner.";
     case "RIGHTS_CONFIRMATION_REQUIRED":
       return "Confirm that you have the rights to offer this recording for download.";
     case "RECORDING_UNAVAILABLE":
