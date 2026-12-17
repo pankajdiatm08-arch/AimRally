@@ -45,8 +45,16 @@ export default function CampaignActions({
   if (!signedIn) {
     return (
       <div className="card mt-6 p-4 text-sm">
-        <p className="font-semibold">Sign in to join this learning pool or invite peers.</p>
-        <a href="/login" className="btn-primary mt-3 inline-flex">Sign in</a>
+        <p className="font-semibold">Sign in to join this learning pool or review it as a Learning Partner.</p>
+        <p className="mt-1 text-muted-foreground">
+          Learners can join or invite peers. Eligible Learning Partners can review the pool and accept it when it is ready.
+        </p>
+        <a
+          href={`/login?next=${encodeURIComponent(`/campaigns/${campaignId}`)}`}
+          className="btn-primary mt-3 inline-flex"
+        >
+          Sign in to continue
+        </a>
       </div>
     );
   }
