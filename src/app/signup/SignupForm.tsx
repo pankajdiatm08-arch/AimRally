@@ -165,6 +165,12 @@ export default function SignupForm({
         else setEmailSent(true);
         return;
       }
+      const normalizedPhone = normalisePhone(phone);
+      if (!normalizedPhone) {
+        setErr("Enter a valid Indian mobile number, for example 9876543210.");
+        return;
+      }
+      setPhone(normalizedPhone);
       if (firebaseEnabled && firebaseConfigured) {
         try {
           const config = firebaseClientConfig();
@@ -172,11 +178,8 @@ export default function SignupForm({
           const app = getApps().length ? getApp() : initializeApp(config);
           const auth = getAuth(app);
           const verifier = new RecaptchaVerifier(auth, "firebase-signup-recaptcha", { size: "invisible" });
-          const normalized = normalisePhone(phone);
-          if (!normalized) throw new Error("Enter a valid mobile number, for example 9876543210.");
-          const result = await signInWithPhoneNumber(auth, normalized, verifier);
+          const result = await signInWithPhoneNumber(auth, normalizedPhone, verifier);
           setFirebaseConfirmation(result);
-          setPhone(normalized);
           setStep("code");
           return;
         } catch {
@@ -187,7 +190,7 @@ export default function SignupForm({
       const res = await fetch("/api/auth/phone-signup/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ phone: phone.trim() }),
+        body: JSON.stringify({ phone: normalizedPhone }),
       });
       const json = await res.json();
       if (!json.ok) {
