@@ -141,6 +141,9 @@ export default function SignupForm({
   const phoneOk = phone.trim().length >= 8;
   const emailOk = /^\S+@\S+\.\S+$/.test(email.trim());
   const passwordOk = password.length >= MIN_PASSWORD_LENGTH && password === passwordConfirmation;
+  /** Same pattern as `usernameInvalid`: empty fields are not "wrong" yet. */
+  const passwordTooShort = password.length > 0 && password.length < MIN_PASSWORD_LENGTH;
+  const passwordMismatch = passwordConfirmation.length > 0 && password !== passwordConfirmation;
 
   async function sendCode() {
     if (inFlight.current) return;
@@ -333,6 +336,7 @@ export default function SignupForm({
             <label className="label" htmlFor="signup-name">Your name</label>
             <input
               id="signup-name"
+              name="name"
               className="input"
               autoComplete="name"
               value={fullName}
@@ -347,11 +351,25 @@ export default function SignupForm({
               The rule is announced with the field, not only painted under
               it: the error hint is read first when present, then the
               always-on description.
+
+              ⚠️  AUTOFILL: THIS IS A NEW HANDLE, NOT A LOGIN.
+
+                  `autoComplete="username"` and `name="username"` tell Chrome
+                  and password managers this is the account's login field, so
+                  they drop a saved email address into it — which fails the
+                  username rule and silently disables the submit button.
+                  `off` plus a non-credential `name` stops that. The email
+                  field below is what a password manager should treat as the
+                  login.
             */}
             <input
               id="signup-username"
-              className="input"
-              autoComplete="username"
+              name="handle"
+              className={`input ${usernameInvalid ? "border-destructive focus-visible:ring-destructive/40" : ""}`}
+              autoComplete="off"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="3 to 40 characters"
@@ -373,7 +391,7 @@ export default function SignupForm({
             </p>
             {usernameInvalid && (
               <p id="signup-username-error" className="mt-1 text-sm font-medium text-destructive">
-                3 to 40 characters, starting with a letter or a number.
+                3 to 40 characters, starting with a letter or a number (no @ or spaces).
               </p>
             )}
           </div>
@@ -398,7 +416,7 @@ export default function SignupForm({
           {method === "phone" ? (
             <div className="mt-4">
               <label className="label" htmlFor="signup-phone">Your mobile number</label>
-              <input id="signup-phone" className="input" inputMode="tel" autoComplete="tel"
+              <input id="signup-phone" name="tel" className="input" inputMode="tel" autoComplete="tel"
                 placeholder="+91 00000 00000" value={phone}
                 onChange={(e) => { setPhone(e.target.value); setHasAccount(false); }} />
               <p className="mt-1 text-sm text-muted-foreground">We send a 6-digit code to confirm it. You will sign in with it later.</p>
@@ -406,7 +424,7 @@ export default function SignupForm({
           ) : (
             <div className="mt-4">
               <label className="label" htmlFor="signup-email">Your email address</label>
-              <input id="signup-email" className="input" type="email" autoComplete="email"
+              <input id="signup-email" name="email" className="input" type="email" autoComplete="email"
                 placeholder="you@example.com" value={email}
                 onChange={(e) => { setEmail(e.target.value); setEmailSent(false); }} />
               <p className="mt-1 text-sm text-muted-foreground">{method === "password" ? "Use this email to sign in with your password later." : "We email you a secure sign-in link. You can use it to return to AimRally later."}</p>
@@ -418,20 +436,51 @@ export default function SignupForm({
               <div>
                 <label className="label" htmlFor="signup-password">Password</label>
                 <div className="relative mt-1">
-                  <input id="signup-password" className="input pr-11" type={showPassword ? "text" : "password"} autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`} />
+                  <input
+                    id="signup-password"
+                    name="new-password"
+                    className={`input pr-11 ${passwordTooShort ? "border-destructive focus-visible:ring-destructive/40" : ""}`}
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="new-password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={`At least ${MIN_PASSWORD_LENGTH} characters`}
+                    aria-invalid={passwordTooShort || undefined}
+                    aria-describedby={passwordTooShort ? "signup-password-error" : undefined}
+                  />
                   <button type="button" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted-foreground hover:text-foreground" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)}>
                     {showPassword ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
                   </button>
                 </div>
+                {passwordTooShort && (
+                  <p id="signup-password-error" className="mt-1 text-sm font-medium text-destructive">
+                    Password must be at least {MIN_PASSWORD_LENGTH} characters.
+                  </p>
+                )}
               </div>
               <div>
                 <label className="label" htmlFor="signup-password-confirm">Confirm password</label>
                 <div className="relative mt-1">
-                  <input id="signup-password-confirm" className="input pr-11" type={showPasswordConfirmation ? "text" : "password"} autoComplete="new-password" value={passwordConfirmation} onChange={(e) => setPasswordConfirmation(e.target.value)} />
+                  <input
+                    id="signup-password-confirm"
+                    name="confirm-password"
+                    className={`input pr-11 ${passwordMismatch ? "border-destructive focus-visible:ring-destructive/40" : ""}`}
+                    type={showPasswordConfirmation ? "text" : "password"}
+                    autoComplete="new-password"
+                    value={passwordConfirmation}
+                    onChange={(e) => setPasswordConfirmation(e.target.value)}
+                    aria-invalid={passwordMismatch || undefined}
+                    aria-describedby={passwordMismatch ? "signup-password-confirm-error" : undefined}
+                  />
                   <button type="button" className="absolute inset-y-0 right-0 grid w-11 place-items-center text-muted-foreground hover:text-foreground" aria-label={showPasswordConfirmation ? "Hide password confirmation" : "Show password confirmation"} onClick={() => setShowPasswordConfirmation((value) => !value)}>
                     {showPasswordConfirmation ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
                   </button>
                 </div>
+                {passwordMismatch && (
+                  <p id="signup-password-confirm-error" className="mt-1 text-sm font-medium text-destructive">
+                    Passwords do not match.
+                  </p>
+                )}
               </div>
             </div>
           )}
