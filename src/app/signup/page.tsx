@@ -9,6 +9,7 @@ import { isEnabled } from "@/lib/config/flags";
 import { authReturnHref, campaignRequestReturnPath } from "@/lib/auth/campaignRequestReturn";
 import { brand } from "@/config/brand";
 import { terms } from "@/config/terminology";
+import { firebaseClientConfig } from "@/lib/otp/firebaseClient";
 import SignupForm from "./SignupForm";
 
 export const metadata = { title: `Join ${brand.name}` };
@@ -26,6 +27,8 @@ export default async function SignupPage({
 }) {
   const { next } = await searchParams;
   const passwordEnabled = await isEnabled("enableEmailPasswordLogin");
+  const firebaseEnabled = await isEnabled("enableFirebasePhoneVerification");
+  const firebaseConfigured = firebaseClientConfig() !== null;
   const requestedCampaignPath = campaignRequestReturnPath(next);
   const preserveCampaignRequest = requestedCampaignPath !== null
     && await isEnabled("enableCampaignRequestAuthReturn");
@@ -115,7 +118,12 @@ export default async function SignupPage({
         </PageHeader>
         <div className="min-w-0">
           <SectionPanel tone="brand">
-            <SignupForm campaignReturnPath={campaignReturnPath} passwordEnabled={passwordEnabled} />
+            <SignupForm
+              campaignReturnPath={campaignReturnPath}
+              passwordEnabled={passwordEnabled}
+              firebaseEnabled={firebaseEnabled}
+              firebaseConfigured={firebaseConfigured}
+            />
           </SectionPanel>
         </div>
       </div>

@@ -4,8 +4,12 @@ import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Eye, EyeOff } from "lucide-react";
+import { getApp, getApps, initializeApp } from "firebase/app";
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber, signOut, type ConfirmationResult } from "firebase/auth";
 import { brand } from "@/config/brand";
 import { MIN_PASSWORD_LENGTH, sendMagicLink, signUpWithPassword } from "@/lib/auth/browser";
+import { firebaseClientConfig } from "@/lib/otp/firebaseClient";
+import { normalisePhone } from "@/lib/otp/provider";
 import OtpCodeInput from "@/components/auth/OtpCodeInput";
 import FormError from "@/components/common/FormError";
 
@@ -40,11 +44,13 @@ import FormError from "@/components/common/FormError";
  *     LinkedIn uses between "create account" and "build your profile".
  */
 export default function SignupForm({
-  campaignReturnPath = null, passwordEnabled = false,
+  campaignReturnPath = null, passwordEnabled = false, firebaseEnabled = false, firebaseConfigured = false,
 }: {
   /** A server-vetted pool request to resume after account creation. */
   campaignReturnPath?: string | null;
   passwordEnabled?: boolean;
+  firebaseEnabled?: boolean;
+  firebaseConfigured?: boolean;
 }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -59,6 +65,7 @@ export default function SignupForm({
   const [passwordConfirmation, setPasswordConfirmation] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showPasswordConfirmation, setShowPasswordConfirmation] = useState(false);
+  const [firebaseConfirmation, setFirebaseConfirmation] = useState<ConfirmationResult | null>(null);
   const [emailSent, setEmailSent] = useState(false);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -155,6 +162,25 @@ export default function SignupForm({
         else setEmailSent(true);
         return;
       }
+      if (firebaseEnabled && firebaseConfigured) {
+        try {
+          const config = firebaseClientConfig();
+          if (!config) throw new Error("Firebase phone verification is not configured.");
+          const app = getApps().length ? getApp() : initializeApp(config);
+          const auth = getAuth(app);
+          const verifier = new RecaptchaVerifier(auth, "firebase-signup-recaptcha", { size: "invisible" });
+          const normalized = normalisePhone(phone);
+          if (!normalized) throw new Error("Enter a valid mobile number, for example 9876543210.");
+          const result = await signInWithPhoneNumber(auth, normalized, verifier);
+          setFirebaseConfirmation(result);
+          setPhone(normalized);
+          setStep("code");
+          return;
+        } catch {
+          setFirebaseConfirmation(null);
+          // Keep the existing provider as a safe fallback.
+        }
+      }
       const res = await fetch("/api/auth/phone-signup/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -186,6 +212,35 @@ export default function SignupForm({
     setBusy(true);
     setErr("");
     try {
+      if (firebaseConfirmation) {
+        const config = firebaseClientConfig();
+        if (!config) throw new Error("Firebase phone verification is not configured.");
+        const app = getApps().length ? getApp() : initializeApp(config);
+        const auth = getAuth(app);
+        const result = await firebaseConfirmation.confirm(code.trim());
+        const idToken = await result.user.getIdToken();
+        const res = await fetch("/api/auth/firebase-phone/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            phone: phone.trim(), idToken, fullName: fullName.trim(), username: username.trim(), next,
+          }),
+        });
+        const json = await res.json();
+        await signOut(auth);
+        if (!json.ok) {
+          if (json.error?.code === "CONFLICT") {
+            setStep("details");
+            setErr(`"${username.trim()}" was taken while you were signing up. Choose another username.`);
+            return;
+          }
+          setErr(json.error?.message ?? "That code did not work.");
+          return;
+        }
+        router.push(json.data.redirectTo ?? next);
+        router.refresh();
+        return;
+      }
       const res = await fetch("/api/auth/phone-signup/complete", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

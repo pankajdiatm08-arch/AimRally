@@ -169,7 +169,8 @@ export async function completePhoneSignupAndRespond(
   code: string,
   fullName: string,
   username: string,
-  redirectTo: string
+  redirectTo: string,
+  options: { firebaseVerified?: boolean } = {}
 ): Promise<NextResponse> {
   const phone = normalisePhone(rawPhone);
   if (!phone) throw new DataError("VALIDATION_FAILED", "Enter a valid mobile number.");
@@ -188,9 +189,13 @@ export async function completePhoneSignupAndRespond(
     throw new DataError("CONFLICT", `"${username}" is already taken. Choose another username.`);
   }
 
-  const verdict = await serviceStore().identity.completePhoneSignin(
-    phone, hashOtpCode(phone, (code ?? "").trim())
-  );
+  const verdict = options.firebaseVerified
+    ? (await serviceStore().identity.phoneHasAccount(phone)
+      ? { existingUserId: "already-used" }
+      : { existingUserId: null })
+    : await serviceStore().identity.completePhoneSignin(
+      phone, hashOtpCode(phone, (code ?? "").trim())
+    );
 
   if (verdict.existingUserId) {
     /**
