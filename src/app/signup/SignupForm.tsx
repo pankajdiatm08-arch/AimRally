@@ -275,9 +275,16 @@ export default function SignupForm({
       }
       router.push(json.data.redirectTo ?? next);
       router.refresh();
-    } catch {
-      setErr("Could not reach the server.");
-    } finally {
+    } catch (e) {
+  const fbCode = (e as { code?: string })?.code;
+  if (fbCode === "auth/invalid-verification-code") {
+    setErr("That code is not correct. Check it and try again.");
+  } else if (fbCode === "auth/code-expired") {
+    setErr("That code has expired. Go back and request a new one.");
+  } else {
+    setErr("Could not reach the server.");
+  }
+} finally {
       inFlight.current = false;
       setBusy(false);
     }
